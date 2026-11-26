@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Arne Van Gorp</title>
+  <meta name="description" content="Pagina niet gevonden">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link href="../css/style.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e7f9f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    /* Grass — tall so car never overlaps sky */
+    .ground {
+      position: absolute;
+      bottom: 110px; left: 0; right: 0;
+      height: 150px;
+      background: #5a8a3c;
+    }
+
+    /* Road */
+    .road {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 110px;
+      background: #3a3a3a;
+    }
+    .road::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: #f0c040;
+    }
+    .road::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 5px;
+      background: #f0c040;
+    }
+
+    .road-dashes {
+      position: absolute;
+      top: 50%; left: 0;
+      width: 200%;
+      height: 6px;
+      transform: translateY(-50%);
+      background: repeating-linear-gradient(
+        90deg,
+        #fff 0px, #fff 60px,
+        transparent 60px, transparent 120px
+      );
+      animation: dashMove 0.4s linear infinite;
+    }
+    @keyframes dashMove {
+      from { transform: translateY(-50%) translateX(0); }
+      to   { transform: translateY(-50%) translateX(-120px); }
+    }
+    .road-dashes.slowing { animation: dashSlow 1.4s ease-out forwards; }
+    @keyframes dashSlow {
+      from { transform: translateY(-50%) translateX(0); }
+      to   { transform: translateY(-50%) translateX(-60px); }
+    }
+    .road-dashes.stopped { animation: none; }
+
+    /* Trees sit right on top of the road */
+    .trees {
+      position: absolute;
+      bottom: 110px;
+      left: 0;
+      width: 200%;
+      height: 140px;
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+      animation: treesMove 1.8s linear infinite;
+    }
+    @keyframes treesMove {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .trees.slowing { animation: treesSlow 1.4s ease-out forwards; }
+    @keyframes treesSlow {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-6%); }
+    }
+    .trees.stopped { animation: none; }
+
+    /*
+      CAR POSITIONING MATHS
+      ─────────────────────
+      Road top = 110px from scene bottom.
+      Car SVG viewBox="0 0 260 102"
+      Wheel centre y=85, radius=17 → wheel bottom at y=102 (= SVG height).
+      So car-wrap bottom=110px puts the wheel bottom exactly on the road surface.
+    */
+    .car-wrap {
+      position: absolute;
+      bottom: 110px;
+      left: -280px;
+      width: 260px;
+      z-index: 10;
+      animation: carDrive 2s cubic-bezier(0.3, 0, 0.5, 1) forwards;
+    }
+    @keyframes carDrive {
+      0%   { left: -280px; }
+      55%  { left: calc(50% - 250px); }
+      75%  { left: calc(50% - 225px); }
+      88%  { left: calc(50% - 178px); }
+      100% { left: calc(50% - 205px); }
+    }
+
+    .barrier-wrap {
+      position: absolute;
+      right: -240px;
+      bottom: 110px;
+      width: 220px;
+      z-index: 9;
+      transition: right 0s;
+    }
+    .barrier-wrap.arriving {
+      right: 55px;
+      transition: right 1.1s cubic-bezier(0.15, 0, 0.35, 1);
+    }
+
+    .skid {
+      position: absolute;
+      bottom: 113px;
+      left: calc(50% - 230px);
+      width: 140px;
+      height: 12px;
+      opacity: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .skid.visible { opacity: 1; transition: opacity 0.15s; }
+
+    .smoke-container {
+      position: absolute;
+      bottom: 185px;
+      left: calc(50% - 125px);
+      pointer-events: none;
+      z-index: 11;
+    }
+    .puff {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(210,210,210,0.75);
+      opacity: 0;
+      transform: scale(0);
+    }
+    .puff.go { animation: puffUp 1.5s ease-out forwards; }
+    @keyframes puffUp {
+      0%   { opacity: 0.85; transform: scale(0.2) translateY(0); }
+      100% { opacity: 0;    transform: scale(3.2) translateY(-75px); }
+    }
+
+    .error-text {
+      text-align: center;
+      padding: 12px 20px 48px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .error-text.visible { opacity: 1; transform: translateY(0); }
+    .error-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 15vw, 120px);
+      color: #d4af37;
+      line-height: 1;
+      letter-spacing: 4px;
+    }
+    .error-text p { font-size: 1.1rem; color: #333; margin: 8px 0 24px; }
+    .error-text a {
+      display: inline-block;
+      background: #d4af37;
+      color: #000;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .error-text a:hover { background: #c49b1f; transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-[#e7f9f9]">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-[#e7f9f9]" style="box-shadow: 0 2px 6px rgba(0,0,0,0.12)">
+    <div class="max-w-5xl mx-auto w-full h-20 flex items-center px-6">
+      <img src="../favicon.svg" alt="logo" width="40" height="40">
+      <a href="../index.html" class="hero-name text-xl font-black text-[#d4af37] tracking-tight ml-2">Arne Van Gorp</a>
+      <div class="flex-1"></div>
+      <nav class="flex items-center gap-1">
+        <a href="../index.html"         class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Home</a>
+        <a href="../html/about.html"    class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Over Mij</a>
+        <a href="../html/projects.html" class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Projecten</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SCENE -->
+  <div class="scene">
+
+    <div class="ground"></div>
+
+    
+
+    <!-- Road -->
+    <div class="road">
+      <div class="road-dashes" id="dashes"></div>
+    </div>
+
+    <!-- Skid marks -->
+    <svg class="skid" id="skid" viewBox="0 0 140 12" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0"   y="1" width="10" height="4" rx="2" fill="#111" opacity="0.35"/>
+      <rect x="16"  y="1" width="14" height="4" rx="2" fill="#111" opacity="0.45"/>
+      <rect x="36"  y="1" width="22" height="4" rx="2" fill="#111" opacity="0.55"/>
+      <rect x="64"  y="1" width="32" height="4" rx="2" fill="#111" opacity="0.65"/>
+      <rect x="102" y="1" width="36" height="4" rx="2" fill="#111" opacity="0.70"/>
+      <rect x="2"   y="7" width="8"  height="3" rx="1" fill="#111" opacity="0.25"/>
+      <rect x="18"  y="7" width="12" height="3" rx="1" fill="#111" opacity="0.35"/>
+      <rect x="38"  y="7" width="20" height="3" rx="1" fill="#111" opacity="0.45"/>
+      <rect x="66"  y="7" width="30" height="3" rx="1" fill="#111" opacity="0.55"/>
+      <rect x="100" y="7" width="38" height="3" rx="1" fill="#111" opacity="0.60"/>
+    </svg>
+
+    <!-- Smoke puffs -->
+    <div class="smoke-container" id="smokeContainer">
+      <div class="puff" id="p1" style="width:36px;height:36px;left:6px;top:0"></div>
+      <div class="puff" id="p2" style="width:26px;height:26px;left:34px;top:8px"></div>
+      <div class="puff" id="p3" style="width:20px;height:20px;left:-2px;top:16px"></div>
+    </div>
+
+    <!-- Barrier -->
+    <div class="barrier-wrap" id="barrier">
+      <svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16"  y="52" width="13" height="93" rx="3" fill="#5a3e1b"/>
+        <rect x="191" y="52" width="13" height="93" rx="3" fill="#5a3e1b"/>
+        <rect x="12" y="52" width="196" height="30" rx="5" fill="#cc2200"/>
+        <rect x="12" y="52" width="49"  height="30" fill="#fff"/>
+        <rect x="61" y="52" width="49"  height="30" fill="#cc2200"/>
+        <rect x="110" y="52" width="49" height="30" fill="#fff"/>
+        <rect x="159" y="52" width="49" height="30" fill="#cc2200"/>
+        <rect x="12" y="52" width="196" height="30" rx="5" fill="none" stroke="#aa1800" stroke-width="1.5"/>
+        <rect x="12" y="94" width="196" height="30" rx="5" fill="#cc2200"/>
+        <rect x="12" y="94" width="49"  height="30" fill="#fff"/>
+        <rect x="61" y="94" width="49"  height="30" fill="#cc2200"/>
+        <rect x="110" y="94" width="49" height="30" fill="#fff"/>
+        <rect x="159" y="94" width="49" height="30" fill="#cc2200"/>
+        <rect x="12" y="94" width="196" height="30" rx="5" fill="none" stroke="#aa1800" stroke-width="1.5"/>
+        <rect x="60" y="0"  width="100" height="54" rx="6" fill="#f0c040"/>
+        <rect x="60" y="0"  width="100" height="54" rx="6" fill="none" stroke="#c49b1f" stroke-width="3"/>
+        <text x="110" y="24" font-family="'Bebas Neue', sans-serif" font-size="22" fill="#111" text-anchor="middle">EINDE</text>
+        <text x="110" y="46" font-family="'Bebas Neue', sans-serif" font-size="22" fill="#cc2200" text-anchor="middle">WEG</text>
+        <rect x="106" y="54" width="8" height="8" fill="#c49b1f"/>
+      </svg>
+    </div>
+
+    <!--
+      LUXURY CAR
+      ViewBox 0 0 260 102
+      Wheel centre y=85, radius=17 → bottom = y102 = SVG bottom edge
+      .car-wrap bottom=110px → wheels sit exactly on road surface
+    -->
+    <div class="car-wrap" id="car">
+      <svg width="260" height="102" viewBox="0 0 260 102" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#3c3c3c"/>
+            <stop offset="45%"  stop-color="#1c1c1c"/>
+            <stop offset="100%" stop-color="#090909"/>
+          </linearGradient>
+          <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#585858"/>
+            <stop offset="100%" stop-color="#1e1e1e"/>
+          </linearGradient>
+          <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#90c0d0" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#1a3845" stop-opacity="0.92"/>
+          </linearGradient>
+          <radialGradient id="rimG" cx="50%" cy="38%" r="62%">
+            <stop offset="0%"   stop-color="#ececec"/>
+            <stop offset="55%"  stop-color="#ababab"/>
+            <stop offset="100%" stop-color="#555"/>
+          </radialGradient>
+          <radialGradient id="tyreG" cx="38%" cy="30%" r="60%">
+            <stop offset="0%"   stop-color="#383838"/>
+            <stop offset="100%" stop-color="#0a0a0a"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Shadow -->
+        <ellipse cx="130" cy="100" rx="112" ry="4" fill="rgba(0,0,0,0.22)"/>
+
+        <!-- Lower body -->
+        <path d="M20,66 Q24,57 34,55 L222,55 Q236,55 240,63 L242,77 Q242,84 234,85 L20,85 Q12,85 12,77 Z"
+              fill="url(#bodyG)"/>
+
+        <!-- Fastback roof -->
+        <path d="M60,55 Q70,25 92,19 L166,19 Q187,19 200,39 Q212,51 222,55 Z"
+              fill="url(#roofG)"/>
+
+        <!-- Roof chrome strip -->
+        <path d="M93,20 Q130,17 165,20" fill="none" stroke="#707070" stroke-width="1.5" opacity="0.8"/>
+
+        <!-- Body highlight -->
+        <path d="M34,57 Q130,53 220,57" fill="none" stroke="#4a4a4a" stroke-width="1.2" opacity="0.55"/>
+
+        <!-- Chrome sill -->
+        <rect x="20" y="82" width="214" height="3" rx="1.5" fill="#bebebe"/>
+
+        <!-- Windshield -->
+        <path d="M166,19 Q187,19 200,39 Q208,49 216,55 L166,55 Z" fill="url(#glassG)"/>
+        <path d="M166,19 Q187,19 200,39 Q208,49 216,55 L166,55 Z" fill="none" stroke="#888" stroke-width="1"/>
+
+        <!-- Side windows -->
+        <path d="M94,21 L116,21 L116,53 L88,53 Q83,41 91,27 Z" fill="url(#glassG)"/>
+        <path d="M94,21 L116,21 L116,53 L88,53 Q83,41 91,27 Z" fill="none" stroke="#777" stroke-width="0.8"/>
+        <path d="M118,21 L146,20 L146,53 L118,53 Z" fill="url(#glassG)"/>
+        <path d="M118,21 L146,20 L146,53 L118,53 Z" fill="none" stroke="#777" stroke-width="0.8"/>
+        <path d="M148,20 L166,19 L166,53 L148,53 Z" fill="url(#glassG)"/>
+        <path d="M148,20 L166,19 L166,53 L148,53 Z" fill="none" stroke="#777" stroke-width="0.8"/>
+        <line x1="118" y1="21" x2="118" y2="53" stroke="#666" stroke-width="1.2"/>
+        <line x1="148" y1="20" x2="148" y2="53" stroke="#666" stroke-width="1.2"/>
+
+        <!-- Front end -->
+        <path d="M222,55 L240,63 L242,77 Q236,85 228,85 L216,85 L212,69 L220,57 Z" fill="#181818"/>
+        <rect x="226" y="65" width="14" height="12" rx="2" fill="#0c0c0c"/>
+        <line x1="230" y1="65" x2="230" y2="77" stroke="#262626" stroke-width="0.8"/>
+        <line x1="234" y1="65" x2="234" y2="77" stroke="#262626" stroke-width="0.8"/>
+        <line x1="226" y1="70" x2="240" y2="70" stroke="#262626" stroke-width="0.8"/>
+        <ellipse cx="226" cy="63" rx="5" ry="2.5" fill="#d4af37"/>
+        <path d="M216,58 Q224,55 238,59" fill="none" stroke="#fffde0" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M216,58 Q224,55 238,59" fill="none" stroke="#f5e898"  stroke-width="8"   stroke-linecap="round" opacity="0.18"/>
+        <rect x="218" y="81" width="24" height="4" rx="2" fill="#282828"/>
+
+        <!-- Rear end -->
+        <path d="M20,66 Q24,57 34,55 L42,55 L38,71 L24,85 L14,81 Q10,77 12,71 Z" fill="#181818"/>
+        <rect x="13" y="60" width="22" height="6" rx="2" fill="#cc1100"/>
+        <rect x="13" y="60" width="22" height="6" rx="2" fill="#ff2200" opacity="0.3"/>
+        <ellipse cx="23" cy="83" rx="5"   ry="2.5" fill="#484848"/>
+        <ellipse cx="23" cy="83" rx="3"   ry="1.5" fill="#181818"/>
+        <ellipse cx="33" cy="83" rx="5"   ry="2.5" fill="#484848"/>
+        <ellipse cx="33" cy="83" rx="3"   ry="1.5" fill="#181818"/>
+        <rect x="13" y="80" width="26" height="5" rx="2" fill="#202020"/>
+
+        <!-- Door seam & handles -->
+        <line x1="146" y1="55" x2="146" y2="85" stroke="#0e0e0e" stroke-width="1"/>
+        <rect x="98"  y="65" width="16" height="3" rx="1.5" fill="#c8c8c8"/>
+        <rect x="150" y="65" width="16" height="3" rx="1.5" fill="#c8c8c8"/>
+
+        <!-- Wheel arches -->
+        <path d="M24,85 Q24,57 62,57 Q100,57 100,85 Z"   fill="#111"/>
+        <path d="M164,85 Q164,57 198,57 Q232,57 232,85 Z" fill="#111"/>
+
+        <!-- Rear wheel — centre (62, 85), r=17, bottom=102 -->
+        <g id="wheelRear" style="transform-origin: 62px 85px">
+          <circle cx="62" cy="85" r="17"   fill="url(#tyreG)"/>
+          <circle cx="62" cy="85" r="17"   fill="none" stroke="#363636" stroke-width="1"/>
+          <circle cx="62" cy="85" r="11.5" fill="url(#rimG)"/>
+          <g stroke="#787878" stroke-width="2.8" stroke-linecap="round">
+            <line x1="62" y1="74" x2="62" y2="85" transform="rotate(0,62,85)"/>
+            <line x1="62" y1="74" x2="62" y2="85" transform="rotate(72,62,85)"/>
+            <line x1="62" y1="74" x2="62" y2="85" transform="rotate(144,62,85)"/>
+            <line x1="62" y1="74" x2="62" y2="85" transform="rotate(216,62,85)"/>
+            <line x1="62" y1="74" x2="62" y2="85" transform="rotate(288,62,85)"/>
+          </g>
+          <circle cx="62" cy="85" r="4.5" fill="#d4af37"/>
+          <circle cx="62" cy="85" r="2"   fill="#8a6800"/>
+        </g>
+
+        <!-- Front wheel — centre (198, 85), r=17, bottom=102 -->
+        <g id="wheelFront" style="transform-origin: 198px 85px">
+          <circle cx="198" cy="85" r="17"   fill="url(#tyreG)"/>
+          <circle cx="198" cy="85" r="17"   fill="none" stroke="#363636" stroke-width="1"/>
+          <circle cx="198" cy="85" r="11.5" fill="url(#rimG)"/>
+          <g stroke="#787878" stroke-width="2.8" stroke-linecap="round">
+            <line x1="198" y1="74" x2="198" y2="85" transform="rotate(0,198,85)"/>
+            <line x1="198" y1="74" x2="198" y2="85" transform="rotate(72,198,85)"/>
+            <line x1="198" y1="74" x2="198" y2="85" transform="rotate(144,198,85)"/>
+            <line x1="198" y1="74" x2="198" y2="85" transform="rotate(216,198,85)"/>
+            <line x1="198" y1="74" x2="198" y2="85" transform="rotate(288,198,85)"/>
+          </g>
+          <circle cx="198" cy="85" r="4.5" fill="#d4af37"/>
+          <circle cx="198" cy="85" r="2"   fill="#8a6800"/>
+        </g>
+      </svg>
+    </div>
+
+  </div><!-- /scene -->
+
+  <!-- Error text -->
+  <div class="error-text" id="errorText">
+    <h1>404</h1>
+    <p>Deze pagina bestaat niet — net als het einde van deze weg.</p>
+    <a href="../index.html">↩ Terug naar huis</a>
+  </div>
+
+  <script>
+    const wheelRear  = document.getElementById('wheelRear');
+    const wheelFront = document.getElementById('wheelFront');
+    const dashes     = document.getElementById('dashes');
+    const trees      = document.getElementById('trees');
+    const barrier    = document.getElementById('barrier');
+    const skid       = document.getElementById('skid');
+    const errorText  = document.getElementById('errorText');
+    const p1 = document.getElementById('p1');
+    const p2 = document.getElementById('p2');
+    const p3 = document.getElementById('p3');
+
+    let angle    = 0;
+    let speed    = 16;
+    let spinning = true;
+    let braking  = false;
+
+    function spinWheels() {
+      if (!spinning) return;
+      angle += speed;
+      wheelRear.style.transform  = `rotate(${angle}deg)`;
+      wheelFront.style.transform = `rotate(${angle}deg)`;
+      if (braking) {
+        speed = Math.max(0, speed - 0.55);
+        if (speed === 0) spinning = false;
+      }
+      requestAnimationFrame(spinWheels);
+    }
+    spinWheels();
+
+    // t=2000ms → barrier + braking + skid
+    setTimeout(() => {
+      barrier.classList.add('arriving');
+      braking = true;
+      dashes.classList.add('slowing');
+      trees.classList.add('slowing');
+      skid.classList.add('visible');
+    }, 2000);
+
+    // t=3200ms → fully stopped + smoke
+    setTimeout(() => {
+      dashes.classList.remove('slowing');
+      dashes.classList.add('stopped');
+      trees.classList.remove('slowing');
+      trees.classList.add('stopped');
+      p1.classList.add('go');
+      setTimeout(() => p2.classList.add('go'), 130);
+      setTimeout(() => p3.classList.add('go'), 260);
+    }, 3200);
+
+    // t=3500ms → 404 text
+    setTimeout(() => {
+      errorText.classList.add('visible');
+    }, 3500);
+  </script>
+
+</body>
+</html>

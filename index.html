@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arne Van Gorp — Portfolio</title>
+  <meta name="description" content="Portfolio van Arne Van Gorp, IT-student & Webontwikkelaar">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+          colors: {
+            teal: {
+              dark: '#0f4c5c',
+              mid: '#1a6e6e',
+              light: '#7ecece',
+              bg: '#e7f9f9',
+              border: '#c8eeee',
+            },
+            gold: '#b19847',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#e7f9f9] font-body">
+
+  <!-- ── NAVBAR ── -->
+  <header class="sticky top-0 z-50 bg-[#e7f9f9]" style="box-shadow: 0 2px 6px rgba(0,0,0,0.12)">
+    <div class="max-w-5xl mx-auto w-full h-20 flex items-center px-6">
+
+      <!-- Brand -->
+      <img src="favicon.svg" alt="logo" width="40" height="40">
+      <a href="index.html" class="font-display text-xl font-black text-[#d4af37] tracking-tight">Arne Van Gorp</a>
+
+      <div class="flex-1"></div>
+
+      <!-- Nav -->
+      <nav class="flex items-center gap-1">
+        <a href="index.html"
+           class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">
+          Home
+        </a>
+        <a href="html/about.html"
+           class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">
+          Over Mij
+        </a>
+        <a href="html/projects.html"
+           class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">
+          Projecten
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="min-h-[calc(100vh-5rem)] flex items-center justify-center px-6 py-16 bg-[#e7f9f9]">
+    <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+
+      <!-- Photo -->
+      <div class="anim-6 flex justify-center">
+        <a href="index.html" class="photo-frame p-1 rounded-2xl shadow-lg block"
+           style="background: linear-gradient(135deg, #0f4c5c, #1a6e6e, #0f4c5c)">
+          <img src="images/me.JPEG" alt="Arne Van Gorp"
+               class="w-120 h-120 object-cover rounded-[14px] block" />
+        </a>
+      </div>
+
+      <!-- Text -->
+      <div class="space-y-4">
+        <p class="anim-1 text-xs font-semibold tracking-[.2em] uppercase text-[#b19847]">Portfolio</p>
+        <h1 class="anim-2 font-display text-6xl font-black leading-tight text-[#0f4c5c]">Arne<br>Van Gorp</h1>
+        <p class="anim-3 text-sm tracking-widest uppercase text-[#1a6e6e]">IT-student &amp; Webontwikkelaar</p>
+        <div class="anim-4 w-12 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
+        <p class="anim-5 text-base font-light leading-relaxed text-[#2d6060]">
+          Hallo, ik ben Arne Van Gorp een IT-student aan Thomas More Geel met een grote passie
+          voor het bouwen van webapplicaties, van backend-logica tot verzorgde frontends.
+          Een klant tevreden maken is het belangrijkste voor mij.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section>
+    
+  </section>
+
+  <!-- ── EDUCATION ── -->
+  <section class="flex items-center justify-center px-6 py-16 bg-[#e7f9f9]">
+    <div class="max-w-4xl w-full">
+      <h2 class="font-display text-4xl font-black text-[#0f4c5c] mb-12 text-center">Mijn Opleiding</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Card 1 -->
+        <div class="anim-5 bg-white rounded-2xl shadow-md p-8 border border-[#c8eeee]">
+          <p class="text-xs font-semibold tracking-[.2em] uppercase text-[#b19847] mb-2">2017 — 2024</p>
+          <h3 class="font-display text-2xl font-black text-[#0f4c5c] mb-1">Vito Hoogstraten</h3>
+          <p class="text-sm uppercase tracking-widest text-[#1a6e6e] mb-4">Secundair Onderwijs</p>
+          <div class="w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded mb-4"></div>
+          <p class="text-base font-light leading-relaxed text-[#2d6060]">
+            In Vito Hoogstraten voltooide ik mijn secundaire opleiding in mechanische machinebesturing.
+            Tijdens mijn schooltijd bouwde ik een sterke basis in technische vakken en ontwikkelde ik
+            probleemoplossende vaardigheden die van onschatbare waarde zijn gebleken in mijn IT-studies.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="anim-5 bg-white rounded-2xl shadow-md p-8 border border-[#c8eeee]">
+          <p class="text-xs font-semibold tracking-[.2em] uppercase text-[#b19847] mb-2">2024 — heden</p>
+          <h3 class="font-display text-2xl font-black text-[#0f4c5c] mb-1">Thomas More Geel</h3>
+          <p class="text-sm uppercase tracking-widest text-[#1a6e6e] mb-4">Bachelor Toegepaste Informatica</p>
+          <div class="w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded mb-4"></div>
+          <p class="text-base font-light leading-relaxed text-[#2d6060]">
+            Momenteel studeer ik Toegepaste Informatica aan Thomas More Geel, waar ik mijn vaardigheden
+            in webontwikkeling, software-engineering en IT-oplossingen verder verfijn. Ik ben gepassioneerd
+            door het creëren van innovatieve applicaties en eager om mijn kennis toe te passen in echte projecten.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="anim-2 flex items-center justify-center px-6 py-16 bg-[#e7f9f9]">
+    <div class="max-w-4xl w-full flex flex-col items-center text-center space-y-6">
+      <h2 class="font-display text-5xl font-black text-[#0f4c5c] leading-tight">
+        Benieuwd naar mijn projecten of CV?
+      </h2>
+      <div class="w-12 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
+      <p class="text-base font-light leading-relaxed text-[#2d6060] max-w-md">
+        Bekijk de projecten die ik heb gebouwd en het CV dat ik heb gemaakt van webapplicaties tot creatieve experimenten.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="html/projects.html"
+           class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#0f4c5c] font-semibold text-white text-sm tracking-wide shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          Bekijk Projecten
+        </a>
+        <a href="html/cv.html"
+           class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#0f4c5c] font-semibold text-white text-sm tracking-wide shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          Mijn CV
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="bg-[#0f4c5c] px-6 py-12">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-6">
+
+      <h3 class="font-display text-2xl font-black text-white">Arne Van Gorp</h3>
+      <p class="text-sm tracking-widest uppercase text-[#7ecece]">IT-student &amp; Webontwikkelaar</p>
+
+      <div class="w-12 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
+
+      <!-- Social icons -->
+      <div class="flex items-center gap-6">
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/vangorparne/" target="_blank" rel="noopener"
+           class="text-[#7ecece] hover:text-white transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.609.074-3.157.52-4.31 1.673C1.59 2.896 1.144 4.444 1.07 6.053 1.014 7.333 1 7.741 1 12c0 4.259.014 4.667.072 5.947.074 1.609.52 3.157 1.673 4.31 1.153 1.153 2.701 1.599 4.31 1.673C8.333 23.986 8.741 24 12 24s3.667-.014 4.947-.072c1.609-.074 3.157-.52 4.31-1.673 1.153-1.153 1.599-2.701 1.673-4.31.058-1.28.072-1.688.072-5.947 0-4.259-.014-4.667-.072-5.947-.074-1.609-.52-3.157-1.673-4.31-1.153-1.153-2.701-1.599-4.31-1.673C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/arne.vangorp.5" target="_blank" rel="noopener"
+           class="text-[#7ecece] hover:text-white transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.027 4.388 11.021 10.125 11.927v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.927-1.956 1.874v2.25h3.328l-.532 3.49h-2.796v8.437C19.612 23.094 24 18.1 24 12.073z"/>
+          </svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/arne-van-gorp-a9a252331/" target="_blank" rel="noopener"
+           class="text-[#7ecece] hover:text-white transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+      </div>
+
+      <p class="text-xs text-[#7ecece] mt-2">© 2025 Arne Van Gorp · Alle rechten voorbehouden</p>
+    </div>
+  </footer>
+
+</body>
+</html>
