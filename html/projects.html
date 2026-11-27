@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../JS/mode-init.js"></script>
+  <script src="../JS/site.js" defer></script>
   <title>Projecten — Arne Van Gorp</title>
   <meta name="description" content="Een overzicht van mijn projecten per schooljaar.">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="../css/style.css" rel="stylesheet">
   <link href="../css/project.css" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -26,18 +29,38 @@
 <body class="bg-[#e7f9f9] font-body">
 
   <!-- ── NAVBAR ── -->
-  <header class="sticky top-0 z-50 bg-[#e7f9f9]" style="box-shadow: 0 2px 6px rgba(0,0,0,0.12)">
-    <div class="max-w-5xl mx-auto w-full h-20 flex items-center px-6">
-      <img src="../favicon.svg" alt="logo" width="40" height="40">
-      <a href="../index.html" class="font-display text-xl font-black text-[#d4af37] tracking-tight">Arne Van Gorp</a>
-      <div class="flex-1"></div>
-      <nav class="flex items-center gap-1">
-        <a href="../index.html" class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Home</a>
-        <a href="../html/about.html" class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Over Mij</a>
-        <a href="../html/projects.html" class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Projecten</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="site-brand">
+        <img src="../favicon.svg" alt="" width="40" height="40">
+        <span>Arne Van Gorp</span>
+      </a>
+      <nav class="site-nav" aria-label="Hoofdnavigatie">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../html/about.html" class="nav-link">Over Mij</a>
+        <a href="../html/projects.html" class="nav-link" aria-current="page">Projecten</a>
+        <button type="button" class="mode-toggle" data-mode-toggle>Pixelmodus</button>
       </nav>
+      <button type="button" class="nav-burger" aria-label="Menu openen" aria-controls="nav-sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+  <div class="nav-backdrop" aria-hidden="true"></div>
+  <aside id="nav-sidebar" class="nav-sidebar" aria-label="Menu">
+    <div class="nav-sidebar__top">
+      <span class="nav-sidebar__title">Menu</span>
+      <button type="button" class="nav-sidebar__close" aria-label="Menu sluiten">✕</button>
+    </div>
+    <nav aria-label="Hoofdnavigatie mobiel">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../html/about.html">Over Mij</a></li>
+        <li><a href="../html/projects.html" aria-current="page">Projecten</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="mode-toggle" data-mode-toggle>Pixelmodus</button>
+  </aside>
 
   <!-- ── HERO ── -->
   <section class="max-w-5xl mx-auto px-6 pt-16 pb-4">
@@ -86,7 +109,7 @@
       <h3 class="font-display text-2xl font-black text-white">Arne Van Gorp</h3>
       <p class="font-body text-sm tracking-widest uppercase text-[#7ecece]">IT-student &amp; Webontwikkelaar</p>
       <div class="w-12 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
-      <div class="flex items-center gap-6">
+      <div class="footer-social flex items-center gap-6">
         <a href="https://www.instagram.com/vangorparne/" target="_blank" rel="noopener" class="text-[#7ecece] hover:text-white transition-colors duration-200">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.609.074-3.157.52-4.31 1.673C1.59 2.896 1.144 4.444 1.07 6.053 1.014 7.333 1 7.741 1 12c0 4.259.014 4.667.072 5.947.074 1.609.52 3.157 1.673 4.31 1.153 1.153 2.701 1.599 4.31 1.673C8.333 23.986 8.741 24 12 24s3.667-.014 4.947-.072c1.609-.074 3.157-.52 4.31-1.673 1.153-1.153 1.599-2.701 1.673-4.31.058-1.28.072-1.688.072-5.947 0-4.259-.014-4.667-.072-5.947-.074-1.609-.52-3.157-1.673-4.31-1.153-1.153-2.701-1.599-4.31-1.673C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
         </a>

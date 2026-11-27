@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="JS/mode-init.js"></script>
+  <script src="JS/site.js" defer></script>
   <title>Arne Van Gorp — Portfolio</title>
   <meta name="description" content="Portfolio van Arne Van Gorp, IT-student & Webontwikkelaar">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,32 +37,38 @@
 <body class="bg-[#e7f9f9] font-body">
 
   <!-- ── NAVBAR ── -->
-  <header class="sticky top-0 z-50 bg-[#e7f9f9]" style="box-shadow: 0 2px 6px rgba(0,0,0,0.12)">
-    <div class="max-w-5xl mx-auto w-full h-20 flex items-center px-6">
-
-      <!-- Brand -->
-      <img src="favicon.svg" alt="logo" width="40" height="40">
-      <a href="index.html" class="font-display text-xl font-black text-[#d4af37] tracking-tight">Arne Van Gorp</a>
-
-      <div class="flex-1"></div>
-
-      <!-- Nav -->
-      <nav class="flex items-center gap-1">
-        <a href="index.html"
-           class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">
-          Home
-        </a>
-        <a href="html/about.html"
-           class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">
-          Over Mij
-        </a>
-        <a href="html/projects.html"
-           class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">
-          Projecten
-        </a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-brand">
+        <img src="favicon.svg" alt="" width="40" height="40">
+        <span>Arne Van Gorp</span>
+      </a>
+      <nav class="site-nav" aria-label="Hoofdnavigatie">
+        <a href="index.html" class="nav-link" aria-current="page">Home</a>
+        <a href="html/about.html" class="nav-link">Over Mij</a>
+        <a href="html/projects.html" class="nav-link">Projecten</a>
+        <button type="button" class="mode-toggle" data-mode-toggle>Pixelmodus</button>
       </nav>
+      <button type="button" class="nav-burger" aria-label="Menu openen" aria-controls="nav-sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+  <div class="nav-backdrop" aria-hidden="true"></div>
+  <aside id="nav-sidebar" class="nav-sidebar" aria-label="Menu">
+    <div class="nav-sidebar__top">
+      <span class="nav-sidebar__title">Menu</span>
+      <button type="button" class="nav-sidebar__close" aria-label="Menu sluiten">✕</button>
+    </div>
+    <nav aria-label="Hoofdnavigatie mobiel">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="html/about.html">Over Mij</a></li>
+        <li><a href="html/projects.html">Projecten</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="mode-toggle" data-mode-toggle>Pixelmodus</button>
+  </aside>
 
   <!-- ── HERO ── -->
   <section class="min-h-[calc(100vh-5rem)] flex items-center justify-center px-6 py-16 bg-[#e7f9f9]">
@@ -78,7 +86,7 @@
       <!-- Text -->
       <div class="space-y-4">
         <p class="anim-1 text-xs font-semibold tracking-[.2em] uppercase text-[#b19847]">Portfolio</p>
-        <h1 class="anim-2 font-display text-6xl font-black leading-tight text-[#0f4c5c]">Arne<br>Van Gorp</h1>
+        <h1 class="anim-2 font-display text-5xl sm:text-6xl font-black leading-tight text-[#0f4c5c]">Arne<br>Van Gorp</h1>
         <p class="anim-3 text-sm tracking-widest uppercase text-[#1a6e6e]">IT-student &amp; Webontwikkelaar</p>
         <div class="anim-4 w-12 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
         <p class="anim-5 text-base font-light leading-relaxed text-[#2d6060]">
@@ -132,7 +140,7 @@
   <!-- ── CTA ── -->
   <section class="anim-2 flex items-center justify-center px-6 py-16 bg-[#e7f9f9]">
     <div class="max-w-4xl w-full flex flex-col items-center text-center space-y-6">
-      <h2 class="font-display text-5xl font-black text-[#0f4c5c] leading-tight">
+      <h2 class="font-display text-4xl sm:text-5xl font-black text-[#0f4c5c] leading-tight">
         Benieuwd naar mijn projecten of CV?
       </h2>
       <div class="w-12 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
@@ -162,7 +170,7 @@
       <div class="w-12 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
 
       <!-- Social icons -->
-      <div class="flex items-center gap-6">
+      <div class="footer-social flex items-center gap-6">
 
         <!-- Instagram -->
         <a href="https://www.instagram.com/vangorparne/" target="_blank" rel="noopener"

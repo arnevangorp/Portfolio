@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../JS/mode-init.js"></script>
+  <script src="../JS/site.js" defer></script>
   <title>404 — Arne Van Gorp</title>
   <meta name="description" content="Pagina niet gevonden">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -207,19 +209,39 @@
 </head>
 <body class="bg-[#e7f9f9]">
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-50 bg-[#e7f9f9]" style="box-shadow: 0 2px 6px rgba(0,0,0,0.12)">
-    <div class="max-w-5xl mx-auto w-full h-20 flex items-center px-6">
-      <img src="../favicon.svg" alt="logo" width="40" height="40">
-      <a href="../index.html" class="hero-name text-xl font-black text-[#d4af37] tracking-tight ml-2">Arne Van Gorp</a>
-      <div class="flex-1"></div>
-      <nav class="flex items-center gap-1">
-        <a href="../index.html"         class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Home</a>
-        <a href="../html/about.html"    class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Over Mij</a>
-        <a href="../html/projects.html" class="nav-link text-black uppercase font-semibold text-sm tracking-wide px-4 py-1.5 rounded hover:text-black transition-colors duration-150">Projecten</a>
+  <!-- ── NAVBAR ── -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="site-brand">
+        <img src="../favicon.svg" alt="" width="40" height="40">
+        <span>Arne Van Gorp</span>
+      </a>
+      <nav class="site-nav" aria-label="Hoofdnavigatie">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../html/about.html" class="nav-link">Over Mij</a>
+        <a href="../html/projects.html" class="nav-link">Projecten</a>
+        <button type="button" class="mode-toggle" data-mode-toggle>Pixelmodus</button>
       </nav>
+      <button type="button" class="nav-burger" aria-label="Menu openen" aria-controls="nav-sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+  <div class="nav-backdrop" aria-hidden="true"></div>
+  <aside id="nav-sidebar" class="nav-sidebar" aria-label="Menu">
+    <div class="nav-sidebar__top">
+      <span class="nav-sidebar__title">Menu</span>
+      <button type="button" class="nav-sidebar__close" aria-label="Menu sluiten">✕</button>
+    </div>
+    <nav aria-label="Hoofdnavigatie mobiel">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../html/about.html">Over Mij</a></li>
+        <li><a href="../html/projects.html">Projecten</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="mode-toggle" data-mode-toggle>Pixelmodus</button>
+  </aside>
 
   <!-- SCENE -->
   <div class="scene">

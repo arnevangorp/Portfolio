@@ -1,0 +1,24 @@
+/*
+ * Runs in <head> before the page paints, so a visitor who chose
+ * pixel mode never sees a flash of normal mode.
+ */
+(function () {
+  var mode = 'normal';
+  try {
+    if (localStorage.getItem('portfolio-mode') === 'pixel') mode = 'pixel';
+  } catch (e) { /* storage blocked: stay in normal mode */ }
+
+  document.documentElement.dataset.mode = mode;
+
+  // Pixel font is only downloaded when pixel mode is actually used.
+  window.loadPixelFont = function () {
+    if (document.getElementById('pixel-font')) return;
+    var link = document.createElement('link');
+    link.id = 'pixel-font';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap';
+    document.head.appendChild(link);
+  };
+
+  if (mode === 'pixel') window.loadPixelFont();
+})();
