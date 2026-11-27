@@ -417,3 +417,105 @@ html[data-mode="pixel"] .site-brand { letter-spacing: 0; }
   .mode-toggle, .nav-burger, .nav-sidebar__close { transition: none !important; }
   .mode-transition { display: none; }
 }
+
+/* ═════════════════════════════════════════════════════════════
+   PIXEL CHARACTER + HOME INTRO (Phase 2)
+   ═════════════════════════════════════════════════════════════ */
+.pixel-sprite {
+  background-repeat: no-repeat;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;   /* keep sprite edges sharp when scaled */
+}
+
+/* Profile photo button */
+.hero-avatar {
+  --s: 3;                        /* sprite scale, set by JS */
+  position: relative;
+  border: 0;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-avatar:focus-visible { outline: 3px solid var(--c-gold); outline-offset: 4px; }
+.hero-avatar:active { transform: scale(.98); }
+.hero-avatar__photo { border-radius: 8px; }
+.hero-avatar__stage,
+.hero-avatar__mosaic {
+  position: absolute;
+  inset: .25rem;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.hero-avatar__stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--c-bg);
+  visibility: hidden;
+}
+.hero-avatar__mosaic { width: calc(100% - .5rem); height: calc(100% - .5rem); }
+.hero-avatar.is-pixel .hero-avatar__stage { visibility: visible; }
+.hero-avatar.is-pixel .hero-avatar__photo { visibility: hidden; }
+.hero-avatar__sprite {
+  width: calc(56px * var(--s));
+  height: calc(96px * var(--s));
+  margin-bottom: calc(6px * var(--s));
+  background-size: calc(672px * var(--s)) calc(96px * var(--s));
+}
+.hero-avatar.is-pixel .hero-avatar__sprite { animation: spriteIdle 1.3s steps(2) infinite; }
+.hero-avatar.is-offscreen .hero-avatar__sprite { animation-play-state: paused; }
+@keyframes spriteIdle {
+  from { background-position: 0 0; }
+  to   { background-position: calc(-112px * var(--s)) 0; }
+}
+
+/* Intro: hide the photo before paint. Fail-safe shows it again if JS never runs. */
+html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s forwards; }
+@keyframes introFailsafe { to { opacity: 1; } }
+
+.hero-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.hero-intro > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.hero-intro__goal { z-index: 1; }
+.hero-intro__char { z-index: 3; }
+.hero-intro__ball { z-index: 4; }
+.hero-intro__ball.is-behind { z-index: 2; }
+
+.hero-intro__skip {
+  position: fixed;            /* always reachable, also when the hero is taller than the screen */
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  box-shadow: 0 4px 14px rgba(15,76,92,.15);
+  padding: .55rem 1.1rem;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-button);
+  background: var(--c-white);
+  color: var(--c-teal-dark);
+  font-weight: 600;
+  font-size: .875rem;
+  cursor: pointer;
+  transition: transform .2s var(--ease-out), box-shadow .2s ease;
+}
+@media (hover: hover) {
+  .hero-intro__skip:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,76,92,.18); }
+}
+.hero-intro__skip:focus-visible { outline: 2px solid var(--c-teal-dark); outline-offset: 3px; }
+@media (min-width: 640px) {
+  .hero-intro__skip { right: 1.5rem; bottom: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-avatar.is-pixel .hero-avatar__sprite { animation: none; }
+  .hero-intro__skip { transition: none; }
+}

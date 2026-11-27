@@ -21,4 +21,12 @@
   };
 
   if (mode === 'pixel') window.loadPixelFont();
+
+  // Home page: hide the photo before first paint when the intro is going to play.
+  if (document.documentElement.dataset.page === 'home') {
+    var seen = false;
+    try { seen = sessionStorage.getItem('portfolio-intro-seen') === '1'; } catch (e) { seen = true; }
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!seen && !reduced) document.documentElement.classList.add('intro-pending');
+  }
 })();
