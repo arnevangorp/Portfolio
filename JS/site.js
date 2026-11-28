@@ -119,4 +119,13 @@
 
   toggles.forEach(btn => btn.addEventListener('click', switchMode));
   updateToggles();
+
+  /* ── PAUSE PIXEL ENVIRONMENT ANIMATIONS OFF SCREEN ── */
+  const envParts = document.querySelectorAll('[data-env]');
+  if (envParts.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.target.classList.toggle('env-offscreen', !e.isIntersecting));
+    }, { rootMargin: '100px 0px' });
+    envParts.forEach(el => io.observe(el));
+  }
 })();

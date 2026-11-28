@@ -461,7 +461,7 @@ html[data-mode="pixel"] .site-brand { letter-spacing: 0; }
   width: calc(56px * var(--s));
   height: calc(96px * var(--s));
   margin-bottom: calc(6px * var(--s));
-  background-size: calc(672px * var(--s)) calc(96px * var(--s));
+  background-size: calc(1008px * var(--s)) calc(96px * var(--s));  /* 18 frames x 56px */
 }
 .hero-avatar.is-pixel .hero-avatar__sprite { animation: spriteIdle 1.3s steps(2) infinite; }
 .hero-avatar.is-offscreen .hero-avatar__sprite { animation-play-state: paused; }
@@ -518,4 +518,230 @@ html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s for
 @media (prefers-reduced-motion: reduce) {
   .hero-avatar.is-pixel .hero-avatar__sprite { animation: none; }
   .hero-intro__skip { transition: none; }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   CTA BUTTONS (CONTEXT 1.3): same size, 12px, grow on hover
+   ═════════════════════════════════════════════════════════════ */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 12.5rem;
+  padding: .75rem 2rem;
+  border-radius: var(--radius-button);
+  background: var(--c-teal-dark);
+  color: var(--c-white);
+  font-weight: 600;
+  font-size: .875rem;
+  letter-spacing: .025em;
+  box-shadow: 0 4px 6px rgba(0,0,0,.1);
+  transition: transform .3s var(--ease-out), box-shadow .3s ease;
+}
+@media (hover: hover) {
+  .cta-btn:hover { transform: scale(1.05); box-shadow: 0 10px 24px rgba(15,76,92,.25); }
+}
+.cta-btn:active { transform: scale(.97); transition-duration: .1s; }
+.cta-btn:focus-visible { outline: 2px solid var(--c-teal-dark); outline-offset: 3px; }
+
+/* ═════════════════════════════════════════════════════════════
+   PIXEL MODE HOME ENVIRONMENT (Phase 3)
+   Land -> shore -> water surface -> shallow water -> deep water.
+   Background images only download once these pixel-mode rules apply.
+   ═════════════════════════════════════════════════════════════ */
+:root {
+  --px: 3px;                     /* size of one environment pixel */
+  --c-grass-light: #8cc46a;
+  --c-grass: #5a9e4b;
+  --c-grass-dark: #3e7a3a;
+  --c-outline: #2b2730;
+}
+@media (min-width: 1024px) {
+  :root { --px: 4px; }
+}
+
+.env-shore, .env-surface, .env-depth, .env-decor { display: none; }
+
+html[data-mode="pixel"] .env-shore,
+html[data-mode="pixel"] .env-surface,
+html[data-mode="pixel"] .env-depth,
+html[data-mode="pixel"] .env-decor { display: block; }
+
+html[data-mode="pixel"] [data-env] .env-content { position: relative; z-index: 1; }
+.env-decor { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.env-decor > span { position: absolute; display: block; }
+
+/* ── 1. Land ── */
+html[data-mode="pixel"] .env-land {
+  padding-bottom: calc(4rem + 22 * var(--px));
+}
+html[data-mode="pixel"] .env-land::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c-grass) url('../images/pixel/env/grass.png') 0 0 / calc(32 * var(--px)) calc(32 * var(--px)) repeat;
+  image-rendering: pixelated;
+}
+html[data-mode="pixel"] .hero-text {
+  padding: 1.5rem;
+  background: var(--c-white);
+  border: 3px solid var(--c-outline);
+  box-shadow: inset 0 0 0 3px var(--c-border), 0 var(--px) 0 var(--c-grass-dark);
+}
+.env-shore {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(22 * var(--px));
+  background: url('../images/pixel/env/shore.png') 0 0 / calc(32 * var(--px)) 100% repeat-x;
+}
+
+/* ── 2. Water surface ── */
+.env-surface {
+  height: calc(20 * var(--px));
+  background:
+    url('../images/pixel/env/waves.png') 0 0 / calc(32 * var(--px)) calc(10 * var(--px)) repeat-x,
+    url('../images/pixel/env/waves.png') 0 calc(10 * var(--px)) / calc(32 * var(--px)) calc(10 * var(--px)) repeat-x,
+    var(--c-teal-light);
+  animation: envWaves 2.4s steps(16) infinite;
+}
+@keyframes envWaves {
+  from { background-position: 0 0, 0 calc(10 * var(--px)); }
+  to   { background-position: calc(32 * var(--px)) 0, calc(-32 * var(--px)) calc(10 * var(--px)); }
+}
+
+/* ── 3. Shallow water (education) ── */
+html[data-mode="pixel"] .env-shallow {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--c-teal-light);
+}
+.env-caustics {
+  inset: 0;
+  background: url('../images/pixel/env/caustics.png') 0 0 / calc(48 * var(--px)) calc(48 * var(--px)) repeat;
+  animation: envDrift 24s steps(48) infinite;
+}
+@keyframes envDrift {
+  to { background-position: calc(48 * var(--px)) calc(48 * var(--px)); }
+}
+.env-fish {
+  left: 0;
+  width: calc(16 * var(--px));
+  height: calc(10 * var(--px));
+  background: url('../images/pixel/env/fish.png') 0 0 / calc(32 * var(--px)) 100% no-repeat;
+  animation: envFlap .5s steps(2) infinite, envSwim 26s linear infinite;
+}
+.env-fish--1 { top: 18%; }
+.env-fish--2 { top: 72%; animation-duration: .6s, 34s; animation-delay: 0s, -14s; animation-name: envFlap, envSwimBack; }
+@keyframes envFlap { to { background-position: calc(-32 * var(--px)) 0; } }
+@keyframes envSwim {
+  from { transform: translateX(calc(-20 * var(--px))); }
+  to   { transform: translateX(100vw); }
+}
+@keyframes envSwimBack {
+  from { transform: translateX(100vw) scaleX(-1); }
+  to   { transform: translateX(calc(-20 * var(--px))) scaleX(-1); }
+}
+html[data-mode="pixel"] .edu-card {
+  border-radius: 0;
+  border: 3px solid var(--c-outline);
+  box-shadow: inset 0 0 0 3px var(--c-border), 0 var(--px) 0 var(--c-teal-mid);
+}
+html[data-mode="pixel"] .edu-card .bg-gradient-to-r { background: var(--c-gold-bright); }
+
+/* ── 4. Getting deeper ── */
+.env-depth {
+  height: calc(20 * var(--px));
+  background: url('../images/pixel/env/depth.png') 0 0 / calc(32 * var(--px)) 100% repeat-x;
+}
+
+/* ── 5. Deep water (projects + CV) ── */
+html[data-mode="pixel"] .env-deep {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--c-teal-dark);
+  padding-bottom: calc(4rem + 22 * var(--px));
+}
+html[data-mode="pixel"] .env-deep h2 { color: var(--c-white); }
+html[data-mode="pixel"] .env-deep p { color: var(--c-bg); }
+html[data-mode="pixel"] .env-deep .bg-gradient-to-r { background: var(--c-gold-bright); }
+.env-rays {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(48 * var(--px));
+  background: url('../images/pixel/env/rays.png') 0 0 / calc(64 * var(--px)) 100% repeat-x;
+  animation: envRays 9s steps(2) infinite alternate;
+}
+@keyframes envRays { to { background-position: calc(2 * var(--px)) 0; } }
+.env-bubble {
+  bottom: calc(18 * var(--px));
+  width: calc(8 * var(--px));
+  height: calc(8 * var(--px));
+  background: url('../images/pixel/env/bubbles.png') 0 0 / calc(24 * var(--px)) 100% no-repeat;
+  animation: envRise 7s steps(28) infinite;
+  opacity: 0;
+}
+.env-bubble--1 { left: 8%;  animation-delay: 0s; }
+.env-bubble--2 { left: 22%; animation-delay: -2.5s; animation-duration: 8s;   background-position: calc(-8 * var(--px)) 0; }
+.env-bubble--3 { left: 78%; animation-delay: -1s;   animation-duration: 6.5s; background-position: calc(-16 * var(--px)) 0; }
+.env-bubble--4 { left: 90%; animation-delay: -4.5s; }
+.env-bubble--5 { left: 55%; animation-delay: -5.5s; animation-duration: 9s;   background-position: calc(-8 * var(--px)) 0; }
+@keyframes envRise {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  8%   { opacity: 1; }
+  50%  { transform: translate(var(--px), -18rem); }
+  85%  { opacity: 1; }
+  100% { transform: translate(calc(-1 * var(--px)), -36rem); opacity: 0; }
+}
+.env-seaweed {
+  bottom: calc(12 * var(--px));
+  width: calc(14 * var(--px));
+  height: calc(40 * var(--px));
+  background: url('../images/pixel/env/seaweed.png') 0 0 / calc(28 * var(--px)) 100% no-repeat;
+  animation: envSway 1.8s steps(2) infinite;
+}
+.env-seaweed--1 { left: 4%; }
+.env-seaweed--2 { left: 16%; animation-delay: -.9s; height: calc(30 * var(--px)); }
+.env-seaweed--3 { right: 7%; animation-delay: -.4s; }
+@keyframes envSway { to { background-position: calc(-28 * var(--px)) 0; } }
+.env-seabed {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(22 * var(--px));
+  background: url('../images/pixel/env/seabed.png') 0 0 / calc(64 * var(--px)) 100% repeat-x;
+}
+
+/* Pixel-mode CTA buttons */
+html[data-mode="pixel"] .cta-btn {
+  background: var(--c-white);
+  color: var(--c-teal-dark);
+  border: 3px solid var(--c-outline);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--c-border), 0 var(--px) 0 var(--c-outline);
+}
+@media (hover: hover) {
+  html[data-mode="pixel"] .cta-btn:hover {
+    transform: scale(1.05);
+    box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--c-border), 0 var(--px) 0 var(--c-outline);
+  }
+}
+html[data-mode="pixel"] .cta-btn:active {
+  transform: translateY(var(--px));
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--c-border), 0 0 0 var(--c-outline);
+}
+html[data-mode="pixel"] .cta-btn:focus-visible { outline-color: var(--c-white); }
+
+/* Pause environment animations that are off screen */
+.env-surface.env-offscreen,
+.env-offscreen .env-decor > span { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-surface, .env-caustics, .env-rays, .env-seaweed,
+  .env-fish, .env-bubble { animation: none !important; }
+  .env-fish--2 { transform: translateX(60vw) scaleX(-1); }
+  .env-fish--1 { transform: translateX(20vw); }
+  .env-bubble { opacity: 1; }
+  .cta-btn { transition: none; }
 }

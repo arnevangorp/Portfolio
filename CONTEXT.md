@@ -422,9 +422,9 @@ Update this section after approved implementations.
 - [ ] Design system
 - [ ] Responsive navigation
 - [ ] Mode-switching system
-- [ ] Pixelated character
-- [ ] Football introduction animation
-- [ ] Profile picture transformation
+- [x] Pixelated character
+- [x] Football introduction animation
+- [x] Profile picture transformation
 - [ ] Underwater environment
 - [ ] Interactive timeline
 - [ ] Hobby-themed sections
@@ -433,3 +433,19 @@ Update this section after approved implementations.
 - [ ] Pixelated footer
 - [ ] Performance optimization
 - [ ] Responsive testing
+
+## Pixel character sprite sheet
+
+`images/pixel/character.png` — 18 frames of 56 x 96 px, in this order:
+
+| Frames | Animation | Used in |
+|--------|-----------|---------|
+| 0–1 | Idle (front, hands in pockets) | Home intro, profile picture |
+| 2–7 | Running (side, facing right) | Home intro |
+| 8 | Standing (side) / turning | Home intro |
+| 9 | Standing (back) / turning | Home intro |
+| 10–11 | Football shot (wind-up, strike) | Home intro |
+| 12–15 | Walking (side, facing right) | Ready for the timeline (Phase 4) |
+| 16–17 | Dialogue (front, talking) | Ready for project dialogue (Phase 5) |
+
+Also available: `ball.png` (3 rolling frames, 10 x 10 px) and `goal.png` (still + net ripple, 64 x 40 px).

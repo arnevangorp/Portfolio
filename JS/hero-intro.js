@@ -20,10 +20,11 @@
 
   const assetBase = new URL('../images/pixel/', document.currentScript.src).href;
   const SHEETS = {
-    character: { url: assetBase + 'character.png', w: 56, h: 96, count: 12 },
+    character: { url: assetBase + 'character.png', w: 56, h: 96, count: 18 },
     ball: { url: assetBase + 'ball.png', w: 10, h: 10, count: 3 },
     goal: { url: assetBase + 'goal.png', w: 64, h: 40, count: 2 },
   };
+  // Frames 12-17 (walk, talk) are used by later phases (timeline, project dialogue).
   const F = { idleA: 0, idleB: 1, run: [2, 3, 4, 5, 6, 7], side: 8, back: 9, kick0: 10, kick1: 11 };
   const SESSION_KEY = 'portfolio-intro-seen';
 
