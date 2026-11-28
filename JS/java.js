@@ -71,9 +71,9 @@ soft: ["Scrum- en sprint samenwerking", "Nauwkeurigheid", "Creativiteit"]
       <line x1="2" y1="12" x2="12" y2="2"/><polyline points="5,2 12,2 12,9"/>
     </svg>`;
 
-    function imgOrPlaceholder(src, imgCls, placeholderCls) {
+    function imgOrPlaceholder(src, imgCls, placeholderCls, alt = 'Project afbeelding') {
       return src
-        ? `<img src="${src}" alt="Project afbeelding" class="${imgCls}">`
+        ? `<img src="${src}" alt="${alt}" class="${imgCls}" loading="lazy">`
         : `<div class="${placeholderCls}">${imgPlaceholderSVG}</div>`;
     }
 
@@ -97,7 +97,7 @@ soft: ["Scrum- en sprint samenwerking", "Nauwkeurigheid", "Creativiteit"]
       div.setAttribute('tabindex', '0');
       div.setAttribute('aria-label', `Open project: ${p.title}`);
       div.innerHTML = `
-        ${imgOrPlaceholder(p.image, 'card-img', 'card-img-placeholder')}
+        ${imgOrPlaceholder(p.image, 'card-img', 'card-img-placeholder', '')}
         <div class="card-body">
           <div style="display:flex;flex-wrap:wrap;gap:5px;">${makeBadges(p)}</div>
           <p style="font-weight:700;font-size:15px;color:#0f4c5c;line-height:1.3;margin:0;">${p.title}</p>
@@ -107,39 +107,71 @@ soft: ["Scrum- en sprint samenwerking", "Nauwkeurigheid", "Creativiteit"]
             ${p.hard.slice(0,1).map(t=>`<span class="tag tag-hard">${t}</span>`).join('')}
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
-            <span style="font-size:12px;color:#7aadad;">Meer info</span>
+            <span style="font-size:12px;color:#1a6e6e;font-weight:600;">Meer info</span>
             <div class="card-arrow">${arrowSVG}</div>
           </div>
         </div>
       `;
       div.addEventListener('click', () => openModal(idx));
-      div.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openModal(idx); });
+      div.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(idx); }
+      });
       return div;
     }
 
+    const overlay = document.getElementById('modal-overlay');
+    const modalBox = document.getElementById('modal-box');
+    let lastFocus = null;
+
     function openModal(idx) {
       const p = projects[idx];
+      lastFocus = document.activeElement;
       document.getElementById('m-eyebrow').textContent = p.year === 2 ? '2de jaar — 2025–2026' : '1ste jaar — 2024–2025';
       document.getElementById('m-title').textContent = p.title;
       document.getElementById('m-desc').textContent = p.fullDesc;
       document.getElementById('m-badges').innerHTML = makeBadges(p);
-      document.getElementById('m-img-wrap').innerHTML = imgOrPlaceholder(p.image, 'modal-img', 'modal-img-placeholder');
+      document.getElementById('m-img-wrap').innerHTML = imgOrPlaceholder(p.image, 'modal-img', 'modal-img-placeholder', `Afbeelding van ${p.title}`);
       document.getElementById('m-tools').innerHTML = makeTags(p.tools, 'tag-tool');
       document.getElementById('m-hard').innerHTML = makeTags(p.hard, 'tag-hard');
       document.getElementById('m-soft').innerHTML = makeTags(p.soft, 'tag-soft');
-      document.getElementById('modal-overlay').classList.add('open');
+      overlay.classList.remove('closing');
+      overlay.classList.add('open');
+      document.body.classList.add('modal-open');
+      modalBox.scrollTop = 0;
       document.getElementById('modal-close').focus();
+      document.dispatchEvent(new CustomEvent('projectmodal:open', { detail: { project: p } }));
     }
 
     function closeModal() {
-      document.getElementById('modal-overlay').classList.remove('open');
+      if (!overlay.classList.contains('open') || overlay.classList.contains('closing')) return;
+      const finish = () => {
+        overlay.classList.remove('open', 'closing');
+        document.body.classList.remove('modal-open');
+        document.dispatchEvent(new CustomEvent('projectmodal:close'));
+        if (lastFocus) lastFocus.focus();
+      };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+      overlay.classList.add('closing');
+      setTimeout(finish, 180);
+    }
+
+    // Keep keyboard focus inside the open popup.
+    function trapFocus(e) {
+      const focusable = [...modalBox.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.hidden && el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
 
     document.getElementById('modal-close').addEventListener('click', closeModal);
-    document.getElementById('modal-overlay').addEventListener('click', e => {
-      if (e.target === document.getElementById('modal-overlay')) closeModal();
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') trapFocus(e);
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
     /* ── Render years newest first ── */
     const yearLabels = { 1: '1ste jaar — 2024–2025', 2: '2de jaar — 2025–2026' };
@@ -149,7 +181,7 @@ soft: ["Scrum- en sprint samenwerking", "Nauwkeurigheid", "Creativiteit"]
     years.forEach(yr => {
       const section = document.createElement('section');
       section.innerHTML = `
-        <p class="text-xs font-semibold tracking-[.2em] uppercase text-[#b19847] mb-1">Schooljaar</p>
+        <p class="text-xs font-semibold tracking-[.2em] uppercase text-[#7c6a32] mb-1">Schooljaar</p>
         <h2 class="font-display text-3xl font-black text-[#0f4c5c] mb-2">${yearLabels[yr]}</h2>
         <div class="w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded mb-8"></div>
       `;

@@ -342,7 +342,7 @@ changes, explain the impact before implementing it.
 Ask for permission before:
 
 - Introducing new icons.
-- Introducing unapproved colours.
+- Introducing unapproved colours(mostly meant with new colors not versions of colors that are already in it like lighter version of purple etc are possible but not the oppsoite like yellow for example)
 - Changing typography.
 - Installing new libraries.
 - Adding external assets.
@@ -409,3 +409,6 @@ Do not record proposed ideas as completed features.
 
 Do not change approved requirements or overwrite
 existing context without permission.
+
+## 19. versions
+from every version of context.md make 3 possible solution same thing but yet very different in design. make this possible with button on screen gving you the option to change

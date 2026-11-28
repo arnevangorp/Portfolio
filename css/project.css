@@ -84,7 +84,7 @@
     .modal-content { padding: 1.6rem 1.8rem 2rem; }
     .modal-close {
       position: absolute; top: .85rem; right: .85rem;
-      width: 32px; height: 32px; border-radius: 50%;
+      width: 32px; height: 32px; border-radius: 12px;
       background: rgba(255,255,255,.9); border: none; cursor: pointer;
       font-size: 15px; color: #0f4c5c;
       display: flex; align-items: center; justify-content: center;

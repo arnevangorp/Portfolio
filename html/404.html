@@ -186,7 +186,7 @@
     .error-text h1 {
       font-family: 'Bebas Neue', sans-serif;
       font-size: clamp(72px, 15vw, 120px);
-      color: #d4af37;
+      color: #96813c;   /* darker gold: readable on the light background */
       line-height: 1;
       letter-spacing: 4px;
     }
@@ -200,7 +200,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       padding: 12px 32px;
-      border-radius: 4px;
+      border-radius: 12px;   /* AGENTS.md: buttons are 12px */
       text-decoration: none;
       transition: background 0.2s, transform 0.15s;
     }
@@ -476,7 +476,7 @@
       barrier.classList.add('arriving');
       braking = true;
       dashes.classList.add('slowing');
-      trees.classList.add('slowing');
+      trees?.classList.add('slowing');   // #trees is optional
       skid.classList.add('visible');
     }, 2000);
 
@@ -484,8 +484,8 @@
     setTimeout(() => {
       dashes.classList.remove('slowing');
       dashes.classList.add('stopped');
-      trees.classList.remove('slowing');
-      trees.classList.add('stopped');
+      trees?.classList.remove('slowing');
+      trees?.classList.add('stopped');
       p1.classList.add('go');
       setTimeout(() => p2.classList.add('go'), 130);
       setTimeout(() => p3.classList.add('go'), 260);

@@ -425,18 +425,18 @@ Update this section after approved implementations.
 - [x] Pixelated character
 - [x] Football introduction animation
 - [x] Profile picture transformation
-- [ ] Underwater environment
-- [ ] Interactive timeline
-- [ ] Hobby-themed sections
-- [ ] Normal project popups
-- [ ] Pixelated project dialogue
+- [x] Underwater environment
+- [x] Interactive timeline
+- [x] Hobby-themed sections
+- [x] Normal project popups
+- [x] Pixelated project dialogue
 - [ ] Pixelated footer
 - [ ] Performance optimization
 - [ ] Responsive testing
 
 ## Pixel character sprite sheet
 
-`images/pixel/character.png` — 18 frames of 56 x 96 px, in this order:
+`images/pixel/character.png` — 26 frames of 56 x 96 px, in this order:
 
 | Frames | Animation | Used in |
 |--------|-----------|---------|
@@ -445,7 +445,19 @@ Update this section after approved implementations.
 | 8 | Standing (side) / turning | Home intro |
 | 9 | Standing (back) / turning | Home intro |
 | 10–11 | Football shot (wind-up, strike) | Home intro |
-| 12–15 | Walking (side, facing right) | Ready for the timeline (Phase 4) |
-| 16–17 | Dialogue (front, talking) | Ready for project dialogue (Phase 5) |
+| 12–15 | Walking (side, facing right) | Available |
+| 16–17 | Dialogue (front, talking) | Project popup dialogue (pixel mode) |
+| 18–21 | Walking towards the viewer (front) | About timeline |
+| 22–25 | Walking away from the viewer (back) | About timeline |
 
 Also available: `ball.png` (3 rolling frames, 10 x 10 px) and `goal.png` (still + net ripple, 64 x 40 px).
+
+## Pixel environment assets
+
+`images/pixel/env/` — seamless tiles and small sprites for the pixel-mode home page
+(grass, shore, waves, caustics, depth, rays, bubbles, fish, seaweed, seabed).
+They are only downloaded when pixel mode is active.
+
+## Section-specific colours
+
+- `#A50044` (garnet) and `#004D98` (blue): approved only for the FC Barcelona hobby band on the About page.
