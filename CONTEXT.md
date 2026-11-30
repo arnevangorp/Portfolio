@@ -499,6 +499,43 @@ Do not invent personal details, qualifications, work experience or skills.
 If the CV file or required information is missing, request it before
 implementing the missing content.
 
+# 4.5 404 Page — Runner Level
+
+The 404 page (`html/404.html`) keeps its existing car animation in normal
+mode. In pixelated mode, replace the car scene with a small playable runner
+level, "Level 4-0-4", built in the same style and with the same assets as the
+pixel-mode timeline level on the About page.
+
+- Show the "404" heading, the short message and the "Terug naar huis" button
+  immediately above the level (no waiting for the car animation).
+- Scenery: light-blue sky with clouds, green hills, and a ground of grass on
+  brown brick blocks (`level-sky`, `level-clouds`, `level-hills`,
+  `level-ground`), with a few floating gold blocks (`level-block`) as
+  decoration. Clouds and hills scroll slower than the ground (parallax).
+- Gameplay: the pixel character runs to the right by itself (side-run frames).
+  The visitor jumps with Space, Arrow Up or W, or by clicking/tapping the
+  level. Obstacles are brick stacks (one or two blocks high; the character can
+  land on top of them) and gaps in the ground. Running into the side of a
+  brick stack or falling into a gap shows "Au! Bijna." with an "Opnieuw"
+  button that restarts the level.
+- Every jump must be clearly possible: gaps are at most 2 tiles wide and the
+  jump is high enough for a two-block stack.
+- End: a checkpoint flag on a gold block. Reaching it clears the level: the
+  flag and block turn teal (like a selected timeline block), the character
+  idles, and a "Level gehaald!" panel offers "Terug naar huis" and "Opnieuw".
+- Start screen: a panel with "Level 4-0-4", one line of instructions and a
+  "Start" button. All panel buttons use the pixel button style (12px radius).
+- On screens narrower than 640px, the panels sit below the level instead of
+  on top of it.
+- Accessibility: the level is focusable, keyboard playable, and its state is
+  announced through a polite live region. The game only moves after the
+  visitor presses Start.
+- Performance: load the level assets and start drawing only in pixel mode;
+  stop the game when switching back to normal mode.
+- Implementation: `JS/runner.js` (canvas, nearest-neighbour scaling, level
+  pixels of 3px below 640px and 4px above) and the "404 PAGE" section in
+  `css/style.css`.
+
 # 5. Asset Consistency
 
 Use the same original pixelated character throughout
@@ -682,7 +719,7 @@ They are only downloaded when pixel mode is active.
 - `grass.png`: 128 x 128 tile with randomly scattered tufts, patches and
   flowers. Use it for all pixel-mode grass: Home, the About page (including
   the "Mijn vrije tijd" band and the football band) and the CV player profile.
-- About timeline level: `level-sky.png`, `level-clouds.png` (96 x 20),
+- About timeline level and the 404 runner level: `level-sky.png`, `level-clouds.png` (96 x 20),
   `level-hills.png` (128 x 22), `level-ground.png` (16 x 16, grass on brick
   blocks), `level-block.png` (12 x 12, gold checkpoint) and
   `level-block-on.png` (12 x 12, teal "used" block).

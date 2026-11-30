@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="../JS/mode-init.js"></script>
   <script src="../JS/site.js" defer></script>
+  <script src="../JS/runner.js" defer></script>
   <title>404 — Arne Van Gorp</title>
   <meta name="description" content="Pagina niet gevonden">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -443,6 +444,31 @@
     <p>Deze pagina bestaat niet — net als het einde van deze weg.</p>
     <a href="../index.html">↩ Terug naar huis</a>
   </div>
+
+  <!-- Pixel mode: a small runner level (JS/runner.js) -->
+  <section class="runner" data-runner aria-labelledby="runner-title">
+    <h2 id="runner-title" class="sr-only">Level 4-0-4</h2>
+    <canvas tabindex="0" aria-label="Level 4-0-4: spring over de bakstenen en putten tot aan de vlag"></canvas>
+    <div class="runner-panel" data-runner-start>
+      <p class="runner-eyebrow">Level 4-0-4</p>
+      <p class="runner-title">Deze pagina bestaat niet, maar dit level wel.</p>
+      <p class="runner-help">Spring met spatie of &uarr;, of tik op het level.</p>
+      <button type="button" class="runner-btn" data-runner-play>Start</button>
+    </div>
+    <div class="runner-panel" data-runner-fail hidden>
+      <p class="runner-title">Au! Bijna.</p>
+      <button type="button" class="runner-btn" data-runner-again>Opnieuw</button>
+    </div>
+    <div class="runner-panel" data-runner-clear hidden>
+      <p class="runner-eyebrow">Checkpoint</p>
+      <p class="runner-title">Level gehaald!</p>
+      <div class="runner-actions">
+        <a href="../index.html" class="runner-btn">Terug naar huis</a>
+        <button type="button" class="runner-btn runner-btn--light" data-runner-again>Opnieuw</button>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-runner-status></p>
+  </section>
 
   <script>
     const wheelRear  = document.getElementById('wheelRear');
