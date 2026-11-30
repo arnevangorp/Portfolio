@@ -41,6 +41,19 @@ portfolio or interrupt the overall blue visual identity.
 If a colour is not already present in the existing CSS or explicitly
 approved in this document, request permission before introducing it.
 
+Approved colours, in addition to the existing palette (`#0f4c5c`, `#1a6e6e`,
+`#7ecece`, `#c8eeee`, `#e7f9f9`, `#2d6060`, `#b19847`, `#d4af37`, white):
+
+- Pixel outline / dark: `#2b2730`.
+- Grass: `#8cc46a` (light), `#5a9e4b` (base), `#3e7a3a` (dark).
+- Character: hair `#7a4b2a`, hair shade `#4f2f1a`, hair highlight `#9c6b44`,
+  skin `#f2c7a2`, skin shade `#d9a07c`, suit `#3e3946`, suit shade `#2b2730`.
+  The hair browns may also be used for earth and brick textures.
+- Darker gold for readable text: `#7c6a32` (small text such as dates and
+  eyebrows) and `#96813c` (brand name and large "404"), instead of `#b19847`
+  or `#d4af37` on light backgrounds.
+- FC Barcelona band only: `#a50044` and `#004d98`.
+
 ## Visual Simplicity
 
 The current portfolio has too many visual elements competing for attention.
@@ -56,10 +69,11 @@ Simplify the design in both modes while retaining the main creative ideas.
 
 ## Typography
 
-- Normal mode: [FONT NAME]
-- Pixelated mode: [FONT NAME]
-
-Ask for clarification if these fonts have not been defined.
+- Normal mode: Inter for all text (headings, body, navigation, buttons, footer).
+- Pixelated mode: Pixelify Sans for all text.
+- Load Pixelify Sans only when pixel mode is used. Exception: in normal mode
+  the mode-switch button needs it for its label, so load only those letters
+  (Google Fonts `text=` subset).
 
 # 0.1 Normal and Pixelated Modes
 
@@ -89,11 +103,9 @@ visitors while still reflecting my personality.
 ## Pixelated Mode
 
 An alternative experience inspired specifically by the Generation V
-overworld exploration style of Pokémon Black and White (Nintendo DS).
+overworld exploration style of Pokémon Black and White (Nintendo DS) battle style sprites.
 
-The primary reference is the in-game exploration environment: walking
-through routes and towns, small animated trainer sprites, layered terrain,
-water, environmental depth and the game's dialogue atmosphere.
+The primary reference is the in-game fightin environment: 
 Do not use the battle-screen art, Pokémon creature sprites, official
 illustrations or older Game Boy-era sprite styles as the main reference.
 
@@ -136,6 +148,14 @@ interfaces, music or animations.
 - In pixelated mode, use a clean, modern, non-pixelated button inviting visitors to return to normal mode.
 - Keep the button's position and purpose recognizable in both modes.
 - Use clear labels or accessible names that describe the destination mode.
+- Labels: "Pixelmodus" in normal mode, "Normale modus" in pixel mode
+  (accessible names "Schakel naar pixelmodus" / "Schakel naar normale modus").
+- Normal-mode button (pixel style): Pixelify Sans bold, background `#1a6e6e`,
+  white text, 3px `#2b2730` border, a darker `#0f4c5c` inner bottom edge and
+  a hard `#2b2730` drop shadow; it presses down when clicked.
+- Pixel-mode button (modern style): Inter semibold, background `#0f4c5c`,
+  white text, no border, soft shadow, smooth hover lift.
+- Every button in the portfolio, including these, has a 12px border radius.
 - Allow visitors to switch back at any moment.
 - Preserve the current section when switching modes.
 - Save the selected mode using localStorage.
@@ -152,6 +172,9 @@ Improve its responsiveness for mobile and tablet devices.
 
 Desktop:
 - Keep the existing navigation structure and include a dedicated CV navigation item.
+  Items on every page: Home, Over Mij, Projecten, CV.
+- Mark the current page: a dark-blue (`#0f4c5c`) underline in normal mode;
+  in pixel mode a framed item with a light-blue (`#7ecece`) marker.
 - Add a mode-switching button at the end of the navbar.
 
 Mobile and tablet:
@@ -174,6 +197,9 @@ Create a pixelated variant that visually matches the
 alternative portfolio mode.
 
 Do not unnecessarily change the existing content or links.
+
+Social links (icons, open in a new tab): Instagram, Facebook, LinkedIn and
+GitHub (https://github.com/arnevangorp), in that order, in both modes.
 
 # 1. Home Section
 
@@ -290,14 +316,39 @@ home section.
   Super Mario Bros., with each milestone represented as a level or checkpoint.
 - Keep the checkpoints clearly ordered and connected along one main path.
 - Use original scenery and interface elements, not copied Mario assets.
-- In normal mode, use a clean, professional straight timeline with the
-  same chronological content and character interaction.
-- On mobile, use a straight responsive layout or a horizontally scrollable
-  track with accessible controls; never hide milestone content.
+- In normal mode, keep the current vertical timeline layout with all
+  milestone cards visible; only the character interaction changes (faster,
+  click instead of hover).
+- On mobile, all four checkpoints of the pixel level must fit on screen
+  without sideways scrolling.
+
+### Pixel Mode Level
+
+Build the pixel-mode timeline as a side-view level with original pixel art
+in approved colours (no copied Mario assets):
+
+- Sky: flat light blue (`#7ecece`) with puffy white clouds shaded in `#c8eeee`.
+- Horizon: rolling green hills and bushes in the grass greens with a dark outline.
+- Ground: a grass strip on top of brown brick blocks (hair browns), as a
+  repeating tile.
+- Checkpoints: each milestone is a floating gold block (`#d4af37`, shaded
+  `#b19847`, outlined and riveted in `#7c6a32`) showing its number, and ★
+  for the future. Place the blocks high enough that the character has to
+  jump to reach them.
+- The selected block becomes a teal "used" block (`#1a6e6e`, white number).
+- Show only the card of the selected milestone, centred below the level
+  (max. about 40rem wide). Select the first milestone on page load.
+- Reserve space for the tallest card so the page does not jump when the
+  visible card changes.
+- Keep hidden cards in the page (transparent rather than removed) so screen
+  readers can read every milestone. Without JavaScript, show all cards.
+- Block numbers must not be selectable as text when clicked.
 
 ### Character Movement
 
-When a visitor hovers over or selects a timeline milestone:
+The character moves only when a visitor clicks or taps a milestone, or selects
+it with the keyboard (Tab + Enter). Do not react to hover; it is too sensitive.
+When a milestone is selected:
 
 - The character moves quickly along the path towards the selected milestone.
 - Play the appropriate walking or running animation for the direction.
@@ -306,10 +357,13 @@ When a visitor hovers over or selects a timeline milestone:
 - Allow the character to change destination immediately if another milestone
   is selected while it is moving.
 - Stop at the selected milestone and begin the idle animation.
-
-On mobile devices, use taps instead of hover interactions. Support keyboard
-selection as well. The milestone information must be available immediately,
-without waiting for the character to reach it.
+- In pixel mode: hide the previous card, run under the selected block (side
+  run frames, mirrored when moving left), then jump straight up. When the
+  head hits the block, the block bumps up once and turns teal and its card
+  appears. Then land and idle. Clicking the visible card itself must not
+  start a new jump.
+- With reduced motion: no running, jumping or bumping; show the selected
+  block and its card immediately.
 
 The character interaction must be available in both modes. Keep the timeline
 readable and functional without animations and respect reduced-motion
@@ -329,6 +383,21 @@ visual anchor and avoid excessive decorations or competing animations.
 Create both normal and pixelated variants.
 
 Do not invent additional hobbies or personal information.
+
+In pixelated mode, the "Mijn vrije tijd" title band uses the same grass
+background as the sections around it, so the stepped top edge of the
+football band blends into green with no light-blue gaps.
+
+Grass in pixel mode must look random: use a large tile (128 x 128 px) with
+unevenly scattered tufts, dark patches and flowers, so no repeating pattern
+is visible.
+
+### Football
+
+Style the football band as a pitch (halfway line and centre circle).
+In pixelated mode, place a goal at the top of the pitch, centred above the
+content, with a white goal line across the band. Use the existing
+`goal.png` sprite as a still frame (no animation) at an integer pixel scale.
 
 ### Pokémon Collection
 
@@ -389,8 +458,8 @@ having to wait for the entire dialogue animation.
 
 # 4. CV Section
 
-Add a dedicated CV section or page-like view to the existing single-page
-application, accessible from the navbar and the Home CV button.
+Add a dedicated CV page (`html/cv.html`; the portfolio keeps separate pages),
+accessible from the navbar and the Home CV button.
 
 ## 4.1 Normal Mode
 
@@ -401,6 +470,14 @@ application, accessible from the navbar and the Home CV button.
 - Provide a clearly visible link to view or download the existing CV file,
   if that file is available in the project.
 - Ensure the layout is readable on desktop, tablet and mobile.
+- Layout: two columns on tablet and desktop, one column on mobile.
+  - Left: a dark-blue (`#0f4c5c`) profile card with the label "Curriculum
+    Vitae", my name, the short intro and a white "CV downloaden (PDF)"
+    button (`images/CV_ArneVanGorp.pdf`, downloadable); below it a Contact
+    card (phone, e-mail, location, with icons) and a Talen card (Nederlands
+    – Moedertaal, Engels – Goed, with level dots).
+  - Right: Educatie and Studentenwerk cards (each a small vertical list with
+    dot markers and gold dates), then "Vaardigheden & soft skills" as chips.
 
 ## 4.2 Pixelated Mode
 
@@ -410,6 +487,13 @@ application, accessible from the navbar and the Home CV button.
 - Retain access to the same original CV file where available.
 - Keep the blue palette and the established Generation V overworld-inspired
   visual style consistent with the rest of the portfolio.
+- Layout: a "player profile" card on the left (on top on mobile) with the
+  pixel character idling on a small strip of grass, my name in capitals,
+  "Webdesigner & IT-student" and a "CV downloaden" button. Next to it,
+  square-cornered panels with a dark outline: Educatie, Studentenwerk,
+  Vaardigheden & soft skills, Talen and Contact.
+- No stat bars, levels or invented numbers; only the existing CV information.
+- Build both modes from one HTML structure that is styled per mode.
 
 Do not invent personal details, qualifications, work experience or skills.
 If the CV file or required information is missing, request it before
@@ -449,9 +533,13 @@ appearance well enough.
   while keeping sharp pixel edges and consistent animation proportions.
 - Do not change the character's identity or appearance between sections.
 
-No approved new reference image has been supplied in this document yet.
-Request or prepare one for approval during Phase 1 before replacing the
-existing character assets. Do not treat an unapproved concept as final.
+Approved design: the battle-sprite size and style (56 x 96 px frames, more
+detail than small overworld sprites), with curly brown hair with lighter
+highlights, glasses, a light skin tone, a charcoal ("black") suit (`#3e3946`,
+shaded `#2b2730`) over a white T-shirt, dark trousers and white sneakers.
+Use selective outlining (dark outline only on the outer silhouette) and
+smooth, non-blocky limbs. This design overrides the overworld-size guidance
+above for the character.
 
 Required character animations:
 
@@ -485,7 +573,7 @@ Do not sacrifice usability for visual effects.
 
 # 7. Implementation Order
 
-Use exactly three phases for future work. Review the existing implementation
+Use exactly two phases for future work. Review the existing implementation
 first and reuse working components and assets rather than rebuilding them.
 
 ## Phase 1 — Overall Design and Visual Planning
@@ -520,20 +608,9 @@ Implement the approved designs and remaining features in the existing project.
 - Preserve existing functionality, content, links and working interactions.
 - Implement changes in manageable steps and test each affected component.
 
-## Phase 3 — Finishing Touches
-
-Polish, optimize and validate the completed portfolio.
-
-- Refine spacing, colours, typography, transitions and animations.
-- Remove unnecessary decoration and check visual consistency in both modes.
-- Optimize images, sprite sheets, lazy loading and animation performance.
-- Test desktop, tablet and mobile layouts, accessibility and reduced motion.
-- Verify navigation, mode switching, timeline, project popups and CV access.
-- Resolve bugs and perform final visual and functional checks.
-
 Only work on the phase or feature explicitly requested in the current prompt.
 Do not rebuild the entire portfolio in a single task or move to the next phase
-without approval. Follow AGENTS.md throughout all three phases.
+without approval. Follow AGENTS.md throughout both phases.
 
 # 8. Inspiration Sources
 
@@ -584,8 +661,8 @@ update its technical reference here to match the actual implementation.
 
 | Frames | Animation | Used in |
 |--------|-----------|---------|
-| 0–1 | Idle (front, hands in pockets) | Home intro, profile picture |
-| 2–7 | Running (side, facing right) | Home intro |
+| 0–1 | Idle (front, hands in pockets) | Home intro, profile picture, About timeline, CV player profile (pixel mode) |
+| 2–7 | Running (side, facing right) | Home intro, About timeline in pixel mode (frame 4 is also used in the air while jumping) |
 | 8 | Standing (side) / turning | Home intro |
 | 9 | Standing (back) / turning | Home intro |
 | 10–11 | Football shot (wind-up, strike) | Home intro |
@@ -594,13 +671,21 @@ update its technical reference here to match the actual implementation.
 | 18–21 | Walking towards the viewer (front) | About timeline |
 | 22–25 | Walking away from the viewer (back) | About timeline |
 
-Also available: `ball.png` (3 rolling frames, 10 x 10 px) and `goal.png` (still + net ripple, 64 x 40 px).
+Also available: `ball.png` (3 rolling frames, 10 x 10 px) and `goal.png` (still + net ripple, 64 x 40 px). Use `goal.png` in the Home intro and, as a still frame, at the top of the football band on the About page (pixel mode).
 
 ## Pixel environment assets
 
 `images/pixel/env/` — seamless tiles and small sprites for the pixel-mode home page
 (grass, shore, waves, caustics, depth, rays, bubbles, fish, seaweed, seabed).
 They are only downloaded when pixel mode is active.
+
+- `grass.png`: 128 x 128 tile with randomly scattered tufts, patches and
+  flowers. Use it for all pixel-mode grass: Home, the About page (including
+  the "Mijn vrije tijd" band and the football band) and the CV player profile.
+- About timeline level: `level-sky.png`, `level-clouds.png` (96 x 20),
+  `level-hills.png` (128 x 22), `level-ground.png` (16 x 16, grass on brick
+  blocks), `level-block.png` (12 x 12, gold checkpoint) and
+  `level-block-on.png` (12 x 12, teal "used" block).
 Retain this behaviour when refining the environments.
 
 ## Section-specific colours

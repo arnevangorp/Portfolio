@@ -20,7 +20,16 @@
     document.head.appendChild(link);
   };
 
-  if (mode === 'pixel') window.loadPixelFont();
+  if (mode === 'pixel') {
+    window.loadPixelFont();
+  } else {
+    // Normal mode: the mode button is a "preview" of pixel mode, so it needs the
+    // pixel font for its one word only. This subset is just a few KB.
+    var sub = document.createElement('link');
+    sub.rel = 'stylesheet';
+    sub.href = 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&text=Pixelmodus&display=swap';
+    document.head.appendChild(sub);
+  }
 
   // Home page: hide the photo before first paint when the intro is going to play.
   if (document.documentElement.dataset.page === 'home') {
