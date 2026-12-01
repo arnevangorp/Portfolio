@@ -1751,3 +1751,285 @@ html[data-mode="pixel"] .runner {
 .runner-btn:active { transform: translateY(4px); box-shadow: none; }
 .runner-btn:focus-visible { outline: 3px solid var(--c-gold-bright); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .runner-btn { transition: none; } }
+
+/* ═════════════════════════════════════════════════════════════
+   NIGHT MODE — html[data-theme="dark"]  (mode-init.js / site.js)
+   Normal mode: darker tints of the existing blues, no pure black.
+   Pixel mode: space theme (further below).
+   ═════════════════════════════════════════════════════════════ */
+:root {
+  --n-deep: #06222b;      /* deepest: pixel space sky, footer */
+  --n-page: #0a2f3a;      /* page background */
+  --n-card: #0e3b47;      /* cards, header, panels */
+  --n-raised: #124856;    /* raised / hover */
+}
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* Night toggle (header + mobile menu) */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-button);
+  border: 1.5px solid var(--c-border);
+  background: var(--c-white);
+  color: var(--c-teal-dark);
+  cursor: pointer;
+  transition: transform .2s var(--ease-out), background-color .2s ease;
+}
+.site-nav .theme-toggle { margin-left: .5rem; }
+.theme-toggle--wide { width: 100%; height: auto; min-height: 3rem; font-weight: 600; }
+.theme-toggle svg { width: 16px; height: 16px; image-rendering: pixelated; shape-rendering: crispEdges; }
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (hover: hover) { .theme-toggle:hover { transform: translateY(-2px); } }
+.theme-toggle:active { transform: scale(.95); }
+.theme-toggle:focus-visible { outline: 2px solid var(--c-teal-dark); outline-offset: 3px; }
+html[data-mode="pixel"] .theme-toggle {
+  border: 3px solid var(--c-outline);
+  box-shadow: 0 calc(var(--px) * .75) 0 var(--c-outline);
+  transition: transform .15s steps(2), box-shadow .15s steps(2);
+}
+html[data-mode="pixel"] .theme-toggle:active { transform: translateY(calc(var(--px) * .75)); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .theme-toggle { transition: none; } }
+
+/* ── Night: page + Tailwind colour classes ── */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .bg-\[\#e7f9f9\] { background-color: var(--n-page) !important; }
+html[data-theme="dark"] .bg-white { background-color: var(--n-card); }
+html[data-theme="dark"] .bg-white\/60 { background-color: rgba(14,59,71,.75); }
+html[data-theme="dark"] .text-\[\#0f4c5c\] { color: #e7f9f9; }
+html[data-theme="dark"] .text-\[\#2d6060\] { color: var(--c-border); }
+html[data-theme="dark"] .text-\[\#1a6e6e\] { color: var(--c-teal-light); }
+html[data-theme="dark"] .text-\[\#7c6a32\] { color: var(--c-gold-bright); }
+html[data-theme="dark"] .border-\[\#c8eeee\] { border-color: var(--c-teal-mid); }
+html[data-theme="dark"] .border-\[\#2d6060\]\/20 { border-color: rgba(126,206,206,.25); }
+html[data-theme="dark"] .bg-\[\#2d6060\]\/20 { background-color: rgba(126,206,206,.25); }
+html[data-theme="dark"] .site-footer { background-color: var(--n-deep); }
+html[data-theme="dark"] .shadow-md,
+html[data-theme="dark"] .shadow-xl { --tw-shadow-color: rgba(0,0,0,.35); }
+
+/* Header, navigation, sidebar */
+html[data-theme="dark"] .site-header { background: var(--n-card); box-shadow: inset 0 -1px 0 var(--c-teal-mid), 0 2px 8px rgba(0,0,0,.3); }
+html[data-theme="dark"] .site-brand { color: var(--c-gold-bright); }
+html[data-theme="dark"] .site-nav .nav-link { color: #e7f9f9; }
+html[data-theme="dark"] .site-nav .nav-link::after { background: var(--c-teal-light); }
+html[data-theme="dark"] .nav-burger,
+html[data-theme="dark"] .nav-sidebar__close,
+html[data-theme="dark"] .theme-toggle { background: var(--n-raised); border-color: var(--c-teal-mid); color: #e7f9f9; }
+html[data-theme="dark"] .nav-burger span { background: #e7f9f9; }
+html[data-theme="dark"] .nav-sidebar { background: var(--n-card); box-shadow: -8px 0 24px rgba(0,0,0,.4); }
+html[data-theme="dark"] .nav-backdrop { background: rgba(6,34,43,.6); }
+html[data-theme="dark"] .nav-sidebar__title,
+html[data-theme="dark"] .nav-sidebar ul a { color: #e7f9f9; border-color: var(--c-teal-mid); }
+html[data-theme="dark"] .nav-sidebar ul a[aria-current="page"] { color: var(--c-white); box-shadow: inset 3px 0 0 var(--c-teal-light); }
+html[data-theme="dark"] .mode-toggle:focus-visible,
+html[data-theme="dark"] .nav-burger:focus-visible,
+html[data-theme="dark"] .nav-sidebar__close:focus-visible,
+html[data-theme="dark"] .theme-toggle:focus-visible { outline-color: var(--c-teal-light); }
+html[data-theme="dark"] .mode-transition { background: var(--n-deep); }
+
+/* Home */
+html[data-theme="dark"] .hero-avatar__stage { background: var(--n-card); }
+html[data-theme="dark"] .hero-intro__skip { background: var(--n-card); border-color: var(--c-teal-mid); color: #e7f9f9; }
+html[data-theme="dark"] .cta-btn { background: var(--c-teal-light); color: var(--n-page); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+html[data-theme="dark"] .cta-btn:focus-visible { outline-color: var(--c-teal-light); }
+
+/* About: timeline + hobbies */
+html[data-theme="dark"] .tl-marker:not(.tl-marker--future) { background-color: var(--c-teal-mid); }
+html[data-theme="dark"] .timeline-step.is-current .tl-marker { box-shadow: 0 0 0 3px var(--n-page), 0 0 0 6px var(--c-gold-bright); }
+html[data-theme="dark"] .timeline-card--future { background: var(--n-raised) !important; border-color: var(--c-gold-bright) !important; }
+html[data-theme="dark"] .timeline-step:focus-visible .timeline-card { outline-color: var(--c-teal-light); }
+html[data-theme="dark"] .about-blob { opacity: .2; }
+html[data-theme="dark"] .hobbies-head { background: var(--n-page); }
+html[data-theme="dark"] .hobby--football,
+html[data-theme="dark"] .hobby--barca { box-shadow: inset 0 0 0 100vmax rgba(6,34,43,.35); }
+html[data-theme="dark"] .hobby--football .hobby-text,
+html[data-theme="dark"] .hobby--collect .hobby-text { background: var(--n-card); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+html[data-theme="dark"] .hobby--gaming { background: var(--n-deep); }
+html[data-theme="dark"] .hobby--collect { background: var(--n-raised); }
+html[data-theme="dark"] .hobby-frame { background: var(--c-teal-mid); }
+html[data-theme="dark"] .hobby--barca .hobby-frame,
+html[data-theme="dark"] .hobby--collect .hobby-frame { background: var(--c-gold-bright); }
+html[data-theme="dark"] .hobby-textlink { color: var(--c-teal-light); }
+html[data-theme="dark"] .hobby-link:focus-visible,
+html[data-theme="dark"] .hobby-textlink:focus-visible { outline-color: var(--c-teal-light); }
+
+/* Projects (cards are built in java.js with some inline colours) */
+html[data-theme="dark"] .project-card { background: var(--n-card); border-color: var(--c-teal-mid); }
+html[data-theme="dark"] .project-card:hover { box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+html[data-theme="dark"] .project-card p[style*="#0f4c5c"] { color: #e7f9f9 !important; }
+html[data-theme="dark"] .project-card p[style*="#2d6060"] { color: var(--c-border) !important; }
+html[data-theme="dark"] .project-card span[style*="#1a6e6e"] { color: var(--c-teal-light) !important; }
+html[data-theme="dark"] .card-img-placeholder,
+html[data-theme="dark"] .modal-img-placeholder { background: var(--n-raised); }
+html[data-theme="dark"] .badge-school, html[data-theme="dark"] .tag-tool { background: var(--n-raised); color: var(--c-teal-light); }
+html[data-theme="dark"] .badge-group,  html[data-theme="dark"] .tag-hard { background: var(--n-raised); color: var(--c-gold-bright); }
+html[data-theme="dark"] .badge-solo,   html[data-theme="dark"] .tag-soft { background: var(--n-raised); color: #b4dba0; }   /* lighter tint of the approved grass green */
+html[data-theme="dark"] .card-arrow { background: var(--n-raised); }
+html[data-theme="dark"] .card-arrow svg { stroke: #e7f9f9; }
+html[data-theme="dark"] .project-card:hover .card-arrow { background: var(--c-teal-light); }
+html[data-theme="dark"] .project-card:hover .card-arrow svg { stroke: var(--n-page); }
+html[data-theme="dark"] .project-card:focus-visible { outline-color: var(--c-teal-light); }
+html[data-theme="dark"] .modal-wrap { background: rgba(6,34,43,.7); }
+html[data-theme="dark"] .modal-box { background: var(--n-card); color: var(--c-border); }
+html[data-theme="dark"] .modal-section-title { color: #e7f9f9; }
+html[data-theme="dark"] .modal-close { background: var(--n-raised); color: #e7f9f9; }
+html[data-theme="dark"] .modal-close:hover { background: var(--c-teal-mid); }
+html[data-theme="dark"] .dialogue { background: var(--n-card); box-shadow: inset 0 0 0 3px var(--c-teal-mid), 0 var(--px) 0 rgba(0,0,0,.35); }
+html[data-theme="dark"] .dialogue-text { color: #e7f9f9; }
+html[data-theme="dark"] .dialogue-progress { color: var(--c-teal-light); }
+
+/* CV */
+html[data-theme="dark"] .cv { color: var(--c-border); }
+html[data-theme="dark"] .cv-profile { background: var(--n-raised); box-shadow: inset 0 0 0 1px var(--c-teal-mid); }
+html[data-theme="dark"] .cv-download { background: var(--c-teal-light); color: var(--n-page); }
+html[data-theme="dark"] .cv-card { background: var(--n-card); border-color: var(--c-teal-mid); }
+html[data-theme="dark"] .cv-h,
+html[data-theme="dark"] .cv-lang,
+html[data-theme="dark"] .cv-item-title { color: #e7f9f9; }
+html[data-theme="dark"] .cv-contact .cv-icon,
+html[data-theme="dark"] .cv-contact a:hover { color: var(--c-teal-light); }
+html[data-theme="dark"] .cv-list { border-color: var(--c-teal-mid); }
+html[data-theme="dark"] .cv-list li::before { background: var(--c-teal-light); }
+html[data-theme="dark"] .cv-item-date { color: var(--c-gold-bright); }
+html[data-theme="dark"] .cv-chips li { background: var(--n-raised); color: #e7f9f9; }
+html[data-theme="dark"] .cv-chips--soft li { background: transparent; border-color: var(--c-teal-mid); color: var(--c-border); }
+html[data-theme="dark"] .skill-dot.filled { background: var(--c-teal-light); }
+html[data-theme="dark"] .skill-dot.empty { background: var(--c-teal-mid); }
+html[data-theme="dark"] .cv-contact a:focus-visible { outline-color: var(--c-teal-light); }
+
+/* 404 page at night (normal mode keeps the car scene, darker) */
+html[data-theme="dark"] .error-text p { color: var(--c-border); }
+html[data-theme="dark"] .error-text h1 { color: var(--c-gold-bright); }
+
+/* ── Night + pixel mode: SPACE ───────────────────────────────── */
+.space-decor, .black-hole { display: none; }
+html[data-theme="dark"][data-mode="pixel"] {
+  --space: var(--n-deep) url('../images/pixel/env/space-stars.png') 0 0 / calc(96 * var(--px)) calc(96 * var(--px)) repeat;
+}
+/* Star field instead of grass, water and floor tiles */
+html[data-theme="dark"][data-mode="pixel"] body,
+html[data-theme="dark"][data-mode="pixel"] .env-land,
+html[data-theme="dark"][data-mode="pixel"] .env-shallow,
+html[data-theme="dark"][data-mode="pixel"] .env-deep,
+html[data-theme="dark"][data-mode="pixel"] .about-main,
+html[data-theme="dark"][data-mode="pixel"] .hobbies-head,
+html[data-theme="dark"][data-mode="pixel"][data-page="projects"] body {
+  background: var(--space) !important;
+  image-rendering: pixelated;
+}
+html[data-theme="dark"][data-mode="pixel"] .env-decor,
+html[data-theme="dark"][data-mode="pixel"] .env-shore,
+html[data-theme="dark"][data-mode="pixel"] .env-surface,
+html[data-theme="dark"][data-mode="pixel"] .env-depth,
+html[data-theme="dark"][data-mode="pixel"] .env-land::before,
+html[data-theme="dark"][data-mode="pixel"] .about-main::before,
+html[data-theme="dark"][data-mode="pixel"] .site-footer::before { display: none; }
+html[data-theme="dark"][data-mode="pixel"] .site-footer { margin-top: 0; box-shadow: inset 0 3px 0 var(--c-outline); }
+
+/* Planets (decoration) */
+html[data-theme="dark"][data-mode="pixel"] .space-decor { display: block; position: absolute; inset: 0; pointer-events: none; }
+.space-decor span { position: absolute; display: block; background-size: 100% 100%; image-rendering: pixelated; }
+.space-earth { left: 4%; top: 6%; width: calc(32 * var(--px)); height: calc(32 * var(--px)); background-image: url('../images/pixel/env/planet-earth.png'); }
+.space-moon { left: calc(4% + 30 * var(--px)); top: calc(6% - 2 * var(--px)); width: calc(14 * var(--px)); height: calc(14 * var(--px)); background-image: url('../images/pixel/env/planet-moon.png'); }
+.space-ringed { right: 4%; top: 10%; width: calc(44 * var(--px)); height: calc(30 * var(--px)); background-image: url('../images/pixel/env/planet-ringed.png'); }
+@media (max-width: 767px) {
+  .space-earth { left: auto; right: 4%; top: 2%; width: calc(20 * var(--px)); height: calc(20 * var(--px)); }
+  .space-moon { left: auto; right: calc(4% + 19 * var(--px)); top: 1%; width: calc(9 * var(--px)); height: calc(9 * var(--px)); }
+  .space-ringed { top: 2%; width: calc(30 * var(--px)); height: calc(20 * var(--px)); }
+}
+
+/* Black hole (button) */
+html[data-theme="dark"][data-mode="pixel"] .black-hole {
+  display: block;
+  position: absolute;
+  right: 6%;
+  bottom: calc(6% + 10 * var(--px));
+  z-index: 2;
+  width: calc(48 * var(--px));
+  height: calc(48 * var(--px));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.black-hole__disc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url('../images/pixel/env/black-hole.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  animation: bh-spin 12s steps(16) infinite;
+  transition: transform .3s steps(3);
+}
+@media (hover: hover) { .black-hole:hover .black-hole__disc { transform: scale(1.08); } }
+.black-hole:focus-visible { outline: 3px solid var(--c-gold-bright); outline-offset: 6px; }
+.black-hole.is-active .black-hole__disc { animation-duration: 1.2s; transform: scale(1.25); }
+@keyframes bh-spin { to { rotate: -360deg; } }
+html[data-theme="dark"][data-mode="pixel"] .env-deep { padding-bottom: calc(4rem + 22 * var(--px)); }
+@media (max-width: 767px) {
+  html[data-theme="dark"][data-mode="pixel"] .env-deep { padding-bottom: calc(5rem + 48 * var(--px)); }
+  html[data-theme="dark"][data-mode="pixel"] .black-hole { right: auto; left: 50%; margin-left: calc(-24 * var(--px)); bottom: 2rem; }
+}
+.black-hole-veil { position: fixed; inset: 0; z-index: 9999; background: var(--n-deep); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .black-hole__disc { animation: none; transition: none; } }
+
+/* Pixel panels and cards at night */
+html[data-theme="dark"][data-mode="pixel"] .site-header { background: var(--n-card); box-shadow: inset 0 -3px 0 var(--n-raised), 0 var(--px) 0 rgba(0,0,0,.3); }
+html[data-theme="dark"][data-mode="pixel"] .site-nav .nav-link[aria-current="page"] { background: var(--n-raised); }
+html[data-theme="dark"][data-mode="pixel"] .nav-sidebar { background: var(--n-card); box-shadow: inset 3px 0 0 var(--n-raised), -6px 0 0 rgba(0,0,0,.3); }
+html[data-theme="dark"][data-mode="pixel"] .nav-sidebar ul a { border-color: var(--n-raised); }
+html[data-theme="dark"][data-mode="pixel"] .nav-sidebar ul a[aria-current="page"] { background: var(--n-raised); }
+html[data-theme="dark"][data-mode="pixel"] .hero-text,
+html[data-theme="dark"][data-mode="pixel"] .edu-card,
+html[data-theme="dark"][data-mode="pixel"] .pixel-panel,
+html[data-theme="dark"][data-mode="pixel"] .timeline-card:not(.timeline-card--future),
+html[data-theme="dark"][data-mode="pixel"] .project-card,
+html[data-theme="dark"][data-mode="pixel"] .projects-hero,
+html[data-theme="dark"][data-mode="pixel"] #main-content > section > h2,
+html[data-theme="dark"][data-mode="pixel"] .modal-box,
+html[data-theme="dark"][data-mode="pixel"] .cv-card,
+html[data-theme="dark"][data-mode="pixel"] .cv-profile,
+html[data-theme="dark"][data-mode="pixel"] .runner-panel {
+  background: var(--n-card) !important;
+  box-shadow: inset 0 0 0 3px var(--n-raised), 0 var(--px) 0 rgba(0,0,0,.35) !important;
+}
+html[data-theme="dark"][data-mode="pixel"] .hobby--barca .hobby-text { background: var(--c-barca-blue) !important; box-shadow: inset 0 0 0 3px var(--c-gold-bright) !important; }
+html[data-theme="dark"][data-mode="pixel"] .hobby--gaming .hobby-text { background: var(--n-deep) !important; }
+html[data-theme="dark"][data-mode="pixel"] .cv-profile { color: #e7f9f9; }
+html[data-theme="dark"][data-mode="pixel"] .cv-name { color: #e7f9f9; }
+html[data-theme="dark"][data-mode="pixel"] .cv-role { color: var(--c-teal-light); }
+html[data-theme="dark"][data-mode="pixel"] .cv-h { border-color: var(--n-raised); }
+html[data-theme="dark"][data-mode="pixel"] .cv-chips li { border-color: var(--c-teal-mid); }
+html[data-theme="dark"][data-mode="pixel"] .cv-download { background: var(--c-teal-light); color: var(--n-page); }
+/* CV player profile: the character stands on a small moon */
+html[data-theme="dark"][data-mode="pixel"] .cv-sprite { background: var(--space); border-color: var(--c-outline); }
+html[data-theme="dark"][data-mode="pixel"] .cv-sprite::after { background: var(--c-border); border-top-color: var(--c-teal-light); box-shadow: inset 0 -6px 0 var(--c-teal-light); }
+/* Runner + modal text */
+html[data-theme="dark"] .runner-title { color: #e7f9f9; }
+html[data-theme="dark"] .runner-help { color: var(--c-border); }
+html[data-theme="dark"] .runner-eyebrow { color: var(--c-gold-bright); }
+html[data-theme="dark"] .runner-btn--light { background: var(--c-border); }
+html[data-theme="dark"][data-mode="pixel"] .runner { background: var(--n-deep); }
+
+/* Timeline level at night: stars instead of clouds, darker hills and ground */
+html[data-theme="dark"][data-mode="pixel"] .timeline-track {
+  background:
+    url('../images/pixel/env/night-shade.png') 0 calc(var(--tl-sky) - 22 * var(--px)) / 100% calc(22 * var(--px) + var(--tl-ground)) no-repeat local,
+    url('../images/pixel/env/level-hills.png') 0 calc(var(--tl-sky) - 22 * var(--px)) / calc(128 * var(--px)) calc(22 * var(--px)) repeat-x local,
+    url('../images/pixel/env/level-ground.png') 0 var(--tl-sky) / calc(16 * var(--px)) calc(16 * var(--px)) repeat-x local,
+    url('../images/pixel/env/space-stars.png') 0 0 / calc(96 * var(--px)) calc(96 * var(--px)) repeat local;
+  background-color: var(--n-deep);
+  image-rendering: pixelated;
+}
+html[data-theme="dark"][data-mode="pixel"] .timeline { background: var(--n-deep); }
+html[data-theme="dark"][data-mode="pixel"] .hobby--football,
+html[data-theme="dark"][data-mode="pixel"] .hobby--barca { box-shadow: inset 0 0 0 100vmax rgba(6,34,43,.4); }
+html[data-theme="dark"] .scene { filter: brightness(.7) saturate(.9); }   /* 404 car scene at night */

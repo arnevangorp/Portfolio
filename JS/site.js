@@ -2,6 +2,7 @@
  * Shared behaviour for every page:
  *  - mobile/tablet sidebar navigation
  *  - switching between normal and pixel mode
+ *  - switching between day and night mode
  */
 (function () {
   const root = document.documentElement;
@@ -119,6 +120,37 @@
 
   toggles.forEach(btn => btn.addEventListener('click', switchMode));
   updateToggles();
+
+  /* ── NIGHT MODE ── */
+  const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+
+  function currentTheme() {
+    return root.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function updateThemeToggles() {
+    const dark = currentTheme() === 'dark';
+    themeToggles.forEach(btn => {
+      btn.setAttribute('aria-label', dark ? 'Schakel naar dagmodus' : 'Schakel naar nachtmodus');
+      const label = btn.querySelector('[data-theme-label]');
+      if (label) label.textContent = dark ? 'Dagmodus' : 'Nachtmodus';
+    });
+  }
+
+  function applyTheme(theme) {
+    const saved = captureAnchor();
+    root.dataset.theme = theme;
+    try { localStorage.setItem('portfolio-theme', theme); } catch (e) { /* not saved, still switches */ }
+    updateThemeToggles();
+    restoreAnchor(saved);
+    document.dispatchEvent(new CustomEvent('portfoliothemechange', { detail: { theme } }));
+  }
+
+  themeToggles.forEach(btn => btn.addEventListener('click', () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark')));
+  updateThemeToggles();
+
+  // Used by the black hole on the Home page.
+  window.portfolio = { applyMode, applyTheme };
 
   /* ── PAUSE PIXEL ENVIRONMENT ANIMATIONS OFF SCREEN ── */
   const envParts = document.querySelectorAll('[data-env]');

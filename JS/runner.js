@@ -32,6 +32,7 @@
     ground: base + 'env/level-ground.png',
     block: base + 'env/level-block.png',
     blockOn: base + 'env/level-block-on.png',
+    stars: base + 'env/space-stars.png',
   };
   const img = {};
 
@@ -212,8 +213,18 @@
     if (!loaded || !W) return;
     ctx.clearRect(0, 0, W, H);
     // sky
-    ctx.drawImage(img.sky, 0, 0, W, groundY);
-    tileRow(img.clouds, 96, 20, 6 * S / 2, 0.25);
+    const night = document.documentElement.dataset.theme === 'dark';
+    if (night) {
+      // Night: deep-blue space with stars instead of the day sky and clouds
+      ctx.fillStyle = '#06222b';
+      ctx.fillRect(0, 0, W, groundY);
+      const sw = 96 * S, off = -((cam * 0.1) % sw);
+      for (let px = off - sw; px < W + sw; px += sw)
+        for (let py = 0; py < groundY; py += sw) ctx.drawImage(img.stars, Math.round(px), py, sw, sw);
+    } else {
+      ctx.drawImage(img.sky, 0, 0, W, groundY);
+      tileRow(img.clouds, 96, 20, 6 * S / 2, 0.25);
+    }
     tileRow(img.hills, 128, 22, groundY - 22 * S, 0.5);
 
     // ground with pits
@@ -242,6 +253,10 @@
       }
     }
 
+    if (night) {                                // darker hills, ground and bricks at night
+      ctx.fillStyle = 'rgba(6, 34, 43, .45)';
+      ctx.fillRect(0, groundY - 22 * S, W, H - groundY + 22 * S);
+    }
     drawFlag();
 
     // character
@@ -293,5 +308,6 @@
 
   window.addEventListener('resize', () => { if (isPixel() && loaded) resize(); });
   document.addEventListener('portfoliomodechange', () => requestAnimationFrame(activate));
+  document.addEventListener('portfoliothemechange', () => requestAnimationFrame(draw));
   activate();
 })();

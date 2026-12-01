@@ -42,6 +42,7 @@ CONTEXT.md contains:
 
 AGENTS.md defines the permanent project rules.
 CONTEXT.md defines the current task and design context.
+CONTENT.md defines the current information needed in the prograù
 
 Both files must be respected during development.
 

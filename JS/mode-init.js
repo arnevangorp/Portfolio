@@ -1,6 +1,6 @@
 /*
  * Runs in <head> before the page paints, so a visitor who chose
- * pixel mode never sees a flash of normal mode.
+ * pixel mode or night mode never sees a flash of the other look.
  */
 (function () {
   var mode = 'normal';
@@ -9,6 +9,14 @@
   } catch (e) { /* storage blocked: stay in normal mode */ }
 
   document.documentElement.dataset.mode = mode;
+
+  // Night mode: the visitor's choice, or else the system setting.
+  var theme = null;
+  try { theme = localStorage.getItem('portfolio-theme'); } catch (e) { /* not stored */ }
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = theme;
 
   // Pixel font is only downloaded when pixel mode is actually used.
   window.loadPixelFont = function () {

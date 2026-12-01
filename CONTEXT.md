@@ -1,3 +1,13 @@
+## Related Documentation
+
+- AGENTS.md: Development rules and AI instructions.
+- CONTENT.md: Sitemap, content structure and actual website content.
+- CONTEXT.md: Project vision, visual design, functionality
+  and implementation requirements.
+
+Always follow AGENTS.md and use CONTENT.md as the
+source of truth for website content.
+
 # CONTEXT.md — Personal Portfolio
 
 ## Project Overview
@@ -163,6 +173,63 @@ interfaces, music or animations.
 - Use a short visual transition between both modes.
 
 The pixelated mode must also work on mobile and tablet.
+
+## Night Mode (Light / Dark)
+
+Add a night mode for the whole portfolio, in both visual modes. This gives
+four combinations: normal light, normal dark, pixel light and pixel dark.
+Night mode is independent of the normal/pixel switch.
+
+### Switching
+
+- Add a night-mode toggle to the navbar and the mobile sidebar, next to the
+  mode button, with an accessible name that describes the destination
+  ("Schakel naar nachtmodus" / "Schakel naar dagmodus").
+- On the first visit, follow the visitor's system setting
+  (`prefers-color-scheme`). After that, remember their choice (localStorage),
+  and apply it before the page is painted, so there is no light flash.
+- Use the same section-preserving behaviour as the normal/pixel switch.
+
+### Normal mode — dark
+
+- A dark version of the existing design. Use darker tints of the blues that
+  are already in the palette (based on `#0f4c5c`, `#1a6e6e` and `#2d6060`)
+  for backgrounds, cards and borders.
+- Avoid pure black (`#000`) as much as possible; the darkest surfaces are
+  deep blue-teal, not black.
+- Text stays light (white or `#e7f9f9` / `#c8eeee`) and gold stays the accent.
+- All text must meet the existing contrast rules (4.5:1, 3.5:1 for icons).
+- Photos and project images keep their own colours.
+
+### Pixel mode — dark (space theme)
+
+- The pixel world moves to space: a dark blue night sky with pixel stars
+  across the background instead of the daytime scenery.
+- Include pixel planets, at least an Earth-like planet, as decoration.
+- Some stars may twinkle slowly; keep it calm and do not distract from the
+  content.
+- All panels, cards and buttons keep the pixel style (hard outlines, stepped
+  shadows), recoloured for the dark background.
+
+### Black hole
+
+- Place one black hole somewhere in the dark pixel-mode page (for example
+  in the space background of the Home page).
+- It is a real button (keyboard focusable, accessible name such as
+  "Spring in het zwarte gat").
+- When clicked, the page gets sucked into it like a planet: the visible
+  content spirals and shrinks towards the black hole, the screen goes dark,
+  and the site then opens in normal dark mode (the "real" version).
+- With reduced motion, replace the effect with a short fade to normal dark
+  mode.
+
+### Assets and colours
+
+- Stars, planets and the black hole are original pixel art in the existing
+  pixel style.
+- Darker tints of existing colours are allowed. Any new hue, for example a
+  planet colour that is not in the palette, needs approval first.
+- Only load the space assets when dark pixel mode is active.
 
 # 0.2 Navigation
 
