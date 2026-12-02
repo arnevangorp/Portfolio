@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="nl" data-page="project">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — Arne Van Gorp</title>
+  <meta name="description" content="Een project van Arne Van Gorp.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <!-- Theme first, so there is no flash of the wrong day/night look -->
+  <script src="../JS/theme-init.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../JS/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/pixel.css" rel="stylesheet">
+  <script src="../JS/theme.js" defer></script>
+  <script src="../JS/components/site-header.js" defer></script>
+  <script src="../JS/components/site-footer.js" defer></script>
+  <script src="../JS/data/projects.js" defer></script>
+  <script src="../JS/components/project-card.js" defer></script>
+  <script src="../JS/pages/project.js" defer></script>
+  <script src="../JS/pages/project-dialogue.js" defer></script>
+</head>
+<body>
+
+  <site-header page="projects" root="../"></site-header>
+
+  <!-- Filled from JS/data/projects.js using ?p=<project id> -->
+  <main id="project-page" class="project-page max-w-5xl mx-auto px-6 pt-10 pb-24">
+    <noscript><p>Deze pagina heeft JavaScript nodig. <a href="projects.html">Bekijk alle projecten</a>.</p></noscript>
+  </main>
+
+  <site-footer></site-footer>
+
+</body>
+</html>

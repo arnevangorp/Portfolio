@@ -1,8 +1,8 @@
 /*
- * Home page, night + pixel mode only: the black hole.
+ * Home page, night mode only: the black hole.
  * Clicking it pulls the whole page into the hole (it spirals and shrinks
  * towards it), the screen goes deep blue, and the site comes back in
- * normal mode — still at night ("the real version").
+ * day mode.
  * With reduced motion it is a short fade instead.
  */
 (function () {
@@ -22,14 +22,14 @@
   }
 
   function arrive(veil) {
-    window.portfolio.applyMode('normal');      // night mode stays on
+    window.Theme.set('light');                 // out of the hole: daylight
     window.scrollTo(0, 0);
     const out = veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards', easing: 'ease-out' });
     out.finished.then(() => { veil.remove(); busy = false; });
   }
 
   hole.addEventListener('click', async () => {
-    if (busy || !window.portfolio) return;
+    if (busy || !window.Theme) return;
     busy = true;
 
     if (reduceMotion.matches) {

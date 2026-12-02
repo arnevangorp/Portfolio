@@ -3,11 +3,9 @@
  * clicks / taps, or selects with the keyboard (Tab / Enter), then idles.
  * (No hover: it reacted too easily while moving the mouse over the page.)
  *
- * Normal mode: vertical timeline, the character walks up and down the line.
- *              All milestone cards are always visible.
- * Pixel mode:  a horizontal level. The character runs under the chosen block
- *              and jumps against it; the block bumps, turns teal and only that
- *              milestone's card appears below the level.
+ * The timeline is a horizontal level. The character runs under the chosen
+ * block and jumps against it; the block bumps, turns teal and only that
+ * milestone's card appears below the level.
  *
  * Purely decorative movement: with reduced motion the result is shown at once.
  */
@@ -24,10 +22,8 @@
   const nextBtn = timeline.querySelector('[data-tl-next]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const SHEET = new URL('../images/pixel/character.png', document.currentScript.src).href;
+  const SHEET = new URL('../../images/pixel/character.png', document.currentScript.src).href;
   const FRAME_W = 56, FRAME_H = 96;
-  const WALK_DOWN = [18, 19, 20, 21];      // towards the viewer
-  const WALK_UP = [22, 23, 24, 25];        // away from the viewer
   const RUN = [2, 3, 4, 5, 6, 7];          // side run (faces right; mirrored for left)
   const JUMP_FRAME = 4;                    // mid-stride run frame, used in the air
   const SPEED = 420;                       // px per second (3x the old walk)
@@ -41,32 +37,14 @@
   let walkId = 0;
   let started = false;
 
-  const isPixel = () => document.documentElement.dataset.mode === 'pixel';
-  const host = () => (isPixel() ? track : timeline);
   const markerOf = i => steps[i].querySelector('.tl-marker');
 
-  // Position of an element inside the host, from layout (ignores hover transforms).
-  function offsetIn(el, root) {
-    let top = 0, left = 0;
-    for (let n = el; n && n !== root; n = n.offsetParent) { top += n.offsetTop; left += n.offsetLeft; }
-    return { top, left };
-  }
-
   function target(i) {
-    const root = host();
-    if (isPixel()) {
-      const sky = parseFloat(getComputedStyle(track).getPropertyValue('--tl-sky')) || 224;
-      const s = steps[i];
-      return {
-        x: Math.round(s.offsetLeft + s.offsetWidth / 2 - FRAME_W / 2),   // right under the block
-        y: Math.round(sky - FRAME_H + 2),                                 // feet on the grass
-      };
-    }
-    const line = timeline.querySelector('.timeline-line');
-    const l = offsetIn(line, root);
+    const sky = parseFloat(getComputedStyle(track).getPropertyValue('--tl-sky')) || 224;
+    const s = steps[i];
     return {
-      x: Math.round(l.left + line.offsetWidth / 2 - FRAME_W / 2),
-      y: offsetIn(markerOf(i), root).top - FRAME_H + 6,   // feet on the marker
+      x: Math.round(s.offsetLeft + s.offsetWidth / 2 - FRAME_W / 2),   // right under the block
+      y: Math.round(sky - FRAME_H + 2),                                 // feet on the grass
     };
   }
 
@@ -96,7 +74,7 @@
     if (nextBtn) nextBtn.disabled = i === steps.length - 1;
   }
 
-  // Pixel mode: show only this milestone's card (and let the block bump).
+  // Show only this milestone's card (and let the block bump).
   function reveal(i, bump) {
     steps.forEach((s, n) => s.classList.toggle('is-revealed', n === i));
     markCurrent(i);
@@ -113,7 +91,6 @@
 
   // Keep the level tall enough for the tallest card, so nothing jumps around.
   function sizeCards() {
-    if (!isPixel()) { track.style.removeProperty('--tl-card-h'); return; }
     const h = Math.max(...cards.map(c => c.offsetHeight));
     track.style.setProperty('--tl-card-h', h + 'px');
   }
@@ -171,15 +148,6 @@
     const to = target(i);
     current = i;
 
-    if (!isPixel()) {
-      markCurrent(i);
-      if (reduceMotion.matches) { x = to.x; y = to.y; setIdle(true); return; }
-      const frames = to.y > y ? WALK_DOWN : WALK_UP;
-      move(id, to.x, to.y, frames, () => setIdle(true));
-      return;
-    }
-
-    // Pixel mode
     if (reduceMotion.matches) {
       x = to.x; y = to.y; setIdle(true); reveal(i, false);
       return;
@@ -188,23 +156,22 @@
     move(id, to.x, to.y, RUN, () => jump(id, i, () => setIdle(true)));
   }
 
-  // Put the walker in the right container for the current mode and snap it in place.
+  // Snap the walker to its milestone (after a resize or font load).
   function snap() {
     if (!started) return;
     walkId++;
-    const root = host();
-    if (walker.parentElement !== root) root.prepend(walker);
+    if (walker.parentElement !== track) track.prepend(walker);
     sizeCards();
     updateControls();
     const t = target(current);
     x = t.x; y = t.y;
     setIdle(true);
-    if (isPixel()) reveal(current, false); else steps.forEach(s => s.classList.remove('is-revealed'));
+    reveal(current, false);
   }
 
   function updateControls() {
     if (!controls) return;
-    controls.hidden = !(isPixel() && track.scrollWidth > track.clientWidth + 1);
+    controls.hidden = !(track.scrollWidth > track.clientWidth + 1);
   }
 
   function start() {
@@ -219,7 +186,7 @@
 
   steps.forEach((step, i) => {
     step.addEventListener('click', e => {
-      if (isPixel() && e.target.closest('.timeline-card')) return;   // reading the card is not a new jump
+      if (e.target.closest('.timeline-card')) return;   // reading the card is not a new jump
       walkTo(i);
     });
     step.addEventListener('focus', () => { if (current !== i) walkTo(i); });
@@ -231,9 +198,8 @@
   if (nextBtn) nextBtn.addEventListener('click', () => walkTo(current + 1));
 
   // Keep the character on its milestone when the layout changes
-  // (resizing, fonts loading, switching between normal and pixel mode).
+  // (resizing, fonts loading).
   if ('ResizeObserver' in window) new ResizeObserver(() => snap()).observe(timeline);
-  document.addEventListener('portfoliomodechange', () => requestAnimationFrame(snap));
 
   // Only load the sprite when the timeline comes into view; pause the idle loop off screen.
   if ('IntersectionObserver' in window) {

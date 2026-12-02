@@ -18,7 +18,7 @@
   const skipBtn = hero.querySelector('[data-intro-skip]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const assetBase = new URL('../images/pixel/', document.currentScript.src).href;
+  const assetBase = new URL('../../images/pixel/', document.currentScript.src).href;
   const SHEETS = {
     character: { url: assetBase + 'character.png', w: 56, h: 96, count: 26 },
     ball: { url: assetBase + 'ball.png', w: 10, h: 10, count: 3 },

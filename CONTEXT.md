@@ -27,9 +27,12 @@ The goal is to improve the existing website and give it more
 personality by incorporating my hobbies, creative animations,
 transitions and interactive Easter eggs.
 
-The website is a single-page application containing multiple
-sections or page-like views: Home, About Me, Projects and CV.
-All four must be available in both visual modes.
+The website consists of separate HTML pages: Home (`index.html`), About Me
+(`html/about.html`), Projects (`html/projects.html`), one page per project
+(`html/project.html?p=<id>`), CV (`html/cv.html`) and a 404 page
+(`html/404.html`). There is one visual style: the pixelated style described
+below, with a day and a night version. There is no separate "normal"
+(non-pixelated) mode.
 
 Always follow the rules defined in AGENTS.md.
 
@@ -40,7 +43,7 @@ Always follow the rules defined in AGENTS.md.
 Use the existing colours of the portfolio as the foundation.
 
 Use the light blue and other approved CV-inspired blues as the
-main visual identity throughout the portfolio, including pixelated mode.
+main visual identity throughout the portfolio.
 Blue should be a recurring element across backgrounds, navigation,
 section transitions, interface elements and accents, without making
 all sections look identical.
@@ -67,7 +70,7 @@ Approved colours, in addition to the existing palette (`#0f4c5c`, `#1a6e6e`,
 ## Visual Simplicity
 
 The current portfolio has too many visual elements competing for attention.
-Simplify the design in both modes while retaining the main creative ideas.
+Simplify the design while retaining the main creative ideas.
 
 - Use clear visual hierarchy, generous spacing and calmer backgrounds.
 - Limit simultaneous animations, decorative sprites and effects.
@@ -79,40 +82,12 @@ Simplify the design in both modes while retaining the main creative ideas.
 
 ## Typography
 
-- Normal mode: Inter for all text (headings, body, navigation, buttons, footer).
-- Pixelated mode: Pixelify Sans for all text.
-- Load Pixelify Sans only when pixel mode is used. Exception: in normal mode
-  the mode-switch button needs it for its label, so load only those letters
-  (Google Fonts `text=` subset).
+- Pixelify Sans for all text (headings, body, navigation, buttons, footer),
+  loaded from Google Fonts on every page.
 
-# 0.1 Normal and Pixelated Modes
+# 0.1 Pixelated Style
 
-The portfolio contains two different visual experiences.
-
-## Normal Mode
-
-A professional, modern and personal portfolio with creative
-animations and subtle references to my hobbies.
-
-This is the default experience for new visitors.
-
-The current pixelated mode already looks very good, but the normal mode
-is visually weaker and needs more attention. Improve the normal mode
-so that it feels equally polished, intentional and complete.
-
-- Give the normal mode its own modern visual identity based on my CV.
-- Improve spacing, typography, alignment, cards and section composition.
-- Use the existing blue palette more consistently.
-- Avoid making the normal mode look like pixel mode with its assets removed.
-- Keep selected pixel-character interactions as intentional Easter eggs.
-- Use subtle, purposeful animations instead of constant visual movement.
-
-The normal mode must feel appropriate for recruiters and professional
-visitors while still reflecting my personality.
-
-## Pixelated Mode
-
-An alternative experience inspired specifically by the Generation V
+The whole portfolio is a pixel-art experience inspired specifically by the Generation V
 overworld exploration style of Pokémon Black and White (Nintendo DS) battle style sprites.
 
 The primary reference is the in-game fightin environment: 
@@ -124,11 +99,11 @@ subtle shading, coherent proportions and a sense of environmental depth.
 The timeline is an intentional exception to the overworld layout: it uses
 a horizontal Super Mario Bros.-inspired level-progression path.
 
-The current pixelated mode already looks very good. Preserve its strongest
-visual elements and refine them rather than rebuilding the entire mode.
+The pixelated style already looks very good. Preserve its strongest
+visual elements and refine them rather than rebuilding it.
 Reduce unnecessary clutter and integrate more of my existing blue palette.
 
-This mode should feel like exploring a small pixel-art game
+The portfolio should feel like exploring a small pixel-art game
 rather than simply changing the website's font and colours.
 
 Use original characters, environments and animations.
@@ -144,64 +119,37 @@ The pixelated experience may include:
 - Pixelated interface elements
 - Game-inspired transitions
 
-Both modes must display the same essential portfolio
-information.
-
 Do not directly copy Pokémon assets, sprites, maps,
 interfaces, music or animations.
 
-## Switching Between Modes
-
-- Add a dedicated mode-switching button to the navbar.
-- The button must visually represent the destination mode, not the current mode.
-- In normal mode, use a pixel-art button inviting visitors to enter pixel mode.
-- In pixelated mode, use a clean, modern, non-pixelated button inviting visitors to return to normal mode.
-- Keep the button's position and purpose recognizable in both modes.
-- Use clear labels or accessible names that describe the destination mode.
-- Labels: "Pixelmodus" in normal mode, "Normale modus" in pixel mode
-  (accessible names "Schakel naar pixelmodus" / "Schakel naar normale modus").
-- Normal-mode button (pixel style): Pixelify Sans bold, background `#1a6e6e`,
-  white text, 3px `#2b2730` border, a darker `#0f4c5c` inner bottom edge and
-  a hard `#2b2730` drop shadow; it presses down when clicked.
-- Pixel-mode button (modern style): Inter semibold, background `#0f4c5c`,
-  white text, no border, soft shadow, smooth hover lift.
-- Every button in the portfolio, including these, has a 12px border radius.
-- Allow visitors to switch back at any moment.
-- Preserve the current section when switching modes.
-- Save the selected mode using localStorage.
-- Avoid unnecessary page reloads.
-- Use a short visual transition between both modes.
-
-The pixelated mode must also work on mobile and tablet.
+The pixelated style must also work on mobile and tablet.
 
 ## Night Mode (Light / Dark)
 
-Add a night mode for the whole portfolio, in both visual modes. This gives
-four combinations: normal light, normal dark, pixel light and pixel dark.
-Night mode is independent of the normal/pixel switch.
+Add a night mode for the whole portfolio. There are two versions of every
+page: day (light) and night (dark).
 
 ### Switching
 
-- Add a night-mode toggle to the navbar and the mobile sidebar, next to the
-  mode button, with an accessible name that describes the destination
+- Add a night-mode toggle to the navbar and the mobile sidebar, with an
+  accessible name that describes the destination
   ("Schakel naar nachtmodus" / "Schakel naar dagmodus").
 - On the first visit, follow the visitor's system setting
   (`prefers-color-scheme`). After that, remember their choice (localStorage),
   and apply it before the page is painted, so there is no light flash.
-- Use the same section-preserving behaviour as the normal/pixel switch.
+- Switching keeps the visitor on the same page and position (no reload).
 
-### Normal mode — dark
+### Night colours
 
-- A dark version of the existing design. Use darker tints of the blues that
-  are already in the palette (based on `#0f4c5c`, `#1a6e6e` and `#2d6060`)
-  for backgrounds, cards and borders.
+- Use darker tints of the blues that are already in the palette (based on
+  `#0f4c5c`, `#1a6e6e` and `#2d6060`) for backgrounds, cards and borders.
 - Avoid pure black (`#000`) as much as possible; the darkest surfaces are
   deep blue-teal, not black.
 - Text stays light (white or `#e7f9f9` / `#c8eeee`) and gold stays the accent.
 - All text must meet the existing contrast rules (4.5:1, 3.5:1 for icons).
 - Photos and project images keep their own colours.
 
-### Pixel mode — dark (space theme)
+### Space theme
 
 - The pixel world moves to space: a dark blue night sky with pixel stars
   across the background instead of the daytime scenery.
@@ -213,15 +161,16 @@ Night mode is independent of the normal/pixel switch.
 
 ### Black hole
 
-- Place one black hole somewhere in the dark pixel-mode page (for example
-  in the space background of the Home page).
+- Place one black hole in the night version of the Home page, in the space
+  background near the bottom.
 - It is a real button (keyboard focusable, accessible name such as
   "Spring in het zwarte gat").
 - When clicked, the page gets sucked into it like a planet: the visible
   content spirals and shrinks towards the black hole, the screen goes dark,
-  and the site then opens in normal dark mode (the "real" version).
-- With reduced motion, replace the effect with a short fade to normal dark
-  mode.
+  and the site then comes back in the day (light) version, scrolled to the
+  top. Save that choice like a click on the night-mode toggle.
+- With reduced motion, replace the effect with a short fade to the day
+  version.
 
 ### Assets and colours
 
@@ -229,7 +178,7 @@ Night mode is independent of the normal/pixel switch.
   pixel style.
 - Darker tints of existing colours are allowed. Any new hue, for example a
   planet colour that is not in the palette, needs approval first.
-- Only load the space assets when dark pixel mode is active.
+- Only load the space assets when night mode is active.
 
 # 0.2 Navigation
 
@@ -240,19 +189,16 @@ Improve its responsiveness for mobile and tablet devices.
 Desktop:
 - Keep the existing navigation structure and include a dedicated CV navigation item.
   Items on every page: Home, Over Mij, Projecten, CV.
-- Mark the current page: a dark-blue (`#0f4c5c`) underline in normal mode;
-  in pixel mode a framed item with a light-blue (`#7ecece`) marker.
-- Add a mode-switching button at the end of the navbar.
+- Mark the current page with a framed item with a light-blue (`#7ecece`) marker.
+- Add the night-mode toggle at the end of the navbar.
 
 Mobile and tablet:
 - Use a hamburger menu where necessary.
 - Open the navigation inside a sidebar.
-- Keep the mode-switching functionality accessible.
+- Keep the night-mode toggle in the sidebar.
 - Close the sidebar after selecting a navigation item.
 
-Create a pixelated variant of the navbar that matches the
-alternative portfolio experience, except for the mode-switching button,
-which must always use the visual style of the destination mode.
+Use the pixelated navbar style (hard outlines, stepped shadows).
 
 # 0.3 Footer
 
@@ -260,13 +206,12 @@ Keep most of the existing footer content and structure.
 
 Improve its responsiveness where necessary.
 
-Create a pixelated variant that visually matches the
-alternative portfolio mode.
+Use the pixelated footer style (stepped top edge, pixel social buttons).
 
 Do not unnecessarily change the existing content or links.
 
 Social links (icons, open in a new tab): Instagram, Facebook, LinkedIn and
-GitHub (https://github.com/arnevangorp), in that order, in both modes.
+GitHub (https://github.com/arnevangorp), in that order.
 
 # 1. Home Section
 
@@ -325,12 +270,7 @@ the original photograph.
 
 Keep the existing diploma and education content.
 
-Retain the content in normal mode, but improve its visual presentation
-where needed as part of the broader normal-mode design improvements.
-
-Create an alternative pixelated presentation.
-
-In pixelated mode, the home section should feel like
+The home section should feel like
 a transition from land into deeper water.
 
 The environment should gradually change as the visitor
@@ -361,7 +301,7 @@ Both buttons must:
 
 Provide appropriate touch feedback on mobile devices.
 
-Create pixelated variants of both buttons.
+Use the pixel button style for both buttons.
 The Projects button navigates to Projects and the CV button navigates
 to the dedicated CV section or page-like view.
 
@@ -379,19 +319,15 @@ home section.
 ### Timeline Layout
 
 - Use a straight, chronological path instead of a zigzagging or alternating layout.
-- In pixelated mode, use a horizontal level-progression path inspired by
-  Super Mario Bros., with each milestone represented as a level or checkpoint.
+- Use a horizontal level-progression path inspired by Super Mario Bros., with each milestone represented as a level or checkpoint.
 - Keep the checkpoints clearly ordered and connected along one main path.
 - Use original scenery and interface elements, not copied Mario assets.
-- In normal mode, keep the current vertical timeline layout with all
-  milestone cards visible; only the character interaction changes (faster,
-  click instead of hover).
-- On mobile, all four checkpoints of the pixel level must fit on screen
+- On mobile, all four checkpoints of the level must fit on screen
   without sideways scrolling.
 
-### Pixel Mode Level
+### Level
 
-Build the pixel-mode timeline as a side-view level with original pixel art
+Build the timeline as a side-view level with original pixel art
 in approved colours (no copied Mario assets):
 
 - Sky: flat light blue (`#7ecece`) with puffy white clouds shaded in `#c8eeee`.
@@ -424,7 +360,7 @@ When a milestone is selected:
 - Allow the character to change destination immediately if another milestone
   is selected while it is moving.
 - Stop at the selected milestone and begin the idle animation.
-- In pixel mode: hide the previous card, run under the selected block (side
+- Hide the previous card, run under the selected block (side
   run frames, mirrored when moving left), then jump straight up. When the
   head hits the block, the block bumps up once and turns teal and its card
   appears. Then land and idle. Clicking the visible card itself must not
@@ -432,7 +368,7 @@ When a milestone is selected:
 - With reduced motion: no running, jumping or bumping; show the selected
   block and its card immediately.
 
-The character interaction must be available in both modes. Keep the timeline
+Keep the timeline
 readable and functional without animations and respect reduced-motion
 preferences.
 
@@ -447,22 +383,20 @@ The transitions between hobbies should feel intentional
 without making the section visually inconsistent. Use blue as a recurring
 visual anchor and avoid excessive decorations or competing animations.
 
-Create both normal and pixelated variants.
-
 Do not invent additional hobbies or personal information.
 
-In pixelated mode, the "Mijn vrije tijd" title band uses the same grass
+The "Mijn vrije tijd" title band uses the same grass
 background as the sections around it, so the stepped top edge of the
 football band blends into green with no light-blue gaps.
 
-Grass in pixel mode must look random: use a large tile (128 x 128 px) with
+Grass must look random: use a large tile (128 x 128 px) with
 unevenly scattered tufts, dark patches and flowers, so no repeating pattern
 is visible.
 
 ### Football
 
 Style the football band as a pitch (halfway line and centre circle).
-In pixelated mode, place a goal at the top of the pitch, centred above the
+Place a goal at the top of the pitch, centred above the
 content, with a white goal line across the band. Use the existing
 `goal.png` sprite as a still frame (no animation) at an integer pixel scale.
 
@@ -478,80 +412,64 @@ visitors can continue exploring the portfolio.
 
 # 3. Projects Section
 
-## 3.1 Normal Mode
+Do not invent project information, technologies, achievements or project
+links. Project data lives in one place: `JS/data/projects.js`
+(`window.PROJECTS`), with per project an `id` (used in the URL), `year`,
+`title`, `shortDesc`, `fullDesc`, `image`, `schoolProject`, `groepswerk`,
+`tools`, `hard`, `soft` and optionally `links: { github, demo }`.
 
-Keep most of the existing project section and content.
+## 3.1 Projects Overview (`html/projects.html`)
 
-Improve project interactions and presentation where
-appropriate.
+- One section per school year, newest first ("Schooljaar", "2de jaar —
+  2025–2026" / "1ste jaar — 2024–2025"), with a grid of project cards
+  (one column on mobile, two on tablet, three on desktop).
+- Each card is a `<project-card project="<id>">` component: image (or a
+  placeholder), badges (Schoolproject, Groepswerk or Solo), title, short
+  description, two tools and one hard skill, and "Bekijk project" with an
+  arrow. The whole card is one link to the project page. No popups.
+- Pixel card style: square corners, 3px dark outline, stepped shadow; the card
+  lifts one pixel step on hover.
 
-The AI may experiment with:
+## 3.2 Project Page (`html/project.html?p=<id>`)
 
-- Hover animations
-- Project card transitions
-- Popup presentation
-- Image presentation
-- Visual hierarchy
+A real page per project instead of a popup, so a project has its own URL that
+can be shared, bookmarked and opened with the back button. The page is filled
+from `JS/data/projects.js`.
 
-All experiments must respect AGENTS.md and the approved
-design system.
+1. A "← Alle projecten" link back to the overview.
+2. A hero panel: the large project image next to (on mobile above) the
+   badges, the school year, the title (`h1`), a gold line and the short
+   description.
+3. A dialogue cutscene in the style of Pokémon Black and White: the pixel
+   character (talking frames) next to a game dialogue box that types out
+   lines about the project (name, school year, group or solo, tools, hard
+   skills, soft skills). "Volgende" goes to the next line, the first press
+   finishes the typing; the last line offers "Opnieuw". With reduced motion
+   the text appears at once.
+4. Panels with "Over het project" (full description), "Tools &
+   technologieën", "Hard skills", "Soft skills" and, only when the data has
+   them, "Links" (GitHub-repository, Live demo). Two columns on tablet and
+   desktop, "Over het project" across the full width.
+5. Previous / next project buttons at the bottom (wrapping around).
 
-Do not invent project information, technologies,
-achievements or project links.
-
-## 3.2 Pixelated Mode
-
-Create an alternative pixel-art presentation of the
-existing projects.
-
-When the visitor selects a project:
-
-1. Open a project popup.
-2. Display the project information and relevant imagery.
-3. Show my pixelated character below the main content.
-4. Present additional information through a game-inspired
-   dialogue box.
-5. Allow the visitor to progress through the dialogue.
-6. Allow the visitor to close the popup at any moment.
-
-The interaction should feel like a dialogue cutscene
-in Pokémon Black and White.
-
-Use original dialogue boxes, character sprites
-and interface assets.
-
-Ensure visitors can read the project information without
-having to wait for the entire dialogue animation.
+- All information is on the page itself; nobody has to wait for the dialogue.
+- The browser tab title is "<project> — Projecten — Arne Van Gorp".
+- An unknown or missing id shows "Project niet gevonden" with a link to the
+  overview.
+- Background: the same floor tiles as the overview by day, space at night.
 
 # 4. CV Section
 
 Add a dedicated CV page (`html/cv.html`; the portfolio keeps separate pages),
 accessible from the navbar and the Home CV button.
 
-## 4.1 Normal Mode
-
-- Present my existing CV in a clean, professional layout.
-- Use the light blue visual identity of the CV and portfolio.
 - Reuse verified information from the existing CV, including education,
   experience, skills and contact information where already provided.
-- Provide a clearly visible link to view or download the existing CV file,
-  if that file is available in the project.
-- Ensure the layout is readable on desktop, tablet and mobile.
-- Layout: two columns on tablet and desktop, one column on mobile.
-  - Left: a dark-blue (`#0f4c5c`) profile card with the label "Curriculum
-    Vitae", my name, the short intro and a white "CV downloaden (PDF)"
-    button (`images/CV_ArneVanGorp.pdf`, downloadable); below it a Contact
-    card (phone, e-mail, location, with icons) and a Talen card (Nederlands
-    – Moedertaal, Engels – Goed, with level dots).
-  - Right: Educatie and Studentenwerk cards (each a small vertical list with
-    dot markers and gold dates), then "Vaardigheden & soft skills" as chips.
-
-## 4.2 Pixelated Mode
-
+- Provide a clearly visible "CV downloaden" link to the existing CV file
+  (`images/CV_ArneVanGorp.pdf`, downloadable).
 - Present the same CV information in an original game-inspired layout,
   such as a simple character profile or player information screen.
 - Preserve readability and professional content; avoid unnecessary game UI.
-- Retain access to the same original CV file where available.
 - Keep the blue palette and the established Generation V overworld-inspired
   visual style consistent with the rest of the portfolio.
 - Layout: a "player profile" card on the left (on top on mobile) with the
@@ -560,48 +478,64 @@ accessible from the navbar and the Home CV button.
   square-cornered panels with a dark outline: Educatie, Studentenwerk,
   Vaardigheden & soft skills, Talen and Contact.
 - No stat bars, levels or invented numbers; only the existing CV information.
-- Build both modes from one HTML structure that is styled per mode.
 
 Do not invent personal details, qualifications, work experience or skills.
 If the CV file or required information is missing, request it before
 implementing the missing content.
 
-# 4.5 404 Page — Runner Level
+# 4.5 404 Page — Endless Runner
 
-The 404 page (`html/404.html`) keeps its existing car animation in normal
-mode. In pixelated mode, replace the car scene with a small playable runner
-level, "Level 4-0-4", built in the same style and with the same assets as the
-pixel-mode timeline level on the About page.
+The 404 page (`html/404.html`) shows the "404" heading, the short message and
+the "Terug naar huis" button, with below it an endless runner level, "Level
+4-0-4", in the same style and with the same assets as the timeline level on
+the About page. There is no car animation.
 
-- Show the "404" heading, the short message and the "Terug naar huis" button
-  immediately above the level (no waiting for the car animation).
 - Scenery: light-blue sky with clouds, green hills, and a ground of grass on
   brown brick blocks (`level-sky`, `level-clouds`, `level-hills`,
-  `level-ground`), with a few floating gold blocks (`level-block`) as
-  decoration. Clouds and hills scroll slower than the ground (parallax).
-- Gameplay: the pixel character runs to the right by itself (side-run frames).
-  The visitor jumps with Space, Arrow Up or W, or by clicking/tapping the
-  level. Obstacles are brick stacks (one or two blocks high; the character can
-  land on top of them) and gaps in the ground. Running into the side of a
-  brick stack or falling into a gap shows "Au! Bijna." with an "Opnieuw"
-  button that restarts the level.
-- Every jump must be clearly possible: gaps are at most 2 tiles wide and the
-  jump is high enough for a two-block stack.
-- End: a checkpoint flag on a gold block. Reaching it clears the level: the
-  flag and block turn teal (like a selected timeline block), the character
-  idles, and a "Level gehaald!" panel offers "Terug naar huis" and "Opnieuw".
-- Start screen: a panel with "Level 4-0-4", one line of instructions and a
-  "Start" button. All panel buttons use the pixel button style (12px radius).
+  `level-ground`). Clouds and hills scroll slower than the ground (parallax).
+  At night: the deep-blue star sky (`space-stars`) and darker hills and ground.
+- Running: the pixel character runs to the right by itself. Make it look like
+  a real run: the run frames follow the distance covered (the feet do not
+  slide), the character uses a rising and a falling frame in the air, and the
+  physics run at a fixed 120 steps per second with interpolated drawing, so
+  the movement is equally smooth on every screen.
+- Jumping: Space, Arrow Up or W, or pressing the level. Holding longer jumps
+  higher (a short tap is a short hop); a short jump buffer and "coyote time"
+  make jumps forgiving. The character falls a little faster than it rises.
+- Endless: the level is generated piece by piece in front of the player and
+  never ends. Obstacles are brick stacks (one or two blocks high, one or two
+  wide; the character can land on top of them) and pits (two tiles wide,
+  later sometimes three).
+- Difficulty grows with distance: the running speed goes up gradually, the
+  free ground between obstacles gets shorter, and taller stacks, double
+  stacks and wider pits appear more often. Every obstacle must stay possible.
+- Running into the side of a brick stack or falling into a pit ends the run.
+- Power-ups (like Mario): floating gold blocks (`level-block`) above free
+  ground. Hitting one from below with the head makes it bump and turn teal
+  (`level-block-on`); the item pops up out of it:
+  - Coin (most common): +10 points.
+  - Star: about 6 seconds invincible; the character blinks with gold
+    sparkles and breaks brick stacks it runs into (+5 points per block).
+    Pits still end the run.
+  - Super jump: about 8 seconds of much higher jumps.
+  The character can also stand on top of a gold block. Items are drawn as
+  original pixel art in palette colours only.
+- Score = distance (one point per tile) + coins + broken bricks. A HUD in the
+  level shows SCORE and BEST, and the active power-ups with the seconds left.
+  The best score is saved in localStorage (`portfolio-runner-best`).
+- Game over: a "Game over" panel with the score ("Nieuw record: …" when it is
+  a new best), the best score, and "Opnieuw" and "Terug naar huis" buttons.
+- Start screen: a panel with "Level 4-0-4 · eindeloos", short instructions
+  (including the power-ups) and a "Start" button. All panel buttons use the
+  pixel button style (12px radius).
 - On screens narrower than 640px, the panels sit below the level instead of
   on top of it.
-- Accessibility: the level is focusable, keyboard playable, and its state is
-  announced through a polite live region. The game only moves after the
-  visitor presses Start.
-- Performance: load the level assets and start drawing only in pixel mode;
-  stop the game when switching back to normal mode.
-- Implementation: `JS/runner.js` (canvas, nearest-neighbour scaling, level
-  pixels of 3px below 640px and 4px above) and the "404 PAGE" section in
-  `css/style.css`.
+- Accessibility: the level is focusable and keyboard playable; start,
+  power-ups and game over are announced through a polite live region. The
+  game only moves after the visitor presses Start. Resuming a hidden tab does
+  not cause an instant game over.
+- Implementation: `JS/pages/runner.js` (canvas, nearest-neighbour scaling,
+  level pixels of 3px below 640px and 4px above).
 
 # 5. Asset Consistency
 
@@ -664,10 +598,9 @@ Do not include external assets without permission.
 
 # 6. Performance
 
-The normal portfolio must remain lightweight.
+The portfolio must remain lightweight.
 
 - Lazy-load non-essential pixelated assets.
-- Avoid loading both complete visual experiences at once.
 - Pause animations outside the visible viewport.
 - Optimize sprite sheets and environmental assets.
 - Avoid unnecessary continuous JavaScript execution.
@@ -675,46 +608,43 @@ The normal portfolio must remain lightweight.
 
 Do not sacrifice usability for visual effects.
 
-# 7. Implementation Order
+# 7. Code Structure
 
-Use exactly two phases for future work. Review the existing implementation
-first and reuse working components and assets rather than rebuilding them.
+Keep the code split into small, reusable parts. No build step: Tailwind comes
+from the Play CDN (`https://cdn.tailwindcss.com`) with its settings in
+`JS/tailwind-config.js`, and the components are plain Web Components.
 
-## Phase 1 — Overall Design and Visual Planning
+```
+index.html, html/*.html   pages: page content only
+css/style.css             layout, components and colours (day + night)
+css/pixel.css             the pixel-art look: sprites, generated pixel images,
+                          scenery, hobby textures, timeline level, space theme
+JS/theme-init.js          in <head>: sets day/night before the first paint
+JS/theme.js               window.Theme (get / set / toggle), fires
+                          "portfoliothemechange"
+JS/tailwind-config.js     Tailwind CDN settings
+JS/components/            <site-header page root>, <site-footer>,
+                          <project-card project>
+JS/data/projects.js       all project data
+JS/pages/                 one script per page feature (hero intro, black
+                          hole, scenery pause, timeline, projects overview,
+                          project page, project dialogue, 404 runner)
+images/pixel/             generated pixel art (character, ball, goal, env/)
+```
 
-Establish the overall visual design of everything that still needs to be
-implemented or refined, with the primary focus on the complete pixelated
-experience and its consistency with the normal portfolio.
-
-- Review the existing normal and pixelated designs.
-- Define the exact Generation V overworld-inspired art direction.
-- Establish the shared blue visual identity and simplify visual clutter.
-- Prepare design concepts or mockups for all affected sections, including
-  Home, About Me, Projects, CV, navigation and footer.
-- Plan the updated character, sprite reference, animations and timeline layout.
-- Plan the opposite-style mode-switching button and responsive layouts.
-- Identify reusable assets and any missing assets or approvals.
-- Review how the normal mode can be brought up to the same visual quality
-  as the existing pixelated mode.
-
-Phase 1 is for design and planning. Do not implement the proposed features
-or replace working components until the design direction is approved.
-
-## Phase 2 — Implementation
-
-Implement the approved designs and remaining features in the existing project.
-
-- Refine the normal and pixelated layouts according to the approved designs.
-- Implement the approved character improvements and animation changes.
-- Implement the straight, faster timeline and the destination-style mode switch.
-- Add the CV section in both visual modes.
-- Complete or refine Home, About Me, Projects, navigation and footer as needed.
-- Preserve existing functionality, content, links and working interactions.
-- Implement changes in manageable steps and test each affected component.
-
-Only work on the phase or feature explicitly requested in the current prompt.
-Do not rebuild the entire portfolio in a single task or move to the next phase
-without approval. Follow AGENTS.md throughout both phases.
+- Every page loads, in `<head>`: `theme-init.js`, the Tailwind CDN,
+  `tailwind-config.js`, Pixelify Sans, `style.css`, `pixel.css`, then the
+  deferred scripts (`theme.js`, the components, the page scripts).
+- `<site-header page="home|about|projects|cv" root="../">` renders the navbar,
+  the night-mode toggle and the mobile sidebar; `page` marks the current
+  item, `root` is the path to the site root. `<site-footer>` renders the
+  footer. Change navigation or footer content only in these components.
+- The components render into the light DOM (no Shadow DOM), so `style.css`,
+  `pixel.css` and Tailwind classes style them like the rest of the page.
+- Every selector in `pixel.css` starts with `:root`, so the pixel look wins
+  over Tailwind utility classes without `!important`.
+- Scripts in `JS/pages/` resolve image paths from their own location
+  (`new URL('../../images/pixel/…', document.currentScript.src)`).
 
 # 8. Inspiration Sources
 
@@ -765,31 +695,32 @@ update its technical reference here to match the actual implementation.
 
 | Frames | Animation | Used in |
 |--------|-----------|---------|
-| 0–1 | Idle (front, hands in pockets) | Home intro, profile picture, About timeline, CV player profile (pixel mode) |
-| 2–7 | Running (side, facing right) | Home intro, About timeline in pixel mode (frame 4 is also used in the air while jumping) |
+| 0–1 | Idle (front, hands in pockets) | Home intro, profile picture, About timeline, CV player profile, project page |
+| 2–7 | Running (side, facing right) | Home intro, About timeline, 404 runner (frames 4 and 6 are also used in the air) |
 | 8 | Standing (side) / turning | Home intro |
 | 9 | Standing (back) / turning | Home intro |
 | 10–11 | Football shot (wind-up, strike) | Home intro |
 | 12–15 | Walking (side, facing right) | Available for the updated horizontal timeline |
-| 16–17 | Dialogue (front, talking) | Project popup dialogue (pixel mode) |
-| 18–21 | Walking towards the viewer (front) | About timeline |
-| 22–25 | Walking away from the viewer (back) | About timeline |
+| 16–17 | Dialogue (front, talking) | Project page dialogue |
+| 18–21 | Walking towards the viewer (front) | Available |
+| 22–25 | Walking away from the viewer (back) | Available |
 
-Also available: `ball.png` (3 rolling frames, 10 x 10 px) and `goal.png` (still + net ripple, 64 x 40 px). Use `goal.png` in the Home intro and, as a still frame, at the top of the football band on the About page (pixel mode).
+Also available: `ball.png` (3 rolling frames, 10 x 10 px) and `goal.png` (still + net ripple, 64 x 40 px). Use `goal.png` in the Home intro and, as a still frame, at the top of the football band on the About page.
 
 ## Pixel environment assets
 
-`images/pixel/env/` — seamless tiles and small sprites for the pixel-mode home page
+`images/pixel/env/` — seamless tiles and small sprites for the home page
 (grass, shore, waves, caustics, depth, rays, bubbles, fish, seaweed, seabed).
-They are only downloaded when pixel mode is active.
 
 - `grass.png`: 128 x 128 tile with randomly scattered tufts, patches and
-  flowers. Use it for all pixel-mode grass: Home, the About page (including
+  flowers. Use it for all grass: Home, the About page (including
   the "Mijn vrije tijd" band and the football band) and the CV player profile.
 - About timeline level and the 404 runner level: `level-sky.png`, `level-clouds.png` (96 x 20),
   `level-hills.png` (128 x 22), `level-ground.png` (16 x 16, grass on brick
   blocks), `level-block.png` (12 x 12, gold checkpoint) and
   `level-block-on.png` (12 x 12, teal "used" block).
+- Night: `space-stars.png` (96 x 96), `planet-earth.png`, `planet-moon.png`,
+  `planet-ringed.png` and `black-hole.png`.
 Retain this behaviour when refining the environments.
 
 ## Section-specific colours

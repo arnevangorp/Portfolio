@@ -175,9 +175,9 @@ Each hobby contains an existing description and relevant imagery.
 - Over Mij
 - Projecten
 - CV
-- Pixelmodus / Normale modus
+- Nachtmodus / Dagmodus
 
-**Action:** Navigate between pages or switch between visual modes.
+**Action:** Navigate between pages or switch between day and night.
 
 ## 6. Footer
 
@@ -204,22 +204,21 @@ Each hobby contains an existing description and relevant imagery.
 - Short error message
 - "Terug naar huis" button
 
-Additional pixelated mode content:
-- Level 4-0-4
+Runner level content:
+- Level 4-0-4 · eindeloos
 - Game instructions
 - "Start"
-- "Au! Bijna."
+- "Game over", score and best score
 - "Opnieuw"
-- "Level gehaald!"
+- "Terug naar huis"
 
-**Action:** Return to the homepage or optionally play the runner level.
+**Action:** Return to the homepage or optionally play the endless runner level.
 
 
 
 ## 9. Content Rules
 
 - Reuse existing verified portfolio content.
-- Keep essential information identical in both visual modes.
 - Do not invent personal information, qualifications or projects.
 - Do not invent project links or technologies.
 - Clearly identify missing content.
