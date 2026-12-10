@@ -4,6 +4,9 @@
  * page: marks the current page in the menu. root: path to the site root.
  */
 (function () {
+  // Logo files are found relative to this script (JS/components/), not to the page,
+  // so they load on every page and in any folder on the server.
+  const IMG = new URL('../../images/general/', document.currentScript.src).href;
   const LINKS = [
     ['home', 'index.html', 'Home'],
     ['about', 'html/about.html', 'Over Mij'],
@@ -25,8 +28,8 @@
         <header class="site-header">
           <div class="site-header__inner">
             <a href="${root}index.html" class="site-brand">
-              <img class="brand-logo brand-logo--day" src="${root}favicon.svg" alt="" width="40" height="40">
-              <img class="brand-logo brand-logo--night" src="${root}images/general/logo-night.svg" alt="" width="40" height="40">
+              <img class="brand-logo brand-logo--day" src="${IMG}logo.png" alt="" width="26" height="40">
+              <img class="brand-logo brand-logo--night" src="${IMG}logo-night.png" alt="" width="26" height="40">
               <span>Arne Van Gorp</span>
             </a>
             <nav class="site-nav" aria-label="Hoofdnavigatie">

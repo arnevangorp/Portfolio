@@ -788,6 +788,13 @@ Retain this behaviour when refining the environments.
 - **The brand blue comes back as water**: at the bottom of these pages the grass ends in a sandy shoreline and a strip of light-blue water (`#7ecece`) with moving waves, like where the land meets the sea on the home page, right above the footer. The footer's stepped edge sits on the water.
 - At night these pages stay space, as before. With "reduce motion" the waves stand still. Rules at the end of `css/pixel.css`.
 
-## Logo in dark mode (2026-12-10)
+## Logo in the header (2026-12-10)
 
-- The logo (`favicon.svg`, dark teal) was almost invisible on the dark header at night. The header now has a **night version of the logo**, `images/general/logo-night.svg`: the same shape in light teal (`#7ecece` and `#c8eeee`). By day the normal logo shows, at night the light one (switches along with the day/night button). The browser-tab icon stays `favicon.svg`.
+- The header logo is a **PNG**: `images/general/logo.png` (dark teal, day) and `images/general/logo-night.png` (light teal `#7ecece` / `#c8eeee`, night, because the dark logo disappeared on the dark header). It switches along with the day/night button.
+- The header component finds these files **relative to its own script** (`JS/components/site-header.js`), not to the page, so the logo loads on every page and wherever the site is on the server (it did not show on Sinners before).
+- The browser-tab icon stays `favicon.svg`.
+
+## Favicon (2026-12-10)
+
+- Every page links the favicon with a **relative path** (`./favicon.…` on the home page, `../favicon.…` in `html/`), so it also works when the site sits in a subfolder (like on Sinners).
+- Besides `favicon.svg` there is now a **`favicon.ico`** (16 to 64 px, for browsers that do not show SVG icons) and an **`apple-touch-icon.png`** (180 px, for phones), both made from the same logo.

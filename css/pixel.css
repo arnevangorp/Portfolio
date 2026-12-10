@@ -309,7 +309,7 @@
 
 :root .site-brand { letter-spacing: 0; }
 
-:root .site-brand img { image-rendering: pixelated; }
+:root .site-brand img { image-rendering: auto; }   /* smooth logo (PNG, scaled down) */
 
 :root .site-nav .nav-link {
   padding: .35rem .8rem;
