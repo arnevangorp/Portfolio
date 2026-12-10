@@ -776,3 +776,14 @@ Retain this behaviour when refining the environments.
 - `images/general/`: my own photos: the portfolio photo `me.webp` and the hobby photos (`sport.webp`, `barca.webp`, `fun.webp`, `aegislash.webp`).
 - `images/CV_ArneVanGorp.pdf`: the CV download.
 - All images go on GitHub with the rest of the project.
+
+## Text selection and scrollbar (2026-12-10)
+
+- Selected text gets a **light teal** background (`#7ecece`, `--c-teal-light`) with dark teal text (`#0f4c5c`), instead of the browser's default blue.
+- The **scrollbar** uses the same light teal: a square thumb (pixel style) on the page background (`#e7f9f9`; at night `#06222b`); on hover the thumb turns `#1a6e6e`. Rules at the end of `css/style.css`.
+
+## Grass on the projects, project and CV pages (2026-12-10)
+
+- In the day theme the **Projecten**, **project detail** and **CV** pages no longer have the plain light-blue tiled background: they are **grass**, the same pixel grass as the about page (`images/pixel/grass.png`). The white panels and cards stay on top.
+- **The brand blue comes back as water**: at the bottom of these pages the grass ends in a sandy shoreline and a strip of light-blue water (`#7ecece`) with moving waves, like where the land meets the sea on the home page, right above the footer. The footer's stepped edge sits on the water.
+- At night these pages stay space, as before. With "reduce motion" the waves stand still. Rules at the end of `css/pixel.css`.

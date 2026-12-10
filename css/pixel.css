@@ -1027,3 +1027,38 @@
 }
 
 :root[data-theme="dark"] .hobby-lamp { z-index: 1; }
+
+/* ── Projects, project and CV pages: grass, like the about page ──
+   The brand blue comes back as water: at the bottom of the page the grass
+   ends in the same shoreline and light-blue waves as on the home page,
+   right above the footer. Day theme only (at night these pages are space). */
+:root:not([data-theme="dark"]):is([data-page="projects"], [data-page="project"], [data-page="cv"]) body {
+  background: var(--c-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
+  image-rendering: pixelated;
+}
+
+:root:not([data-theme="dark"]):is([data-page="projects"], [data-page="project"], [data-page="cv"]) site-footer {
+  display: block;
+  margin-top: calc(10 * var(--px));
+  padding-top: calc(22 * var(--px));               /* the shoreline */
+  background: url('../images/pixel/shore.png') 0 0 / calc(32 * var(--px)) calc(22 * var(--px)) repeat-x;
+}
+
+/* the water itself, light blue with moving waves */
+:root:not([data-theme="dark"]):is([data-page="projects"], [data-page="project"], [data-page="cv"]) site-footer::before {
+  content: '';
+  display: block;
+  height: calc(20 * var(--px));
+  background:
+    url('../images/pixel/waves.png') 0 0 / calc(32 * var(--px)) calc(10 * var(--px)) repeat-x,
+    url('../images/pixel/waves.png') 0 calc(10 * var(--px)) / calc(32 * var(--px)) calc(10 * var(--px)) repeat-x,
+    var(--c-teal-light);
+  animation: envWaves 2.4s steps(16) infinite;
+}
+
+/* the footer's stepped edge sits on the water */
+:root:not([data-theme="dark"]):is([data-page="projects"], [data-page="project"], [data-page="cv"]) site-footer .site-footer { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:is([data-page="projects"], [data-page="project"], [data-page="cv"]) site-footer::before { animation: none; }
+}

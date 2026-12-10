@@ -1676,3 +1676,16 @@ timeline-step:not(:defined),
 hobby-band:not(:defined),
 cv-entry:not(:defined),
 cv-language:not(:defined) { visibility: hidden; }
+
+/* Text selection and scrollbar: light teal from the palette (#7ecece) */
+::selection { background: var(--c-teal-light); color: var(--c-teal-dark); }
+
+html { scrollbar-color: var(--c-teal-light) var(--c-bg); }          /* Firefox */
+html[data-theme="dark"] { scrollbar-color: var(--c-teal-light) var(--n-deep); }
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--c-bg); }
+::-webkit-scrollbar-thumb { background: var(--c-teal-light); border: 3px solid var(--c-bg); }   /* square, like the pixel style */
+::-webkit-scrollbar-thumb:hover { background: var(--c-teal-mid); }
+html[data-theme="dark"] ::-webkit-scrollbar-track { background: var(--n-deep); }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { border-color: var(--n-deep); }
