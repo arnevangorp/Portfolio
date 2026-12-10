@@ -31,7 +31,9 @@
 **B. Professioneel voetbal.** Deze richting was professioneler, maar minder van mij. Ze ging alleen over voetbal, zonder pixelstijl. Er liepen geanimeerde gouden lijnen over het scherm, en de pagina moest aanvoelen als hout. Hout is een materiaal waar ik graag dingen mee maak.
 
 **C. Gewone site met een pixelmodus.** Een gewone ("real life") versie van mijn portfolio, met een knop om naar een pixelmodus te wisselen, elk weer met een dag- en een nachtmodus.
-> ✏️ *Aanvullen: een screenshot van deze versie.*
+![Richting C: links de gewone versie, rechts dezelfde pagina in pixelmodus](images/verslag/richting-c-gewoon-en-pixelmodus.png)
+
+*De versie van 1 december: links de gewone versie, rechts de pixelmodus. Je wisselde met de knop "Pixelmodus" / "Normale modus" rechtsboven.*
 
 **Waarom ik A koos:**
 - **Herkenbaar:** richting A is het meest van mij. Je herkent de site zonder mijn naam, en dat past bij wat ik wil tonen: wie ik ben als persoon.
@@ -55,7 +57,9 @@ De animaties van de sprites waren het tweede punt waar de AI tekortschoot. AI ka
 
 ### Een leesbaar lettertype
 In het begin stond alles in hetzelfde blokkerige pixellettertype als de titels, waardoor de gewone tekst moeilijk leesbaar was. Dat merkte ik vooral toen klasgenoten met dyslexie de site probeerden te lezen. Daarom gebruik ik nu Roboto voor de lopende tekst. Het pixellettertype (Pixelify Sans) blijft voor de titels, de navigatie en de knoppen.
-> ✏️ *Aanvullen: een screenshot van voor en na.*
+![Voor (links): alles in Pixelify Sans. Na (rechts): Roboto voor de lopende tekst](images/verslag/lettertype-voor-na.png)
+
+*Links de lopende tekst in het pixellettertype, zoals eerst. Rechts in Roboto, zoals nu. De titels blijven in Pixelify Sans.*
 
 ### Alleen nog de pixelmodus
 Deze keuze had niet direct met AI te maken. Mijn portfolio had eerst een gewone ("real life") modus én een pixelmodus, allebei met een dag- en een nachtmodus. Daardoor was de pagina druk en waren er veel opties. Na feedback van klasgenoten en de leerkracht koos ik voor alleen de pixelmodus, met een dag- en een nachtthema.
@@ -80,4 +84,3 @@ Deze keuze had niet direct met AI te maken. Mijn portfolio had eerst een gewone 
 | Tailwind CSS v4 | layout en het design system (tokens in `css/tokens.css`) |
 | Google Fonts | de lettertypes Roboto en Pixelify Sans |
 
-> ✏️ *Aanvullen: andere AI-tools of modellen die je gebruikte, en waarvoor.*
