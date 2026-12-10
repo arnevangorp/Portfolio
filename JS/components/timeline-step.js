@@ -11,7 +11,7 @@
 (function () {
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MARKER = 'tl-marker relative z-10 flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-black transition-transform duration-300 group-hover:scale-110 md:absolute md:left-1/2 md:-translate-x-1/2 md:top-3';
-  const CARD = 'timeline-card flex-1 md:w-[calc(50%-2.5rem)] md:flex-none bg-white/60 border border-[#2d6060]/20 rounded-2xl p-6 shadow-sm transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-md group-hover:bg-white/80';
+  const CARD = 'timeline-card flex-1 md:w-[calc(50%-var(--spacing)*10)] md:flex-none bg-surface/60 border border-text/20 rounded-2xl p-6 shadow-sm transition-all duration-300 group-hover:scale-102 group-hover:shadow-md group-hover:bg-surface/80';
 
   class TimelineStep extends HTMLElement {
     connectedCallback() {
@@ -23,23 +23,22 @@
       if (side === 'future') {
         t.innerHTML = `
           <div tabindex="0" class="timeline-step timeline-step--future relative flex gap-6 md:gap-0 md:justify-center items-start group pt-4">
-            <div class="${MARKER} tl-marker--future text-[#0f4c5c] text-lg shadow-lg" style="background: linear-gradient(135deg, #d4af37, #b19847)">★</div>
-            <div class="timeline-card timeline-card--future flex-1 md:w-2/3 md:flex-none md:mx-auto rounded-2xl p-6 shadow-md border transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-xl md:mt-16"
-                 style="background: linear-gradient(135deg, #0f4c5c, #1a6e6e); border-color: #d4af37; border-width: 1px;">
-              <span class="hero-bio inline-block text-xs font-bold uppercase tracking-[.2em] mb-2" style="color: #d4af37;">${a('years')}</span>
-              <h3 class="hero-name text-xl font-black text-white mb-2">${a('name')}</h3>
-              <p class="hero-bio text-sm leading-relaxed" style="color: #a8d8d8;">${body}</p>
+            <div class="${MARKER} tl-marker--future text-primary text-lg shadow-lg">★</div>
+            <div class="timeline-card timeline-card--future flex-1 md:w-2/3 md:flex-none md:mx-auto rounded-2xl p-6 shadow-md border transition-all duration-300 group-hover:scale-102 group-hover:shadow-xl md:mt-16">
+              <span class="hero-bio inline-block text-xs font-bold uppercase tracking-eyebrow mb-2 timeline-future__eyebrow">${a('years')}</span>
+              <h3 class="hero-name text-xl font-black text-on-primary mb-2">${a('name')}</h3>
+              <p class="hero-bio text-sm leading-relaxed timeline-future__text">${body}</p>
             </div>
           </div>`;
       } else {
         const left = side === 'left';
         t.innerHTML = `
           <div tabindex="0" class="timeline-step relative flex${left ? ' md:flex-row-reverse' : ''} gap-6 md:gap-0 items-start group">
-            <div class="${MARKER} bg-[#0f4c5c] text-white text-sm shadow-md">${a('step')}</div>
+            <div class="${MARKER} bg-primary text-on-primary text-sm shadow-md">${a('step')}</div>
             <div class="${CARD} ${left ? 'md:mr-auto md:pr-10' : 'md:ml-auto md:pl-10'}">
-              <span class="hero-bio inline-block text-xs font-bold text-[#7c6a32] uppercase tracking-[.2em] mb-2">${a('years')}</span>
-              <h3 class="hero-name text-xl font-black text-[#0f4c5c] mb-2">${a('name')}</h3>
-              <p class="hero-bio text-sm text-[#2d6060] leading-relaxed">${body}</p>
+              <span class="hero-bio inline-block text-xs font-bold text-accent-text uppercase tracking-eyebrow mb-2">${a('years')}</span>
+              <h3 class="hero-name text-xl font-black text-primary mb-2">${a('name')}</h3>
+              <p class="hero-bio text-sm text-text leading-relaxed">${body}</p>
             </div>
           </div>`;
       }

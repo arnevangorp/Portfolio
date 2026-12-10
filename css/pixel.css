@@ -31,7 +31,7 @@
 
 :root .font-light { font-weight: 400; }
 
-:root .site-brand { letter-spacing: 0; }
+:root .site-brand { letter-spacing: var(--tracking-normal); }
 
 :root .env-shore,
 :root .env-surface,
@@ -42,130 +42,130 @@
 
 /* ── 1. Land ── */
 :root .env-land {
-  padding-bottom: calc(4rem + 22 * var(--px));
+  padding-bottom: calc(calc(var(--spacing) * 16) + 22 * var(--px));
 }
 
 :root .env-land::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--c-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
+  background: var(--color-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
   image-rendering: pixelated;
 }
 
 :root .hero-text {
-  padding: 1.5rem;
-  background: var(--c-white);
-  border: 3px solid var(--c-outline);
-  box-shadow: inset 0 0 0 3px var(--c-border), 0 var(--px) 0 var(--c-grass-dark);
+  padding: calc(var(--spacing) * 6);
+  background: var(--color-surface);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-border), 0 var(--px) 0 var(--color-grass-dark);
 }
 
 /* ── 3. Shallow water (education) ── */
 :root .env-shallow {
   position: relative;
   overflow: hidden;
-  background-color: var(--c-teal-light);
+  background-color: var(--color-highlight);
 }
 
 :root .edu-card {
   border-radius: 0;
-  border: 3px solid var(--c-outline);
-  box-shadow: inset 0 0 0 3px var(--c-border), 0 var(--px) 0 var(--c-teal-mid);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-border), 0 var(--px) 0 var(--color-secondary);
 }
 
-:root .edu-card .bg-gradient-to-r { background: var(--c-gold-bright); }
+:root .edu-card .bg-gradient-to-r { background: var(--color-accent); }
 
 /* ── 5. Deep water (projects + CV) ── */
 :root .env-deep {
   position: relative;
   overflow: hidden;
-  background-color: var(--c-teal-dark);
-  padding-bottom: calc(4rem + 22 * var(--px));
+  background-color: var(--color-primary);
+  padding-bottom: calc(calc(var(--spacing) * 16) + 22 * var(--px));
 }
 
-:root .env-deep h2 { color: var(--c-white); }
+:root .env-deep h2 { color: var(--color-surface); }
 
-:root .env-deep p { color: var(--c-bg); }
+:root .env-deep p { color: var(--color-page); }
 
-:root .env-deep .bg-gradient-to-r { background: var(--c-gold-bright); }
+:root .env-deep .bg-gradient-to-r { background: var(--color-accent); }
 
 /* Pixel-mode CTA buttons */
 :root .cta-btn {
-  background: var(--c-white);
-  color: var(--c-teal-dark);
-  border: 3px solid var(--c-outline);
-  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--c-border), 0 var(--px) 0 var(--c-outline);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--color-border), 0 var(--px) 0 var(--color-outline);
 }
 
 @media (hover: hover) {
   :root .cta-btn:hover {
     transform: scale(1.05);
-    box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--c-border), 0 var(--px) 0 var(--c-outline);
+    box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--color-border), 0 var(--px) 0 var(--color-outline);
   }
 
 }
 
 :root .cta-btn:active {
   transform: translateY(var(--px));
-  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--c-border), 0 0 0 var(--c-outline);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--color-border), 0 0 0 var(--color-outline);
 }
 
-:root .cta-btn:focus-visible { outline-color: var(--c-white); }
+:root .cta-btn:focus-visible { outline-color: var(--color-surface); }
 
 /* ── PIXEL MODE: About ── */
-:root .about-main { background-color: var(--c-grass); }
+:root .about-main { background-color: var(--color-grass); }
 
 :root .about-main::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--c-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
+  background: var(--color-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
   image-rendering: pixelated;
 }
 
 :root .pixel-panel {
   position: relative;
-  padding: 1.5rem;
-  background: var(--c-white);
-  border: 3px solid var(--c-outline);
+  padding: calc(var(--spacing) * 6);
+  background: var(--color-surface);
+  border: var(--line-pixel) solid var(--color-outline);
   border-radius: 0;
-  box-shadow: inset 0 0 0 3px var(--c-border), 0 var(--px) 0 rgba(43,39,48,.35);
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-border), 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 35%, transparent);
 }
 
 :root .about-main > .pixel-panel,
-:root .hobbies-head .pixel-panel { max-width: 40rem; }
+:root .hobbies-head .pixel-panel { max-width: calc(var(--spacing) * 160); }
 
 /* Milestones become stone markers */
 :root .tl-marker {
   border-radius: 0;
-  background: var(--c-white);
-  color: var(--c-teal-dark);
-  border: 3px solid var(--c-outline);
-  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--c-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--color-border);
 }
 
-:root .tl-marker--future { background: var(--c-gold-bright) !important; }
+:root .tl-marker--future { background: var(--color-accent) !important; }
 
 :root .timeline-step.is-current .tl-marker {
-  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--c-border), 0 0 0 3px var(--c-gold-bright);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--color-border), 0 0 0 var(--line-pixel) var(--color-accent);
 }
 
 :root .timeline-card {
   border-radius: 0;
-  background: var(--c-white) !important;
-  border: 3px solid var(--c-outline) !important;
-  box-shadow: inset 0 0 0 3px var(--c-border), 0 var(--px) 0 rgba(43,39,48,.35) !important;
+  background: var(--color-surface) !important;
+  border: var(--line-pixel) solid var(--color-outline) !important;
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-border), 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 35%, transparent) !important;
 }
 
 :root .timeline-card--future {
-  background: var(--c-teal-dark) !important;
-  box-shadow: inset 0 0 0 3px var(--c-gold-bright), 0 var(--px) 0 rgba(43,39,48,.35) !important;
+  background: var(--color-primary) !important;
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-accent), 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 35%, transparent) !important;
 }
 
 /* Hobby bands in the pixel look: pixel textures and stepped edges */
 /* Grass behind the title too, so the stepped edge of the football band blends in */
 :root .hobbies-head {
-  background: var(--c-grass) url('../images/pixel/grass.png') calc(37 * var(--px)) calc(53 * var(--px)) / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
+  background: var(--color-grass) url('../images/pixel/grass.png') calc(37 * var(--px)) calc(53 * var(--px)) / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
   image-rendering: pixelated;
 }
 
@@ -178,11 +178,11 @@
 }
 
 :root .hobby--football {
-  background: var(--c-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
+  background: var(--color-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
   image-rendering: pixelated;
 }
 
-:root .hobby-pitch__line { height: var(--px); background: var(--c-white); }
+:root .hobby-pitch__line { height: var(--px); background: var(--color-surface); }
 
 :root .hobby-pitch__circle {
   width: calc(40 * var(--px));
@@ -198,14 +198,14 @@
 :root .hobby--football { image-rendering: pixelated; }
 
 :root .hobby--football {
-  padding-top: calc(var(--cut) + 40 * var(--px) + 2.5rem);
+  padding-top: calc(var(--cut) + 40 * var(--px) + calc(var(--spacing) * 10));
 }
 
 :root .hobby-pitch__goal {
   display: block;
   position: absolute;
   left: 50%;
-  top: calc(var(--cut) + .5rem);
+  top: calc(var(--cut) + calc(var(--spacing) * 2));
   width: calc(64 * var(--px));
   height: calc(40 * var(--px));
   margin-left: calc(-32 * var(--px));
@@ -220,17 +220,17 @@
   left: -100vw;
   right: -100vw;
   height: var(--px);
-  background: var(--c-white);
+  background: var(--color-surface);
   z-index: -1;
 }
 
-:root .hobby--barca .hobby-text { border-radius: 0; border: 3px solid var(--c-outline); box-shadow: inset 0 0 0 3px var(--c-gold-bright); background: var(--c-barca-blue); }
+:root .hobby--barca .hobby-text { border-radius: 0; border: var(--line-pixel) solid var(--color-outline); box-shadow: inset 0 0 0 var(--line-pixel) var(--color-accent); background: var(--color-barca-blue); }
 
-:root .hobby--barca .hobby-text h2 { color: var(--c-white); }
+:root .hobby--barca .hobby-text h2 { color: var(--color-surface); }
 
-:root .hobby--gaming .hobby-text { background: var(--c-night); box-shadow: inset 0 0 0 3px var(--c-teal-mid); }
+:root .hobby--gaming .hobby-text { background: var(--color-outline); box-shadow: inset 0 0 0 var(--line-pixel) var(--color-secondary); }
 
-:root .hobby--gaming .hobby-text h2 { color: var(--c-white); }
+:root .hobby--gaming .hobby-text h2 { color: var(--color-surface); }
 
 :root .hobby-stars {
   display: block;
@@ -248,16 +248,16 @@
 
 :root .hobby-frame {
   padding: calc(2 * var(--px));
-  border: 3px solid var(--c-outline);
+  border: var(--line-pixel) solid var(--color-outline);
 }
 
-:root .hobby--collect .hobby-frame { box-shadow: inset 0 0 0 var(--px) var(--c-gold); }
+:root .hobby--collect .hobby-frame { box-shadow: inset 0 0 0 var(--px) var(--color-accent-muted); }
 
 :root .hobby-link { border-radius: 0; }
 
 /* projects page */
 :root[data-page="projects"] body {
-  background: var(--c-bg) url('../images/pixel/floor.png') 0 0 / calc(64 * var(--px)) calc(64 * var(--px)) repeat;
+  background: var(--color-page) url('../images/pixel/floor.png') 0 0 / calc(64 * var(--px)) calc(64 * var(--px)) repeat;
   image-rendering: pixelated;
 }
 
@@ -265,25 +265,25 @@
 
 :root .projects-hero,
 :root #main-content > section > h2 {
-  background: var(--c-white);
-  border: 3px solid var(--c-outline);
-  box-shadow: inset 0 0 0 3px var(--c-border), 0 var(--px) 0 rgba(43,39,48,.35);
+  background: var(--color-surface);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-border), 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 35%, transparent);
 }
 
-:root .projects-hero { margin-top: 2rem; padding: 1.5rem; max-width: 60rem; }
+:root .projects-hero { margin-top: calc(var(--spacing) * 8); padding: calc(var(--spacing) * 6); max-width: calc(var(--spacing) * 240); }
 
-:root #main-content > section > h2 { display: inline-block; padding: .5rem 1rem; }
+:root #main-content > section > h2 { display: inline-block; padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4); }
 
 :root .project-card {
   border-radius: 0;
-  border: 3px solid var(--c-outline);
-  box-shadow: inset 0 0 0 3px var(--c-border), 0 var(--px) 0 rgba(43,39,48,.35);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-border), 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 35%, transparent);
 }
 
 @media (hover: hover) {
   :root .project-card:hover {
     transform: translateY(calc(-1 * var(--px)));
-    box-shadow: inset 0 0 0 3px var(--c-border), 0 calc(2 * var(--px)) 0 rgba(43,39,48,.35);
+    box-shadow: inset 0 0 0 var(--line-pixel) var(--color-border), 0 calc(2 * var(--px)) 0 color-mix(in srgb, var(--color-outline) 35%, transparent);
   }
 
   :root .project-card:hover .card-img { transform: none; }
@@ -291,51 +291,51 @@
 }
 
 :root .card-img,
-:root .card-img-placeholder { border-bottom: 3px solid var(--c-outline); }
+:root .card-img-placeholder { border-bottom: var(--line-pixel) solid var(--color-outline); }
 
 :root .badge,
 :root .tag,
-:root .card-arrow { border-radius: 0; box-shadow: 0 0 0 2px var(--c-outline); }
+:root .card-arrow { border-radius: 0; box-shadow: 0 0 0 var(--line-thin) var(--color-outline); }
 
 /* ═════════════════════════════════════════════════════════════
    PIXEL NAVBAR, SIDEBAR AND FOOTER (Phase 6)
    Same structure and links as normal mode, pixel-art styling.
    ═════════════════════════════════════════════════════════════ */
 :root .site-header {
-  background: var(--c-white);
-  border-bottom: 3px solid var(--c-outline);
-  box-shadow: inset 0 -3px 0 var(--c-border), 0 var(--px) 0 rgba(43,39,48,.18);
+  background: var(--color-surface);
+  border-bottom: var(--line-pixel) solid var(--color-outline);
+  box-shadow: inset 0 calc(var(--line-pixel) * -1) 0 var(--color-border), 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 18%, transparent);
 }
 
-:root .site-brand { letter-spacing: 0; }
+:root .site-brand { letter-spacing: var(--tracking-normal); }
 
 :root .site-brand img { image-rendering: auto; }   /* smooth logo (PNG, scaled down) */
 
 :root .site-nav .nav-link {
-  padding: .35rem .8rem;
-  border: 2px solid transparent;
+  padding: calc(var(--spacing) * 1.4) calc(var(--spacing) * 3.2);
+  border: var(--line-thin) solid transparent;
 }
 
 :root .nav-link::after {
-  bottom: -2px;
+  bottom: calc(var(--spacing) * -0.5);
   height: var(--px);
   border-radius: 0;
-  background: var(--c-gold-bright);
+  background: var(--color-accent);
   transition: width .2s steps(4);
 }
 
 :root .site-nav .nav-link[aria-current="page"] {
-  background: var(--c-bg);
-  border-color: var(--c-outline);
-  box-shadow: inset 0 calc(var(--px) * -1) 0 var(--c-teal-light);
+  background: var(--color-page);
+  border-color: var(--color-outline);
+  box-shadow: inset 0 calc(var(--px) * -1) 0 var(--color-highlight);
 }
 
 :root .site-nav .nav-link[aria-current="page"]::after { width: 0; }
 
 :root .nav-burger,
 :root .nav-sidebar__close {
-  border: 3px solid var(--c-outline);
-  box-shadow: 0 calc(var(--px) * .75) 0 var(--c-outline);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: 0 calc(var(--px) * .75) 0 var(--color-outline);
 }
 
 :root .nav-burger:active,
@@ -344,15 +344,15 @@
   box-shadow: none;
 }
 
-:root .nav-burger span { border-radius: 0; height: 3px; }
+:root .nav-burger span { border-radius: 0; height: calc(var(--spacing) * 0.75); }
 
 /* Sidebar as a game menu panel */
-:root .nav-backdrop { background: rgba(43,39,48,.55); }
+:root .nav-backdrop { background: color-mix(in srgb, var(--color-outline) 55%, transparent); }
 
 :root .nav-sidebar {
-  background: var(--c-white);
-  border-left: 4px solid var(--c-outline);
-  box-shadow: inset 3px 0 0 var(--c-border), -6px 0 0 rgba(43,39,48,.2);
+  background: var(--color-surface);
+  border-left: var(--line-thick) solid var(--color-outline);
+  box-shadow: inset var(--line-pixel) 0 0 var(--color-border), calc(var(--spacing) * -1.5) 0 0 color-mix(in srgb, var(--color-outline) 20%, transparent);
   transition: transform .16s steps(4), visibility 0s linear .16s;   /* quick, in a few pixel steps */
 }
 
@@ -363,17 +363,17 @@
 :root body.nav-open .nav-backdrop { transition: opacity .16s ease; }
 
 :root .nav-sidebar ul a {
-  margin-bottom: .4rem;
-  padding: .75rem .9rem;
-  border: 2px solid var(--c-border);
-  border-bottom-width: 2px;
+  margin-bottom: calc(var(--spacing) * 1.6);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3.6);
+  border: var(--line-thin) solid var(--color-border);
+  border-bottom-width: var(--line-thin);
 }
 
 :root .nav-sidebar ul a[aria-current="page"] {
-  padding-left: .9rem;
-  border-color: var(--c-outline);
-  background: var(--c-bg);
-  box-shadow: inset calc(var(--px) * 1.5) 0 0 var(--c-teal-light);
+  padding-left: calc(var(--spacing) * 3.6);
+  border-color: var(--color-outline);
+  background: var(--color-page);
+  box-shadow: inset calc(var(--px) * 1.5) 0 0 var(--color-highlight);
 }
 
 /* Footer: stepped top edge + pixel social buttons */
@@ -387,23 +387,23 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(-8 * var(--px) + 1px);
+  top: calc(-8 * var(--px) + calc(var(--spacing) * 0.25));
   height: calc(8 * var(--px));
   background: url('../images/pixel/footer-edge.png') 0 0 / calc(32 * var(--px)) 100% repeat-x;
   image-rendering: pixelated;
 }
 
-:root .site-footer .bg-gradient-to-r { background: var(--c-gold-bright); }
+:root .site-footer .bg-gradient-to-r { background: var(--color-accent); }
 
 :root .footer-social a {
-  border: 3px solid var(--c-teal-light);
-  background: var(--c-teal-dark);
-  box-shadow: 0 calc(var(--px) * .75) 0 var(--c-outline);
+  border: var(--line-pixel) solid var(--color-highlight);
+  background: var(--color-primary);
+  box-shadow: 0 calc(var(--px) * .75) 0 var(--color-outline);
   transition: transform .15s steps(2);
 }
 
 @media (hover: hover) {
-  :root .footer-social a:hover { transform: translateY(-2px); }
+  :root .footer-social a:hover { transform: translateY(calc(var(--spacing) * -0.5)); }
 
 }
 
@@ -420,7 +420,7 @@
 }
 
 /* ── CV · the pixel look: player profile ── */
-:root .cv { gap: 1rem; color: var(--c-teal-dark); }
+:root .cv { gap: calc(var(--spacing) * 4); color: var(--color-primary); }
 
 :root .cv-side,
 :root .cv-main { display: contents; }
@@ -430,18 +430,18 @@
   grid-template-areas: "profile" "edu" "work" "skills" "talen" "contact";
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   :root .cv {
-    grid-template-columns: 16.25rem minmax(0, 1fr);
+    grid-template-columns: calc(var(--spacing) * 65) minmax(0, 1fr);
     grid-template-areas: "profile edu" "profile work" "profile skills" "profile talen" "profile contact";
     align-items: stretch;
   }
 
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   :root .cv {
-    grid-template-columns: 16.25rem minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: calc(var(--spacing) * 65) minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas: "profile edu work" "profile skills talen" "profile contact contact";
     grid-template-rows: auto auto 1fr;
   }
@@ -463,33 +463,33 @@
 :root .cv-profile {
   align-items: center;
   text-align: center;
-  gap: .6rem;
-  padding: 1.25rem;
+  gap: calc(var(--spacing) * 2.4);
+  padding: calc(var(--spacing) * 5);
   border-radius: 0;
-  border: 3px solid var(--c-outline);
-  background: var(--c-white);
-  box-shadow: inset 0 0 0 3px var(--c-teal-light), 0 var(--px) 0 rgba(43,39,48,.18);
-  color: var(--c-teal-dark);
+  border: var(--line-pixel) solid var(--color-outline);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-highlight), 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 18%, transparent);
+  color: var(--color-primary);
 }
 
 :root .cv-eyebrow,
 :root .cv-intro { display: none; }
 
-:root .cv-role { display: block; font-size: .95rem; color: var(--c-teal-mid); }
+:root .cv-role { display: block; font-size: var(--text-base); color: var(--color-secondary); }
 
-:root .cv-name { font-size: 1.4rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--c-teal-dark); }
+:root .cv-name { font-size: var(--text-2xl); font-weight: 700; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-primary); }
 
 /* Idle sprite: only downloaded in the pixel look */
 :root .cv-sprite {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 10rem;
-  height: 13.25rem;
-  margin-bottom: .25rem;
-  border: 3px solid var(--c-outline);
+  width: calc(var(--spacing) * 40);
+  height: calc(var(--spacing) * 53);
+  margin-bottom: var(--spacing);
+  border: var(--line-pixel) solid var(--color-outline);
   position: relative;
-  background: var(--c-bg);
+  background: var(--color-page);
 }
 
 :root .cv-sprite::after {
@@ -498,86 +498,86 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 18px;
-  border-top: 3px solid var(--c-grass-dark);
-  background: var(--c-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
+  height: calc(var(--spacing) * 4.5);
+  border-top: var(--line-pixel) solid var(--color-grass-dark);
+  background: var(--color-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
   image-rendering: pixelated;
 }
 
 :root .cv-sprite span { position: relative; z-index: 1; }
 
 :root .cv-sprite span {
-  width: 112px;
-  height: 192px;
-  margin-bottom: 6px;
-  background: url('../images/pixel/character.png') 0 0 / 2912px 192px no-repeat;
+  width: calc(var(--spacing) * 28);
+  height: calc(var(--spacing) * 48);
+  margin-bottom: calc(var(--spacing) * 1.5);
+  background: url('../images/pixel/character.png') 0 0 / calc(var(--spacing) * 728) calc(var(--spacing) * 48) no-repeat;
   image-rendering: pixelated;
   animation: cv-idle 1.2s steps(1) infinite;
 }
 
 @keyframes cv-idle {
   0%   { background-position: 0 0; }
-  50%  { background-position: -112px 0; }
+  50%  { background-position: calc(var(--spacing) * -28) 0; }
 }
 
 :root .cv-download {
   align-self: stretch;
-  border: 3px solid var(--c-outline);
-  background: var(--c-teal-dark);
-  color: var(--c-white);
+  border: var(--line-pixel) solid var(--color-outline);
+  background: var(--color-primary);
+  color: var(--color-surface);
   font-weight: 700;
-  font-size: .95rem;
-  box-shadow: 0 4px 0 var(--c-outline);
+  font-size: var(--text-base);
+  box-shadow: 0 var(--line-thick) 0 var(--color-outline);
   transition: transform .15s steps(2), box-shadow .15s steps(2);
 }
 
 @media (hover: hover) {
-  :root .cv-download:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--c-outline); }
+  :root .cv-download:hover { transform: translateY(calc(var(--spacing) * -0.5)); box-shadow: 0 calc(var(--spacing) * 1.5) 0 var(--color-outline); }
 
 }
 
-:root .cv-download:active { transform: translateY(4px); box-shadow: none; }
+:root .cv-download:active { transform: translateY(var(--spacing)); box-shadow: none; }
 
-:root .cv-download:focus-visible { outline-color: var(--c-teal-dark); }
+:root .cv-download:focus-visible { outline-color: var(--color-primary); }
 
 :root .cv-card {
-  padding: 1rem 1.1rem;
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4.4);
   border-radius: 0;
-  border: 3px solid var(--c-outline);
-  box-shadow: 0 var(--px) 0 rgba(43,39,48,.18);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 18%, transparent);
 }
 
 :root .cv-h,
 :root .cv-main .cv-h {
-  margin-bottom: .75rem;
-  padding-bottom: .4rem;
-  border-bottom: 3px solid var(--c-border);
-  font-size: 1rem;
+  margin-bottom: calc(var(--spacing) * 3);
+  padding-bottom: calc(var(--spacing) * 1.6);
+  border-bottom: var(--line-pixel) solid var(--color-border);
+  font-size: var(--text-base);
   font-weight: 700;
-  letter-spacing: .04em;
+  letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
 }
 
-:root .cv-list { margin-left: 0; border-left: 0; gap: .8rem; }
+:root .cv-list { margin-left: 0; border-left: 0; gap: calc(var(--spacing) * 3.2); }
 
-:root .cv-list li { padding-left: 1rem; }
+:root .cv-list li { padding-left: calc(var(--spacing) * 4); }
 
-:root .cv-list li::before { left: 0; top: .45rem; width: 6px; height: 6px; border-radius: 0; }
+:root .cv-list li::before { left: 0; top: calc(var(--spacing) * 1.8); width: calc(var(--spacing) * 1.5); height: calc(var(--spacing) * 1.5); border-radius: 0; }
 
-:root .cv-item-date { color: var(--c-gold-text); }
+:root .cv-item-date { color: var(--color-accent-text); }
 
 :root .skill-dot { border-radius: 0; }
 
 :root .cv-chips li {
   border-radius: 0;
-  border: 2px solid var(--c-border);
-  background: var(--c-bg);
+  border: var(--line-thin) solid var(--color-border);
+  background: var(--color-page);
   font-weight: 400;
 }
 
-:root .cv-chips--soft li { background: var(--c-white); }
+:root .cv-chips--soft li { background: var(--color-surface); }
 
-:root .cv-contact { flex-direction: row; flex-wrap: wrap; gap: .6rem 1.5rem; }
+:root .cv-contact { flex-direction: row; flex-wrap: wrap; gap: calc(var(--spacing) * 5) calc(var(--spacing) * 6); }   /* row gap: the 44 px click zones do not overlap */
 
 @media (prefers-reduced-motion: reduce) {
   :root .cv-sprite span { animation: none; }
@@ -591,13 +591,13 @@
    ═════════════════════════════════════════════════════════════ */
 :root .timeline {
   padding-top: 0;
-  border: 3px solid var(--c-outline);
-  background: var(--c-teal-dark);
-  box-shadow: 0 var(--px) 0 rgba(43,39,48,.35);
+  border: var(--line-pixel) solid var(--color-outline);
+  background: var(--color-primary);
+  box-shadow: 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 35%, transparent);
 }
 
 :root .timeline-track {
-  --tl-sky: 224px;
+  --tl-sky: calc(var(--spacing) * 56);
   --tl-ground: calc(16 * var(--px));
   position: relative;
   display: grid;
@@ -606,11 +606,11 @@
   /* The level: clouds, hills, block ground and sky. "local" makes the scenery
      scroll together with the checkpoints on small screens. */
   background:
-    url('../images/pixel/level-clouds.png') calc(6 * var(--px)) 10px / calc(96 * var(--px)) calc(20 * var(--px)) repeat-x local,
+    url('../images/pixel/level-clouds.png') calc(6 * var(--px)) calc(var(--spacing) * 2.5) / calc(96 * var(--px)) calc(20 * var(--px)) repeat-x local,
     url('../images/pixel/level-hills.png') 0 calc(var(--tl-sky) - 22 * var(--px)) / calc(128 * var(--px)) calc(22 * var(--px)) repeat-x local,
     url('../images/pixel/level-ground.png') 0 var(--tl-sky) / calc(16 * var(--px)) calc(16 * var(--px)) repeat-x local,
     url('../images/pixel/level-sky.png') 0 0 / 100% var(--tl-sky) no-repeat local;
-  background-color: var(--c-teal-dark);
+  background-color: var(--color-primary);
   image-rendering: pixelated;
 }
 
@@ -618,14 +618,14 @@
   position: relative;
   margin: 0 !important;                         /* cancels space-y-10 */
   display: block;
-  padding: calc(var(--tl-sky) + var(--tl-ground) + 1.25rem) 1rem 1.25rem;
+  padding: calc(var(--tl-sky) + var(--tl-ground) + calc(var(--spacing) * 5)) calc(var(--spacing) * 4) calc(var(--spacing) * 5);
   cursor: pointer;
 }
 
 /* With the script: one level of 4 columns, room below for the one visible card */
 :root .timeline-track.is-live {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding-bottom: calc(var(--tl-card-h, 16rem) + 2.5rem);   /* set by timeline.js */
+  padding-bottom: calc(var(--tl-card-h, calc(var(--spacing) * 64)) + calc(var(--spacing) * 10));   /* set by timeline.js */
 }
 
 :root .timeline-track.is-live > .timeline-step {
@@ -638,29 +638,32 @@
   position: absolute;
   z-index: 2;
   left: 50%;
-  top: calc(var(--tl-sky) - 96px - 40px - 12 * var(--px));   /* high enough to jump against */
+  top: calc(var(--tl-sky) - calc(var(--spacing) * 24) - calc(var(--spacing) * 10) - 12 * var(--px));   /* high enough to jump against */
   width: calc(12 * var(--px));
   height: calc(12 * var(--px));
   margin: 0 0 0 calc(-6 * var(--px));
   transform: none;
+  translate: none;                              /* cancels md:-translate-x-1/2 */
+  scale: none;
+  line-height: calc(var(--spacing) * 5);
   border: 0;
   border-radius: 0;
   box-shadow: none;
   background: url('../images/pixel/level-block.png') 0 0 / 100% 100% no-repeat !important;
   image-rendering: pixelated;
-  color: var(--c-outline);
-  font-size: 1.15rem;
+  color: var(--color-outline);
+  font-size: var(--text-lg);
   font-weight: 700;
   user-select: none;
   -webkit-user-select: none;
 }
 
 :root .timeline-step:hover .tl-marker,
-:root .timeline-step.group:hover .tl-marker { transform: none; }
+:root .timeline-step.group:hover .tl-marker { transform: none; scale: none; }
 
 :root .timeline-track .timeline-step.is-current .tl-marker {
   background-image: url('../images/pixel/level-block-on.png') !important;
-  color: var(--c-white);
+  color: var(--color-surface);
   box-shadow: none;
 }
 
@@ -671,9 +674,9 @@
   50% { transform: translateY(calc(-3 * var(--px))); }
 }
 
-:root .timeline-track .tl-marker--future { color: var(--c-outline); }
+:root .timeline-track .tl-marker--future { color: var(--color-outline); line-height: calc(var(--spacing) * 7); }
 
-:root .timeline-track .timeline-step.is-current .tl-marker--future { color: var(--c-white); }
+:root .timeline-track .timeline-step.is-current .tl-marker--future { color: var(--color-surface); }
 
 @media (prefers-reduced-motion: reduce) {
   :root .timeline-track .tl-marker.is-bumped { animation: none; }
@@ -682,15 +685,15 @@
 
 /* Cards: only the card of the block that was hit is shown, under the ground.
    Hidden cards stay in the page (opacity 0) so screen readers can still read them. */
-:root .timeline-track .timeline-card { padding: 1.25rem 1.5rem; }
+:root .timeline-track .timeline-card { padding: calc(var(--spacing) * 5) calc(var(--spacing) * 6); }
 
 :root .timeline-track.is-live .timeline-card {
   /* Placed under the whole level: the step is one of 4 equal columns, so the
      level is 400% of a step wide; --col (0-3) is set by timeline.js. */
-  --tlw: min(40rem, calc(400% - 2rem));
+  --tlw: min(calc(var(--spacing) * 160), calc(400% - calc(var(--spacing) * 8)));
   position: absolute;
   z-index: 1;
-  top: calc(var(--tl-sky) + var(--tl-ground) + 1.25rem);
+  top: calc(var(--tl-sky) + var(--tl-ground) + calc(var(--spacing) * 5));
   left: calc(var(--col, 0) * -100% + (400% - var(--tlw)) / 2);
   width: var(--tlw);
   margin: 0;
@@ -711,11 +714,15 @@
   pointer-events: auto;
 }
 
-:root .timeline-track .timeline-card .hero-name { font-size: 1.25rem; }
+:root .timeline-track .timeline-card .hero-name { font-size: var(--text-xl); }
 
 :root .timeline-step:focus-visible .timeline-card { outline: none; }
 
-:root .timeline-step:focus-visible .tl-marker { outline: 3px solid var(--c-white); outline-offset: 3px; }
+:root .timeline-step:focus-visible .tl-marker {   /* double ring: visible on the light sky and at night */
+  outline: var(--line-pixel) solid var(--color-outline);
+  outline-offset: var(--line-pixel);
+  box-shadow: 0 0 0 var(--line-pixel) var(--color-surface);
+}
 
 @media (prefers-reduced-motion: reduce) {
   :root .timeline-track .timeline-card { transition: none; }
@@ -728,63 +735,63 @@
 :root .timeline-controls {
   display: flex;
   justify-content: space-between;
-  gap: .75rem;
-  padding: 0 .6rem 1rem;
+  gap: calc(var(--spacing) * 3);
+  padding: 0 calc(var(--spacing) * 2.4) calc(var(--spacing) * 4);
 }
 
 :root .timeline-controls button {
-  min-height: 2.75rem;
-  min-width: 7.5rem;
-  padding: .5rem 1rem;
+  min-height: calc(var(--spacing) * 11);
+  min-width: calc(var(--spacing) * 30);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
   border-radius: var(--radius-button);
-  border: 3px solid var(--c-outline);
-  background: var(--c-white);
-  color: var(--c-teal-dark);
+  border: var(--line-pixel) solid var(--color-outline);
+  background: var(--color-surface);
+  color: var(--color-primary);
   font-weight: 700;
-  box-shadow: 0 4px 0 var(--c-outline);
+  box-shadow: 0 var(--line-thick) 0 var(--color-outline);
   cursor: pointer;
 }
 
-:root .timeline-controls button:active { transform: translateY(4px); box-shadow: none; }
+:root .timeline-controls button:active { transform: translateY(var(--spacing)); box-shadow: none; }
 
-:root .timeline-controls button:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 0 4px 0 var(--c-outline); }
+:root .timeline-controls button:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 0 var(--line-thick) 0 var(--color-outline); }
 
-:root .timeline-controls button:focus-visible { outline: 3px solid var(--c-teal-light); outline-offset: 3px; }
+:root .timeline-controls button:focus-visible { outline: var(--line-pixel) solid var(--color-highlight); outline-offset: var(--line-pixel); }
 
 :root .scene { display: none; }
 
-:root .error-text { opacity: 1; transform: none; padding-top: 2rem; }
+:root .error-text { opacity: 1; transform: none; padding-top: calc(var(--spacing) * 8); }
 
 :root .runner {
   display: block;
   position: relative;
-  max-width: 64rem;
-  margin: 0 auto 3rem;
-  border: 3px solid var(--c-outline);
-  background: var(--c-teal-light);
-  box-shadow: 0 var(--px) 0 rgba(43,39,48,.35);
+  max-width: calc(var(--spacing) * 256);
+  margin: 0 auto calc(var(--spacing) * 12);
+  border: var(--line-pixel) solid var(--color-outline);
+  background: var(--color-highlight);
+  box-shadow: 0 var(--px) 0 color-mix(in srgb, var(--color-outline) 35%, transparent);
 }
 
-@media (min-width: 1088px) {
-  :root .runner { width: 64rem; }
+@media (min-width: 68em) {
+  :root .runner { width: calc(var(--spacing) * 256); }
 
 }
 
-@media (max-width: 1087px) {
-  :root .runner { margin-left: 1rem; margin-right: 1rem; }
+@media (max-width: 67.9375em) {
+  :root .runner { margin-left: calc(var(--spacing) * 4); margin-right: calc(var(--spacing) * 4); }
 
 }
 
 :root .theme-toggle {
-  border: 3px solid var(--c-outline);
-  box-shadow: 0 calc(var(--px) * .75) 0 var(--c-outline);
+  border: var(--line-pixel) solid var(--color-outline);
+  box-shadow: 0 calc(var(--px) * .75) 0 var(--color-outline);
   transition: transform .15s steps(2), box-shadow .15s steps(2);
 }
 
 :root .theme-toggle:active { transform: translateY(calc(var(--px) * .75)); box-shadow: none; }
 
 :root[data-theme="dark"] {
-  --space: var(--n-deep) url('../images/pixel/space-stars.png') 0 0 / calc(96 * var(--px)) calc(96 * var(--px)) repeat;
+  --space: var(--color-night-deep) url('../images/pixel/space-stars.png') 0 0 / calc(96 * var(--px)) calc(96 * var(--px)) repeat;
 }
 
 /* Star field instead of grass, water and floor tiles */
@@ -807,7 +814,7 @@
 :root[data-theme="dark"] .about-main::before,
 :root[data-theme="dark"] .site-footer::before { display: none; }
 
-:root[data-theme="dark"] .site-footer { margin-top: 0; box-shadow: inset 0 3px 0 var(--c-outline); }
+:root[data-theme="dark"] .site-footer { margin-top: 0; box-shadow: inset 0 var(--line-pixel) 0 var(--color-outline); }
 
 /* Planets (decoration) */
 :root[data-theme="dark"] .space-decor { display: block; position: absolute; inset: 0; pointer-events: none; }
@@ -828,25 +835,25 @@
   cursor: pointer;
 }
 
-:root[data-theme="dark"] .env-deep { padding-bottom: calc(4rem + 22 * var(--px)); }
+:root[data-theme="dark"] .env-deep { padding-bottom: calc(calc(var(--spacing) * 16) + 22 * var(--px)); }
 
-@media (max-width: 767px) {
-  :root[data-theme="dark"] .env-deep { padding-bottom: calc(5rem + 48 * var(--px)); }
+@media (max-width: 47.9375em) {
+  :root[data-theme="dark"] .env-deep { padding-bottom: calc(calc(var(--spacing) * 20) + 48 * var(--px)); }
 
-  :root[data-theme="dark"] .black-hole { right: auto; left: 50%; margin-left: calc(-24 * var(--px)); bottom: 2rem; }
+  :root[data-theme="dark"] .black-hole { right: auto; left: 50%; margin-left: calc(-24 * var(--px)); bottom: calc(var(--spacing) * 8); }
 
 }
 
 /* Pixel panels and cards at night */
-:root[data-theme="dark"] .site-header { background: var(--n-card); box-shadow: inset 0 -3px 0 var(--n-raised), 0 var(--px) 0 rgba(0,0,0,.3); }
+:root[data-theme="dark"] .site-header { background: var(--color-night-surface); box-shadow: inset 0 calc(var(--line-pixel) * -1) 0 var(--color-night-raised), 0 var(--px) 0 color-mix(in srgb, var(--color-shadow) 30%, transparent); }
 
-:root[data-theme="dark"] .site-nav .nav-link[aria-current="page"] { background: var(--n-raised); }
+:root[data-theme="dark"] .site-nav .nav-link[aria-current="page"] { background: var(--color-night-raised); }
 
-:root[data-theme="dark"] .nav-sidebar { background: var(--n-card); box-shadow: inset 3px 0 0 var(--n-raised), -6px 0 0 rgba(0,0,0,.3); }
+:root[data-theme="dark"] .nav-sidebar { background: var(--color-night-surface); box-shadow: inset var(--line-pixel) 0 0 var(--color-night-raised), calc(var(--spacing) * -1.5) 0 0 color-mix(in srgb, var(--color-shadow) 30%, transparent); }
 
-:root[data-theme="dark"] .nav-sidebar ul a { border-color: var(--n-raised); }
+:root[data-theme="dark"] .nav-sidebar ul a { border-color: var(--color-night-raised); }
 
-:root[data-theme="dark"] .nav-sidebar ul a[aria-current="page"] { background: var(--n-raised); }
+:root[data-theme="dark"] .nav-sidebar ul a[aria-current="page"] { background: var(--color-night-raised); }
 
 :root[data-theme="dark"] .hero-text,
 :root[data-theme="dark"] .edu-card,
@@ -858,32 +865,32 @@
 :root[data-theme="dark"] .cv-card,
 :root[data-theme="dark"] .cv-profile,
 :root[data-theme="dark"] .runner-panel {
-  background: var(--n-card) !important;
-  box-shadow: inset 0 0 0 3px var(--n-raised), 0 var(--px) 0 rgba(0,0,0,.35) !important;
+  background: var(--color-night-surface) !important;
+  box-shadow: inset 0 0 0 var(--line-pixel) var(--color-night-raised), 0 var(--px) 0 color-mix(in srgb, var(--color-shadow) 35%, transparent) !important;
 }
 
-:root[data-theme="dark"] .hobby--barca .hobby-text { background: var(--c-barca-blue) !important; box-shadow: inset 0 0 0 3px var(--c-gold-bright) !important; }
+:root[data-theme="dark"] .hobby--barca .hobby-text { background: var(--color-barca-blue) !important; box-shadow: inset 0 0 0 var(--line-pixel) var(--color-accent) !important; }
 
-:root[data-theme="dark"] .hobby--gaming .hobby-text { background: var(--n-deep) !important; }
+:root[data-theme="dark"] .hobby--gaming .hobby-text { background: var(--color-night-deep) !important; }
 
-:root[data-theme="dark"] .cv-profile { color: #e7f9f9; }
+:root[data-theme="dark"] .cv-profile { color: var(--color-on-dark); }
 
-:root[data-theme="dark"] .cv-name { color: #e7f9f9; }
+:root[data-theme="dark"] .cv-name { color: var(--color-on-dark); }
 
-:root[data-theme="dark"] .cv-role { color: var(--c-teal-light); }
+:root[data-theme="dark"] .cv-role { color: var(--color-highlight); }
 
-:root[data-theme="dark"] .cv-h { border-color: var(--n-raised); }
+:root[data-theme="dark"] .cv-h { border-color: var(--color-night-raised); }
 
-:root[data-theme="dark"] .cv-chips li { border-color: var(--c-teal-mid); }
+:root[data-theme="dark"] .cv-chips li { border-color: var(--color-secondary); }
 
-:root[data-theme="dark"] .cv-download { background: var(--c-teal-light); color: var(--n-page); }
+:root[data-theme="dark"] .cv-download { background: var(--color-highlight); color: var(--color-night-page); }
 
 /* CV player profile: the character stands on a small moon */
-:root[data-theme="dark"] .cv-sprite { background: var(--space); border-color: var(--c-outline); }
+:root[data-theme="dark"] .cv-sprite { background: var(--space); border-color: var(--color-outline); }
 
-:root[data-theme="dark"] .cv-sprite::after { background: var(--c-border); border-top-color: var(--c-teal-light); box-shadow: inset 0 -6px 0 var(--c-teal-light); }
+:root[data-theme="dark"] .cv-sprite::after { background: var(--color-border); border-top-color: var(--color-highlight); box-shadow: inset 0 calc(var(--spacing) * -1.5) 0 var(--color-highlight); }
 
-:root[data-theme="dark"] .runner { background: var(--n-deep); }
+:root[data-theme="dark"] .runner { background: var(--color-night-deep); }
 
 /* Timeline level at night: stars instead of clouds, darker hills and ground */
 :root[data-theme="dark"] .timeline-track {
@@ -892,22 +899,22 @@
     url('../images/pixel/level-hills.png') 0 calc(var(--tl-sky) - 22 * var(--px)) / calc(128 * var(--px)) calc(22 * var(--px)) repeat-x local,
     url('../images/pixel/level-ground.png') 0 var(--tl-sky) / calc(16 * var(--px)) calc(16 * var(--px)) repeat-x local,
     url('../images/pixel/space-stars.png') 0 0 / calc(96 * var(--px)) calc(96 * var(--px)) repeat local;
-  background-color: var(--n-deep);
+  background-color: var(--color-night-deep);
   image-rendering: pixelated;
 }
 
-:root[data-theme="dark"] .timeline { background: var(--n-deep); }
+:root[data-theme="dark"] .timeline { background: var(--color-night-deep); }
 
-:root[data-theme="dark"] .hobby--barca { box-shadow: inset 0 0 0 100vmax rgba(6,34,43,.4); }
+:root[data-theme="dark"] .hobby--barca { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--color-night-deep) 40%, transparent); }
 :root[data-theme="dark"] .hobby--football { box-shadow: none; }
 
 /* ═════════════════════════════════════════════════════════════
    COMPONENTS + PROJECT PAGE
    ═════════════════════════════════════════════════════════════ */
-:root .site-footer .divider { background: var(--c-gold-bright); }
+:root .site-footer .divider { background: var(--color-accent); }
 
 :root[data-page="project"] body {
-  background: var(--c-bg) url('../images/pixel/floor.png') 0 0 / calc(64 * var(--px)) calc(64 * var(--px)) repeat;
+  background: var(--color-page) url('../images/pixel/floor.png') 0 0 / calc(64 * var(--px)) calc(64 * var(--px)) repeat;
   image-rendering: pixelated;
 }
 :root[data-page="project"] body img { image-rendering: auto; }
@@ -915,9 +922,9 @@
 
 :root .project-card .card-img,
 :root .project-hero__img,
-:root .project-hero__img-placeholder { border: 3px solid var(--c-outline); }
-:root .project-card .card-img { border-width: 0 0 3px; }
-:root .back-link { border: 3px solid var(--c-outline); }
+:root .project-hero__img-placeholder { border: var(--line-pixel) solid var(--color-outline); }
+:root .project-card .card-img { border-width: 0 0 var(--line-pixel); }
+:root .back-link { border: var(--line-pixel) solid var(--color-outline); }
 
 /* Night: text that sits directly on the star field gets a clear zone, so no
    star ever touches the letters. The zone has the same colour as the sky,
@@ -928,8 +935,8 @@
   width: fit-content;
   margin-left: auto;
   margin-right: auto;
-  background: var(--n-deep);
-  box-shadow: 0 0 0 calc(4 * var(--px)) var(--n-deep);
+  background: var(--color-night-deep);
+  box-shadow: 0 0 0 calc(4 * var(--px)) var(--color-night-deep);
 }
 
 /* ═════════════════════════════════════════════════════════════
@@ -951,7 +958,7 @@
   --r1: min(calc(30 * var(--px)), 24vw);            /* fully lit */
   --r2: min(calc(42 * var(--px)), 33vw);            /* half lit */
   --r3: min(calc(52 * var(--px)), 41vw);            /* a little light */
-  --pool: #000 0 var(--r1), rgba(0,0,0,.55) var(--r1) var(--r2), rgba(0,0,0,.25) var(--r2) var(--r3), transparent var(--r3);
+  --pool: var(--color-shadow) 0 var(--r1), color-mix(in srgb, var(--color-shadow) 55%, transparent) var(--r1) var(--r2), color-mix(in srgb, var(--color-shadow) 25%, transparent) var(--r2) var(--r3), transparent var(--r3);
   display: block;
   position: absolute;
   inset: 0;
@@ -963,16 +970,16 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(6, 34, 43, .72);
+  background: color-mix(in srgb, var(--color-night-deep) 72%, transparent);
   -webkit-mask:
-    linear-gradient(#000, #000),
+    linear-gradient(var(--color-shadow), var(--color-shadow)),
     radial-gradient(circle at calc(var(--lamp-x) + 20 * var(--px)) var(--pool-top), var(--pool)),
     radial-gradient(circle at calc(100% - var(--lamp-x) - 20 * var(--px)) var(--pool-top), var(--pool)),
     radial-gradient(circle at calc(var(--lamp-x) + 20 * var(--px)) calc(var(--lamp-bottom) - 20 * var(--px)), var(--pool)),
     radial-gradient(circle at calc(100% - var(--lamp-x) - 20 * var(--px)) calc(var(--lamp-bottom) - 20 * var(--px)), var(--pool));
   -webkit-mask-composite: xor;
   mask:
-    linear-gradient(#000, #000),
+    linear-gradient(var(--color-shadow), var(--color-shadow)),
     radial-gradient(circle at calc(var(--lamp-x) + 20 * var(--px)) var(--pool-top), var(--pool)),
     radial-gradient(circle at calc(100% - var(--lamp-x) - 20 * var(--px)) var(--pool-top), var(--pool)),
     radial-gradient(circle at calc(var(--lamp-x) + 20 * var(--px)) calc(var(--lamp-bottom) - 20 * var(--px)), var(--pool)),
@@ -986,10 +993,10 @@
   width: calc(10 * var(--px));
   height: calc(6 * var(--px));
   background:
-    linear-gradient(90deg, transparent var(--px), var(--c-outline) var(--px) calc(var(--px) * 2), transparent 0) 0 0 / calc(var(--px) * 1.5) 100%,
-    #fff;
-  border: var(--px) solid var(--c-outline);
-  box-shadow: 0 0 0 var(--px) rgba(255, 255, 255, .35);
+    linear-gradient(90deg, transparent var(--px), var(--color-outline) var(--px) calc(var(--px) * 2), transparent 0) 0 0 / calc(var(--px) * 1.5) 100%,
+    var(--color-surface);
+  border: var(--px) solid var(--color-outline);
+  box-shadow: 0 0 0 var(--px) color-mix(in srgb, var(--color-surface) 35%, transparent);
 }
 
 :root[data-theme="dark"] .hobby-lamp::after {      /* pole */
@@ -999,7 +1006,7 @@
   width: calc(2 * var(--px));
   height: calc(14 * var(--px));
   margin-left: calc(-1 * var(--px));
-  background: var(--c-outline);
+  background: var(--color-outline);
 }
 
 :root[data-theme="dark"] .hobby-lamp--tl,
@@ -1023,10 +1030,10 @@
   inset: 0 0 auto;
   height: calc(var(--cut) + 30 * var(--px));
   background: linear-gradient(
-    var(--n-deep) 0 calc(var(--cut) + 4 * var(--px)),
-    rgba(6, 34, 43, .85) 0 calc(var(--cut) + 10 * var(--px)),
-    rgba(6, 34, 43, .6) 0 calc(var(--cut) + 18 * var(--px)),
-    rgba(6, 34, 43, .3) 0 calc(var(--cut) + 26 * var(--px)),
+    var(--color-night-deep) 0 calc(var(--cut) + 4 * var(--px)),
+    color-mix(in srgb, var(--color-night-deep) 85%, transparent) 0 calc(var(--cut) + 10 * var(--px)),
+    color-mix(in srgb, var(--color-night-deep) 60%, transparent) 0 calc(var(--cut) + 18 * var(--px)),
+    color-mix(in srgb, var(--color-night-deep) 30%, transparent) 0 calc(var(--cut) + 26 * var(--px)),
     transparent 0);
 }
 
@@ -1037,7 +1044,7 @@
    ends in the same shoreline and light-blue waves as on the home page,
    right above the footer. Day theme only (at night these pages are space). */
 :root:not([data-theme="dark"]):is([data-page="projects"], [data-page="project"], [data-page="cv"]) body {
-  background: var(--c-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
+  background: var(--color-grass) url('../images/pixel/grass.png') 0 0 / calc(128 * var(--px)) calc(128 * var(--px)) repeat;
   image-rendering: pixelated;
 }
 
@@ -1056,7 +1063,7 @@
   background:
     url('../images/pixel/waves.png') 0 0 / calc(32 * var(--px)) calc(10 * var(--px)) repeat-x,
     url('../images/pixel/waves.png') 0 calc(10 * var(--px)) / calc(32 * var(--px)) calc(10 * var(--px)) repeat-x,
-    var(--c-teal-light);
+    var(--color-highlight);
   animation: envWaves 2.4s steps(16) infinite;
 }
 
@@ -1074,11 +1081,11 @@
    - body::before is a fixed layer with the header colour on the top half of
      the screen. z-index -1 puts it behind the body's own background, so it is
      only visible where the page has been pulled away at the top. */
-html { background-color: var(--c-teal-dark); }
-html[data-theme="dark"] { background-color: var(--n-deep); }
+html { background-color: var(--color-primary); }
+html[data-theme="dark"] { background-color: var(--color-night-deep); }
 /* the 404 page has no footer: below it, keep the page colour */
-html[data-page="404"] { background-color: var(--c-bg); }
-html[data-theme="dark"][data-page="404"] { background-color: var(--n-deep); }
+html[data-page="404"] { background-color: var(--color-page); }
+html[data-theme="dark"][data-page="404"] { background-color: var(--color-night-deep); }
 
 body::before {
   content: '';
@@ -1087,8 +1094,8 @@ body::before {
   right: 0;
   top: 0;
   height: 50vh;
-  background: var(--c-white);
+  background: var(--color-surface);
   z-index: -1;
   pointer-events: none;
 }
-html[data-theme="dark"] body::before { background: var(--n-card); }
+html[data-theme="dark"] body::before { background: var(--color-night-surface); }

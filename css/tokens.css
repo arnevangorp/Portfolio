@@ -1,0 +1,130 @@
+/*
+ * DESIGN TOKENS — the one place for colours, typography, spacing, lines and radii.
+ *
+ * This file is read by Tailwind (via css/tailwind.input.css) and compiled into
+ * css/tailwind.css. Thanks to `@theme static` every token below is
+ *   - a CSS variable on :root (use it in css/style.css and css/pixel.css: var(--color-primary)),
+ *   - and a Tailwind utility in the HTML (text-primary, bg-page, font-pixel, tracking-eyebrow, rounded-button …).
+ * Change a value here, then rebuild: `npm run build:css` (or `npm run watch:css`).
+ * Never write a colour code, px or rem value directly in a component: always use a token.
+ */
+@theme static {
+  /* ── Colours: day ───────────────────────────────────────── */
+  --color-primary: #0f4c5c;        /* headings, primary buttons, footer */
+  --color-secondary: #1a6e6e;      /* subtitles, used/active states */
+  --color-highlight: #7ecece;      /* light teal: water, selection, focus at night */
+  --color-text: #2d6060;           /* running text */
+  --color-page: #e7f9f9;           /* page and header background */
+  --color-border: #c8eeee;         /* card borders, inner pixel lines */
+  --color-surface: #ffffff;        /* cards, panels */
+  --color-outline: #2b2730;        /* dark pixel outline */
+  --color-ink: #000000;            /* strongest text on light surfaces */
+  --color-ink-soft: #333333;       /* 404 message text */
+  --color-on-primary: #ffffff;     /* text on primary / dark teal */
+
+  --color-accent: #d4af37;         /* gold: accents, gold lines, brand name at night */
+  --color-accent-muted: #b19847;   /* gold underline, shaded gold */
+  --color-accent-text: #7c6a32;    /* gold for small text (4.5:1 on light) */
+  --color-accent-strong: #96813c;  /* gold for large text: brand name, "404" (3:1) */
+  --color-accent-hover: #c49b1f;   /* hover on gold buttons */
+
+  --color-grass-light: #8cc46a;    /* scenery: grass */
+  --color-grass: #5a9e4b;
+  --color-grass-dark: #3e7a3a;
+
+  --color-barca-blue: #004d98;     /* only for the FC Barcelona band */
+  --color-barca-garnet: #a50044;   /* FC Barcelona band, error border */
+
+  --color-tag-gold: #fdf6e3;       /* "Groepswerk" badge / hard skills */
+  --color-tag-gold-text: #8a6d0b;
+  --color-tag-green: #eef7ee;      /* "Solo" badge / soft skills */
+  --color-tag-green-text: #2e6b2e;
+  --color-tag-green-night: #b4dba0;
+  --color-placeholder: #cde9e9;    /* project image placeholder */
+  --color-dot-empty: #c8e8ee;      /* empty language dot on the CV */
+  --color-on-primary-muted: #a8d8d8; /* soft text on the dark future card */
+
+  --color-mars-light: #c77e3b;     /* Mars (space intro): mixed from garnet, gold and brown */
+  --color-mars: #bc583e;
+  --color-mars-mid: #9b4c33;
+  --color-mars-dark: #783f28;
+  --color-mars-deep: #412c23;
+  --color-cream: #fdf6e3;
+
+  /* ── Colours: night ─────────────────────────────────────── */
+  --color-night-deep: #06222b;     /* space sky, footer */
+  --color-night-page: #0a2f3a;     /* page background */
+  --color-night-surface: #0e3b47;  /* cards, header, panels */
+  --color-night-raised: #124856;   /* raised / hover */
+  --color-on-dark: #e7f9f9;        /* text on dark surfaces */
+
+  /* Shadows are black with an opacity */
+  --color-shadow: #000000;
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-pixel: 'Pixelify Sans', monospace;
+  --font-text: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  --text-2xs: 0.625rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+  --text-8xl: 7.5rem;
+
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+  --tracking-caps: 0.15em;         /* small uppercase labels */
+  --tracking-eyebrow: 0.2em;       /* eyebrow / date above a heading */
+
+  /* ── Spacing: one base unit, everything is a multiple of it ── */
+  --spacing: 0.25rem;              /* 4px: p-4 = 1rem, calc(var(--spacing) * 6) = 1.5rem */
+
+  /* ── Lines (borders, outlines, pixel shadows) ───────────── */
+  --line-hair: 1px;
+  --line-thin: 2px;
+  --line-pixel: 3px;               /* the pixel-art outline */
+  --line-thick: 4px;
+
+  /* ── Radii (the pixel style itself uses square corners) ── */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-button: 0.75rem;        /* non-pixel button (overridden to square in pixel.css) */
+  --radius-photo: 0.875rem;        /* photo inside its frame */
+  --radius-2xl: 1rem;
+  --radius-card: 1.125rem;
+  --radius-full: 9999px;
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  --container-panel: 40rem;        /* timeline card */
+  --container-wide: 64rem;
+  --breakpoint-sm: 40rem;          /* 640px */
+  --breakpoint-md: 48rem;          /* 768px */
+  --breakpoint-lg: 64rem;          /* 1024px */
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --ease-smooth: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Tokens that change with the screen size (not possible inside @theme).
+   Media queries cannot use variables, so they use em: 64em = --breakpoint-lg. */
+:root {
+  --px: 3px;                       /* size of one pixel-art pixel (scenery, sprites) */
+  --header-h: 4rem;                /* height of the sticky header */
+  --hit: 44px;                     /* minimum click zone (assignment) */
+}
+
+@media (min-width: 64em) {
+  :root { --px: 4px; }
+}

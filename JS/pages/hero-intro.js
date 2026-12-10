@@ -12,6 +12,8 @@
  * (the astronaut at night).
  */
 (function () {
+  // design tokens from css/tokens.css, for the colours drawn on canvas
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const avatar = document.querySelector('[data-hero-avatar]');
   if (!avatar) return;
 
@@ -285,7 +287,7 @@
       canvas.width = Math.round(hr.width); canvas.height = Math.round(hr.height);
       layer.appendChild(canvas);
       const ctx = canvas.getContext('2d');
-      const COLORS = ['#c77e3b', '#bc583e', '#9b4c33', '#783f28', '#412c23', '#fdf6e3', '#d4af37', '#bc583e'];  // Mars palette
+      const COLORS = ['--color-mars-light', '--color-mars', '--color-mars-mid', '--color-mars-dark', '--color-mars-deep', '--color-cream', '--color-accent', '--color-mars'].map(token);  // Mars palette (css/tokens.css)
       const bits = Array.from({ length: 70 }, () => {
         const a = Math.random() * Math.PI * 2, d = Math.random() * R * 0.9;
         const sp = (0.25 + Math.random() * 0.9) * R * 2.2;      // px per second
@@ -301,7 +303,7 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         // flash + shock ring (in steps, like the rest of the pixel art)
         if (t < 0.18) {
-          ctx.fillStyle = t < 0.09 ? '#ffffff' : '#d4af37';
+          ctx.fillStyle = t < 0.09 ? token('--color-surface') : token('--color-accent');
           const fr = R * (1 + t * 4);                     // round flash, built from pixels
           for (let y = -fr; y <= fr; y += px) {
             for (let x = -fr; x <= fr; x += px) {
@@ -312,7 +314,7 @@
         if (t < 0.9) {
           const rr = R * (1 + t * 3.2), steps = 28;
           ctx.globalAlpha = 1 - t / 0.9;
-          ctx.fillStyle = t < 0.3 ? '#ffffff' : '#c77e3b';
+          ctx.fillStyle = t < 0.3 ? token('--color-surface') : token('--color-mars-light');
           for (let i = 0; i < steps; i++) {
             const a = i / steps * Math.PI * 2;
             ctx.fillRect(snap(ex + Math.cos(a) * rr), snap(ey + Math.sin(a) * rr), px, px);

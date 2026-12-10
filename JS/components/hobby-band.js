@@ -33,9 +33,9 @@
 
       let photo = `
         <div class="tilt-card relative anim-1" style="transform: rotate(${imageLeft ? -2 : 2}deg)">
-          <div class="hobby-frame p-[3px] rounded-2xl">
+          <div class="hobby-frame p-0.75 rounded-2xl">
             <img src="${a('image')}" alt="${a('alt')}" width="${a('width')}" height="${a('height')}" loading="lazy" decoding="async"
-                 class="rounded-[14px] shadow-xl object-cover w-full max-w-[320px] aspect-[3/4] block">
+                 class="rounded-photo shadow-xl object-cover w-full max-w-80 aspect-3/4 block">
           </div>
         </div>`;
       if (link) {
@@ -44,9 +44,9 @@
       const figure = `<div class="hobby-figure flex justify-center">${photo}</div>`;
       const text = `
         <div class="hobby-text pixel-panel space-y-4 max-w-md">
-          <h2 class="hero-name text-3xl font-black text-[#0f4c5c]">${a('name')}</h2>
-          <div class="hobby-divider w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
-          <p class="hero-bio text-[#2d6060]">${this.innerHTML.trim()}</p>
+          <h2 class="hero-name text-3xl font-black text-primary">${a('name')}</h2>
+          <div class="hobby-divider w-10 h-0.5 bg-gradient-to-r from-accent to-transparent rounded"></div>
+          <p class="hero-bio text-text">${this.innerHTML.trim()}</p>
           ${link ? `<a href="${a('link')}" target="_blank" rel="noopener noreferrer" class="hobby-textlink">${a('link-text')}<span class="sr-only"> (opent in een nieuw tabblad)</span></a>` : ''}
         </div>`;
 
@@ -54,7 +54,7 @@
       t.innerHTML = `
         <div class="hobby hobby--${esc(theme)}">
           ${DECOR[theme] || ''}
-          <div class="hobby-inner max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center md:min-h-[420px] relative z-10">
+          <div class="hobby-inner max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center md:min-h-105 relative z-10">
             ${imageLeft ? figure + text : text + figure}
           </div>
         </div>`;

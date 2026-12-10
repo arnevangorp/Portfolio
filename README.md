@@ -31,7 +31,8 @@ I'm Arne Van Gorp, an Applied Computer Science student (Application Development)
 ## Built with
 
 - HTML, CSS and vanilla JavaScript (no frameworks)
-- [Tailwind CSS](https://tailwindcss.com/) through the CDN, plus my own CSS (`css/style.css` and `css/pixel.css`)
+- [Tailwind CSS v4](https://tailwindcss.com/), built with the Tailwind CLI, plus my own CSS (`css/style.css` and `css/pixel.css`)
+- A design system with tokens in one place: `css/tokens.css` (`@theme`): colours, typography, spacing, lines and radii
 - Web Components (custom elements) for the parts that repeat across pages
 
 ## Project structure
@@ -40,6 +41,9 @@ I'm Arne Van Gorp, an Applied Computer Science student (Application Development)
 index.html          Home page
 html/               The other pages (about, projects, project, cv, 404)
 css/
+  tokens.css        Design tokens (@theme): the one place for colours, type, spacing
+  tailwind.input.css  Tailwind input (imports the tokens)
+  tailwind.css      Built Tailwind CSS (generated: do not edit)
   style.css         Layout, components, colours (day + night)
   pixel.css         The pixel-art look: sprites, scenery, space theme
   fonts.css         Roboto (local font files)
@@ -61,14 +65,22 @@ MdFiles/            Project documentation (AGENTS.md, CONTENT.md, CONTEXT.md)
 
 ## Run it locally
 
-No build step needed. Clone the repository and open `index.html` in your browser, or use a local server (for example the Live Server extension in VS Code):
+Clone the repository and open `index.html` in your browser, or use a local server (for example the Live Server extension in VS Code). The built `css/tailwind.css` is in the repository, so the site works right away.
 
 ```bash
 git clone <this repository>
 cd Portfolio
 ```
 
-An internet connection is needed for the Tailwind CDN and Google Fonts.
+After changing a token in `css/tokens.css` or a Tailwind class in the HTML or JS, rebuild the CSS (needs [Node.js](https://nodejs.org/)):
+
+```bash
+npm install          # once
+npm run build:css    # build css/tailwind.css
+npm run watch:css    # or: rebuild on every change while you work
+```
+
+An internet connection is needed for Google Fonts.
 
 ### Add a project
 

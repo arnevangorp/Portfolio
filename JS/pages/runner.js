@@ -46,11 +46,13 @@
   };
   const img = {};
 
-  // Colours from the site palette (CONTEXT.md)
+  // Colours: the design tokens from css/tokens.css (read once from :root)
+  const rootStyle = getComputedStyle(document.documentElement);
+  const token = name => rootStyle.getPropertyValue(name).trim();
   const C = {
-    gold: '#d4af37', goldMid: '#b19847', goldDark: '#7c6a32',
-    teal: '#1a6e6e', tealDark: '#0f4c5c', tealLight: '#7ecece',
-    white: '#ffffff', outline: '#2b2730', night: '#06222b',
+    gold: token('--color-accent'), goldMid: token('--color-accent-muted'), goldDark: token('--color-accent-text'),
+    teal: token('--color-secondary'), tealDark: token('--color-primary'), tealLight: token('--color-highlight'),
+    white: token('--color-surface'), outline: token('--color-outline'), night: token('--color-night-deep'),
   };
 
   const T = 16;                        // ground tile in level pixels

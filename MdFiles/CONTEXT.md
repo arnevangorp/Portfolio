@@ -885,7 +885,7 @@ Behoud dit gedrag bij het verfijnen van de omgevingen.
 ## UI-principes: contrast en klikdoelen (2026-12-10)
 
 - **Contrast**: lopende tekst heeft minstens 4,5:1 contrast met de achtergrond. Grote tekst, knoppen en iconen hebben minstens 3:1. Alle tekst op een effen achtergrond is gecontroleerd op elke pagina, overdag en 's nachts, op desktop en mobiel: er zijn geen fouten.
-- **Klikdoelen**: elke knop en elke losse link is minstens **24 × 24 px**. Links midden in een zin tellen niet mee.
+- **Klikdoelen**: eerst 24 × 24 px (WCAG AA), later 44 × 44 px (zie hieronder).
   - `css/style.css`: `button` en `[role="button"]` hebben minstens 24 × 24 px.
   - CV: de telefoon- en e-maillink waren maar 21 px hoog. Nu zijn ze minstens 24 px.
   - Over Mij: de hobbyfoto's (en de klikbare foto naar Collectr) houden hun breedte vast voor de foto geladen is. Zo is de link nooit een klein vakje van 18 px, en verspringt de pagina niet.
@@ -905,3 +905,66 @@ Behoud dit gedrag bij het verfijnen van de omgevingen.
 ## Snellere zijbalk op mobiel (2026-12-10)
 
 - Het menu achter de hamburgerknop opende en sloot traag: 0,3 seconden in 6 schokkerige stappen. Nu schuift het in **0,16 seconden in 4 pixelstappen** open en dicht, en de donkere achtergrond erachter verschijnt even snel. De regels staan in `css/pixel.css`.
+
+## Filter op de projectenpagina (2026-12-10)
+
+- Boven de projecten staat een paneel **"Filter de projecten"**. Het is het interactieve element van de site, met al zijn statussen.
+- Je filtert op **Jaar** (Alle jaren, 2026, 2025) en op **Soort** (Alle soorten, Groepswerk, Solo).
+  - De jaren komen automatisch uit `JS/data/projects.js`.
+  - De gekozen knop is donker blauwgroen (`aria-pressed`).
+  - Een regel onder de knoppen zegt hoeveel projecten er zijn, bijvoorbeeld "3 projecten uit 2026". Die regel wordt voorgelezen (`role="status"`).
+- **Statussen:**
+  - **Laden:** de pagina toont "Projecten laden…" tot het script de lijst opbouwt.
+  - **Leeg:** vindt de filter niets, dan staat er "Geen projecten gevonden.", met uitleg en de knop **"Wis de filters"**. Die zet alles terug en zet de focus op de eerste filterknop.
+  - **Fout:** laden de projectgegevens niet, dan staat er "De projecten konden niet geladen worden.", met de knop **"Herlaad de pagina"** (rode rand in garnet `#a50044`).
+- De filter staat in de URL (`?jaar=2026&soort=solo`): een link of de terugknop toont dezelfde lijst.
+- De filterknoppen zijn minstens 44 px hoog, in de pixelstijl (vierkant, 3px omlijning, getrapte schaduw), met een nachtversie.
+- Bestanden:
+  - `JS/pages/projects.js`;
+  - de stijlen staan in `css/style.css` onder "PROJECTS: filter";
+  - de laadtekst staat in `html/projects.html`.
+
+## Focusrand op de tijdlijn (2026-12-10)
+
+- Een blok van de tijdlijn dat focus heeft (met Tab), krijgt nu een **dubbele rand**: een donkere omlijning (`--c-outline`) met een witte rand ertussen.
+- Vroeger was het enkel een witte rand, die bijna onzichtbaar was op de lichtblauwe lucht van het level. Nu is de rand zichtbaar op de lucht en 's nachts.
+- De regel staat in `css/pixel.css`.
+
+## Klikzones van 44 px (2026-12-10)
+
+- De opdracht vraagt **klikzones van minstens 44 px** (strenger dan de 24 px van WCAG AA; 44 is WCAG AAA en de richtlijn van Apple).
+- **Het ontwerp blijft hetzelfde.** Kleine links en knoppen worden niet groter. Ze krijgen een **onzichtbare klikzone**: een `::before` van minstens 44 × 44 px (`--hit`), gecentreerd op het element. Wie daarin klikt, klikt op het element. Het gaat om:
+  - de menulinks;
+  - het logo met de naam;
+  - "← Alle projecten";
+  - "Bekijk de dialoog";
+  - telefoon en e-mail op het CV;
+  - de link naar Collectr.
+- De enige zichtbare wijziging: de regels met contactgegevens op het CV staan iets verder uit elkaar (rijafstand 1,25rem), zodat hun klikzones niet overlappen.
+- De filterknoppen op de projectenpagina zijn al 44 px hoog. Alle andere knoppen waren al groot genoeg.
+- De regels staan in `css/style.css` in het blok "CLICK ZONES". AGENTS.md §7 is aangepast naar 44 px.
+
+## Design system met tokens en Tailwind v4 (2026-12-10)
+
+Dit vervangt wat in "7. Codestructuur" over de Tailwind-CDN en `JS/tailwind-config.js` staat.
+
+- **Alle tokens staan op één plek: `css/tokens.css`**, in een `@theme static`-blok van Tailwind v4, met **semantische namen**:
+  - kleuren met een rol: `--color-primary`, `--color-text`, `--color-page`, `--color-surface`, `--color-accent`, `--color-highlight`, `--color-outline`, `--color-night-*` …;
+  - lettertypes: `--font-pixel`, `--font-text`;
+  - tekstgroottes: `--text-2xs` tot `--text-8xl`;
+  - letterafstand: `--tracking-*`;
+  - spacing: `--spacing`, 4 px, alles is een veelvoud;
+  - lijndiktes: `--line-*`;
+  - radii: `--radius-*`;
+  - breakpoints: `--breakpoint-*`.
+  Onder het blok staan de tokens die met het scherm veranderen: `--px`, `--header-h`, `--hit`.
+- **Tailwind v4 met de CLI** in plaats van de CDN (v3):
+  - `css/tailwind.input.css` importeert Tailwind en de tokens;
+  - `npm run build:css` maakt daarvan `css/tailwind.css`, dat elke pagina laadt;
+  - `JS/tailwind-config.js` en het CDN-script zijn weg;
+  - de tokens zijn zowel CSS-variabelen (in `style.css` en `pixel.css`) als Tailwind-klassen (in de HTML).
+- **Geen losse waarden meer:**
+  - **CSS:** in `css/style.css` en `css/pixel.css` staan geen kleurcodes, `px` of `rem` meer. Alles gaat via tokens: `var(--color-…)`, `calc(var(--spacing) * n)`, `var(--line-pixel)`, `var(--text-sm)`, `var(--radius-…)`. Doorzichtige kleuren gebruiken `color-mix()` met een token. Media queries staan in `em` (`40em`, `48em`, `64em` = de breakpoint-tokens), omdat media queries geen variabelen kunnen gebruiken.
+  - **HTML:** `text-[#0f4c5c]` werd `text-primary`, `bg-[#e7f9f9]` werd `bg-page`, `tracking-[.2em]` werd `tracking-eyebrow`, enzovoort. De inline stijlen met kleurcodes (fotokader, toekomstkaart) staan nu als klassen in `style.css`.
+  - **JavaScript:** het runner-level, de ontploffing van Mars en het zonnetje lezen hun kleuren uit de tokens.
+- **Wat zichtbaar veranderde:** tekstgroottes en letterafstanden die tussen twee stappen van de schaal lagen, volgen nu de vaste schaal. Een paar teksten zijn 1 à 2 px groter of kleiner, bijvoorbeeld de beschrijving op een projectkaart (13 → 14 px). Verder is de site pixel voor pixel gecontroleerd tegen de vorige versie, op alle pagina's, overdag en 's nachts, op desktop en gsm.

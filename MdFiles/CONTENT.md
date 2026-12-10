@@ -105,7 +105,8 @@ De navigatie (header) en de footer staan op elke pagina.
   - een korte beschrijving;
   - een paar tools en vaardigheden;
   - een link naar de projectpagina.
-- **Actie:** een project openen.
+- **Filter:** boven het raster filter je op jaar en op soort (groepswerk of solo). Vindt de filter niets, dan zie je een melding met de knop "Wis de filters". Laden de projecten niet, dan zie je een foutmelding met de knop "Herlaad de pagina".
+- **Actie:** filteren en een project openen.
 
 ### 4.2 Projectpagina
 - **Doel:** tonen wat het project was, voor wie, en wat ik geleerd heb.

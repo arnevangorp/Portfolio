@@ -7,7 +7,7 @@ worden hier niet herhaald: dit bestand verwijst ernaar.
 ## 1. Het project
 
 - Mijn persoonlijke portfolio als student Toegepaste Informatica (Application Development) aan Thomas More Geel.
-- Een statische site in **HTML, CSS en vanilla JavaScript**, met Tailwind CSS via de CDN. Er is geen build-stap.
+- Een statische site in **HTML, CSS en vanilla JavaScript**, met **Tailwind CSS v4**. Tailwind wordt met de CLI gebouwd tot `css/tailwind.css` (zie §3).
 - De hele site is **pixel art**, met een **dagthema** (land en zee) en een **nachtthema** (de ruimte).
 - Doelgroep: recruiters en IT-bedrijven. De site moet professioneel blijven, en mijn hobby's geven hem persoonlijkheid.
 - De live site staat op https://arnevangorp.sinners.be/, in een submap op de server.
@@ -25,7 +25,9 @@ In CONTEXT.md voeg je nieuwe stukken toe: bestaande stukken overschrijf je niet 
 ## 3. Techniek
 
 - Gebruik HTML, CSS en vanilla JavaScript. Gebruik geen frameworks, zoals React, Vue of Angular.
-- Tailwind CSS zorgt voor layout en spacing.
+- Tailwind CSS (v4) zorgt voor layout en spacing. Het is geen CDN-script meer: de pagina's laden het gebouwde `css/tailwind.css`.
+  - Na een wijziging aan `css/tokens.css` of aan Tailwind-klassen in de HTML of JS: `npm run build:css` (eenmalig `npm install`), of `npm run watch:css` tijdens het werken. Commit het gebouwde `css/tailwind.css` mee, want de server bouwt niets.
+  - `css/style.css` en `css/pixel.css` zijn gewone CSS: daarvoor is geen build nodig.
 - Wat Tailwind niet kan, staat in eigen CSS: `css/style.css` voor layout, componenten en de kleuren van dag en nacht, en `css/pixel.css` voor de pixellook. Er is veel eigen CSS door die pixellook (sprites, getrapte randen, vierkante kaders, texturen, decor voor dag en nacht). Dat is normaal voor dit project. Zet die CSS dus niet om naar Tailwind.
 - Houd het project licht: voeg geen libraries of afhankelijkheden toe zonder toestemming (zie §12).
 
@@ -42,22 +44,39 @@ In CONTEXT.md voeg je nieuwe stukken toe: bestaande stukken overschrijf je niet 
 
 | Wat | Waar |
 |-----|------|
-| Kleuren overdag (`--c-*`) | `css/style.css`, het eerste `:root`-blok |
-| Kleuren 's nachts (`--n-*`) | `css/style.css`, het `:root`-blok van het nachtthema |
-| Grootte van één pixel (`--px`) | `css/style.css` |
+| **Alle tokens**: kleuren (dag en nacht), lettertypes, tekstgroottes, letterafstand, spacing, lijndiktes, radii, breakpoints | `css/tokens.css`, in `@theme static` (de enige plek met waarden) |
+| Tokens die meeschalen met het scherm (`--px`, `--header-h`, `--hit`) | `css/tokens.css`, onder het `@theme`-blok |
+| Tailwind-input (importeert de tokens) en het gebouwde resultaat | `css/tailwind.input.css` → `css/tailwind.css` |
+| Componenten en kleuren per thema | `css/style.css` |
 | Pixellook: sprites, decor, ruimte, vierkante vormen | `css/pixel.css` (laadt na `style.css`) |
-| Lettertypes | Pixelify Sans voor titels, navigatie en knoppen; Roboto voor de lopende tekst (`css/fonts.css`) |
-| Instellingen van Tailwind | `JS/tailwind-config.js` |
+| Lettertypes | Pixelify Sans (`--font-pixel`) voor titels, navigatie en knoppen; Roboto (`--font-text`) voor de lopende tekst (`css/fonts.css`) |
 | Pixel art (PNG) | `images/pixel/` |
+
+**Welke token wanneer:**
+- **Kleuren** met een rol, niet met de kleur in de naam:
+  - `--color-primary`: titels, knoppen en footer;
+  - `--color-text`: lopende tekst;
+  - `--color-page`: achtergrond;
+  - `--color-surface`: kaarten;
+  - `--color-accent`: goud;
+  - `--color-highlight`: licht blauwgroen;
+  - `--color-night-*`: het nachtthema.
+- **Spacing:** altijd een veelvoud van `--spacing` (4 px). In CSS: `calc(var(--spacing) * 6)`. In de HTML: `p-6`, `gap-4`.
+- **Tekstgroottes:** `--text-xs` tot `--text-8xl` (in HTML: `text-sm` …), en letterafstand `--tracking-*`.
+- **Lijndiktes:** `--line-hair` (1px), `--line-thin`, `--line-pixel` (de pixelomlijning van 3px) en `--line-thick`.
+- **In de HTML** gebruik je de Tailwind-klassen van de tokens (`text-primary`, `bg-page`, `border-border`, `tracking-eyebrow`, `rounded-photo`), nooit een kleurcode of `[…px]` tussen haakjes.
+- **In JavaScript** (canvas) lees je een kleur uit de tokens: `getComputedStyle(document.documentElement).getPropertyValue('--color-accent')`.
+- **Media queries** kunnen geen variabelen gebruiken. Daarom staan ze in `em` en volgen ze de breakpoint-tokens: `40em` = sm, `48em` = md, `64em` = lg.
 
 ## 6. Ontwerpregels
 
 - **Hoeken:** knoppen, kaarten, kaders en afbeeldingen hebben vierkante hoeken (`border-radius: 0`). Afgeronde hoeken worden niet gebruikt.
-- **Kleuren:** gebruik alleen de kleuren die al in de CSS staan. Een lichtere of donkerdere versie van een bestaande kleur mag. Een nieuwe tint (bijvoorbeeld geel, als dat niet in het palet zit) vraagt eerst toestemming, met de HEX-waarde en de reden.
+- **Geen losse waarden:** geen kleurcode, `px` of `rem` buiten `css/tokens.css`, ook niet in de HTML (geen `text-[#…]` of `p-[…px]`) of in inline `style`. Controleer met een zoekactie naar `#`, `px` en `rem` buiten het tokenbestand. Mag niet: `color: #0f4c5c` of `padding: 12px`. Wel: `color: var(--color-primary)` en `padding: calc(var(--spacing) * 3)`.
+- **Kleuren:** gebruik alleen de kleuren uit `css/tokens.css`. Een lichtere of donkerdere versie van een bestaande kleur mag, als nieuwe token met een rol in de naam. Een nieuwe tint (bijvoorbeeld geel, als dat niet in het palet zit) vraagt eerst toestemming, met de HEX-waarde en de reden.
 - **Gradients:** alleen van een kleur naar transparant of naar de achtergrondkleur, als een uitvloeier (zoals het gouden lijntje onder een titel). Nooit een gradient tussen twee verschillende kleuren.
 - **Dag en nacht:** elk nieuw element werkt in beide thema's. Voeg een nachtregel toe (`html[data-theme="dark"] …`) als de dagkleur niet werkt op een donkere achtergrond.
 - **Pixel art:**
-  - Nieuwe pixel art volgt de stijl van de bestaande sprites: de donkere omlijning `--c-outline`, platte kleuren uit het palet, en geen anti-aliasing.
+  - Nieuwe pixel art volgt de stijl van de bestaande sprites: de donkere omlijning `--color-outline`, platte kleuren uit het palet, en geen anti-aliasing.
   - Toon ze met `image-rendering: pixelated` en geef de maat in `--px`.
 - **Variatie:** de site bestaat niet uit één achtergrondkleur. Wissel af met het decor van de secties: gras, water, zee en ruimte.
 - **Doel:** geef elk element een duidelijk doel. Voeg geen decoratieve badges, labels, sectienummers of gebogen tekst toe zonder dat ik erom vraag.
@@ -70,7 +89,7 @@ In CONTEXT.md voeg je nieuwe stukken toe: bestaande stukken overschrijf je niet 
 - **Contrast:**
   - Lopende tekst heeft minstens **4,5:1** contrast met de achtergrond.
   - Grote tekst (vanaf 24px, of vanaf 18,66px in het vet), knoppen, iconen en belangrijke grafische elementen hebben minstens **3:1**.
-- **Klikdoel:** elke knop en elke losse link is minstens **24 × 24 px**. Links die midden in een zin staan, tellen niet mee.
+- **Klikzone:** elke knop en elke losse link heeft een klikzone van minstens **44 × 44 px** (eis van de opdracht). Links die midden in een zin staan, tellen niet mee. Is het element zichtbaar kleiner, maak het dan niet groter: voeg de selector toe aan het blok "CLICK ZONES" in `css/style.css`, dat een onzichtbare `::before` van 44 × 44 px (de token `--hit`) rond het element legt. Laat de klikzones van elementen naast elkaar niet overlappen.
 - **Toetsenbord:** alles werkt met het toetsenbord en de focus is altijd zichtbaar.
 - **Kleur:** informatie hangt nooit alleen van kleur af.
 - **Muis en aanraken:** niets werkt alleen met hover of met een muis. Op een aanraakscherm moet alles ook werken.

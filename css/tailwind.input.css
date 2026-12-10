@@ -1,0 +1,20 @@
+/*
+ * Tailwind input (not loaded by the pages). Build it into css/tailwind.css:
+ *   npm run build:css      (once)
+ *   npm run watch:css      (while working)
+ * The design tokens live in css/tokens.css.
+ */
+@import "tailwindcss" source(none);
+@import "./tokens.css";
+
+/* Where Tailwind looks for class names */
+@source "../index.html";
+@source "../html";
+@source "../JS";
+
+/* Same defaults as before (Tailwind v3), so the design does not change:
+   a border without a colour is light grey, and buttons show a pointer. */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-gray-200, currentColor); }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
