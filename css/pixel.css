@@ -353,10 +353,14 @@
   background: var(--c-white);
   border-left: 4px solid var(--c-outline);
   box-shadow: inset 3px 0 0 var(--c-border), -6px 0 0 rgba(43,39,48,.2);
-  transition: transform .3s steps(6), visibility 0s linear .3s;
+  transition: transform .16s steps(4), visibility 0s linear .16s;   /* quick, in a few pixel steps */
 }
 
-:root body.nav-open .nav-sidebar { transition: transform .3s steps(6); }
+:root body.nav-open .nav-sidebar { transition: transform .16s steps(4); }
+
+:root .nav-backdrop { transition: opacity .16s ease, visibility 0s linear .16s; }
+
+:root body.nav-open .nav-backdrop { transition: opacity .16s ease; }
 
 :root .nav-sidebar ul a {
   margin-bottom: .4rem;

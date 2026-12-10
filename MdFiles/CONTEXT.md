@@ -901,3 +901,7 @@ Behoud dit gedrag bij het verfijnen van de omgevingen.
   - schrijfstijl;
   - componenten;
   - UI-principes.
+
+## Snellere zijbalk op mobiel (2026-12-10)
+
+- Het menu achter de hamburgerknop opende en sloot traag: 0,3 seconden in 6 schokkerige stappen. Nu schuift het in **0,16 seconden in 4 pixelstappen** open en dicht, en de donkere achtergrond erachter verschijnt even snel. De regels staan in `css/pixel.css`.
