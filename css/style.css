@@ -1689,3 +1689,8 @@ html[data-theme="dark"] { scrollbar-color: var(--c-teal-light) var(--n-deep); }
 ::-webkit-scrollbar-thumb:hover { background: var(--c-teal-mid); }
 html[data-theme="dark"] ::-webkit-scrollbar-track { background: var(--n-deep); }
 html[data-theme="dark"] ::-webkit-scrollbar-thumb { border-color: var(--n-deep); }
+
+/* Logo: dark teal by day, a light-teal version at night (the dark one disappears on the dark header) */
+.site-brand .brand-logo--night { display: none; }
+html[data-theme="dark"] .site-brand .brand-logo--day { display: none; }
+html[data-theme="dark"] .site-brand .brand-logo--night { display: block; }

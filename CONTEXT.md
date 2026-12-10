@@ -787,3 +787,7 @@ Retain this behaviour when refining the environments.
 - In the day theme the **Projecten**, **project detail** and **CV** pages no longer have the plain light-blue tiled background: they are **grass**, the same pixel grass as the about page (`images/pixel/grass.png`). The white panels and cards stay on top.
 - **The brand blue comes back as water**: at the bottom of these pages the grass ends in a sandy shoreline and a strip of light-blue water (`#7ecece`) with moving waves, like where the land meets the sea on the home page, right above the footer. The footer's stepped edge sits on the water.
 - At night these pages stay space, as before. With "reduce motion" the waves stand still. Rules at the end of `css/pixel.css`.
+
+## Logo in dark mode (2026-12-10)
+
+- The logo (`favicon.svg`, dark teal) was almost invisible on the dark header at night. The header now has a **night version of the logo**, `images/general/logo-night.svg`: the same shape in light teal (`#7ecece` and `#c8eeee`). By day the normal logo shows, at night the light one (switches along with the day/night button). The browser-tab icon stays `favicon.svg`.
