@@ -12,12 +12,15 @@
   <script src="../JS/tailwind-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="../css/fonts.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
   <link href="../css/pixel.css" rel="stylesheet">
   <script src="../JS/theme.js" defer></script>
   <script src="../JS/components/site-header.js" defer></script>
   <script src="../JS/components/site-footer.js" defer></script>
+  <script src="../JS/components/timeline-step.js" defer></script>
+  <script src="../JS/components/hobby-band.js" defer></script>
   <script src="../JS/pages/env-pause.js" defer></script>
   <script src="../JS/pages/timeline.js" defer></script>
 </head>
@@ -56,62 +59,22 @@
 
     <div class="timeline-track space-y-10">
 
-      <!-- Stap 1 — links -->
-      <div tabindex="0" class="timeline-step relative flex md:flex-row-reverse gap-6 md:gap-0 items-start group">
-        <!-- Cirkel — op groot scherm gecentreerd -->
-        <div class="tl-marker relative z-10 flex-shrink-0 w-12 h-12 rounded-full bg-[#0f4c5c] text-white flex items-center justify-center font-black text-sm shadow-md transition-transform duration-300 group-hover:scale-110 md:absolute md:left-1/2 md:-translate-x-1/2 md:top-3">
-          1
-        </div>
-        <!-- Kaartje links -->
-        <div class="timeline-card flex-1 md:w-[calc(50%-2.5rem)] md:flex-none md:mr-auto md:pr-10 bg-white/60 border border-[#2d6060]/20 rounded-2xl p-6 shadow-sm transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-md group-hover:bg-white/80 md:ml-0 ml-18">
-          <span class="hero-bio inline-block text-xs font-bold text-[#7c6a32] uppercase tracking-[.2em] mb-2">2018 – 2024</span>
-          <h3 class="hero-name text-xl font-black text-[#0f4c5c] mb-2">Mechanische Vormgeving</h3>
-          <p class="hero-bio text-sm text-[#2d6060] leading-relaxed">Tijdens mijn tijd in het middelbaar studeerde ik mechanische vormgeving, beter gezegd metaalbewerking. Na lange jaren werd mijn interesse hier alleen maar kleiner in.</p>
-        </div>
-      </div>
+      <timeline-step side="left" step="1" years="2018 – 2024" name="Mechanische Vormgeving">
+        Tijdens mijn tijd in het middelbaar studeerde ik mechanische vormgeving, beter gezegd metaalbewerking. Na lange jaren werd mijn interesse hier alleen maar kleiner in.
+      </timeline-step>
 
-      <!-- Stap 2 — rechts -->
-      <div tabindex="0" class="timeline-step relative flex gap-6 md:gap-0 items-start group">
-        <div class="tl-marker relative z-10 flex-shrink-0 w-12 h-12 rounded-full bg-[#0f4c5c] text-white flex items-center justify-center font-black text-sm shadow-md transition-transform duration-300 group-hover:scale-110 md:absolute md:left-1/2 md:-translate-x-1/2 md:top-3">
-          2
-        </div>
-        <!-- Kaartje rechts -->
-        <div class="timeline-card flex-1 md:w-[calc(50%-2.5rem)] md:flex-none md:ml-auto md:pl-10 bg-white/60 border border-[#2d6060]/20 rounded-2xl p-6 shadow-sm transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-md group-hover:bg-white/80 md:ml-auto">
-          <span class="hero-bio inline-block text-xs font-bold text-[#7c6a32] uppercase tracking-[.2em] mb-2">2024 – 2025</span>
-          <h3 class="hero-name text-xl font-black text-[#0f4c5c] mb-2">Toegepaste Informatica</h3>
-          <p class="hero-bio text-sm text-[#2d6060] leading-relaxed">Ik koos om naar de hogeschool te gaan voor toegepaste informatica. IT heeft altijd een passie geweest die ik nooit heb kunnen volgen door de keuze te laat te maken.</p>
-        </div>
-      </div>
+      <timeline-step side="right" step="2" years="2024 – 2025" name="Toegepaste Informatica">
+        Ik koos om naar de hogeschool te gaan voor toegepaste informatica. IT heeft altijd een passie geweest die ik nooit heb kunnen volgen door de keuze te laat te maken.
+      </timeline-step>
 
-      <!-- Stap 3 — links -->
-      <div tabindex="0" class="timeline-step relative flex md:flex-row-reverse gap-6 md:gap-0 items-start group">
-        <div class="tl-marker relative z-10 flex-shrink-0 w-12 h-12 rounded-full bg-[#0f4c5c] text-white flex items-center justify-center font-black text-sm shadow-md transition-transform duration-300 group-hover:scale-110 md:absolute md:left-1/2 md:-translate-x-1/2 md:top-3">
-          3
-        </div>
-        <!-- Kaartje links -->
-        <div class="timeline-card flex-1 md:w-[calc(50%-2.5rem)] md:flex-none md:mr-auto md:pr-10 bg-white/60 border border-[#2d6060]/20 rounded-2xl p-6 shadow-sm transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-md group-hover:bg-white/80">
-          <span class="hero-bio inline-block text-xs font-bold text-[#7c6a32] uppercase tracking-[.2em] mb-2">2025 – Nu</span>
-          <h3 class="hero-name text-xl font-black text-[#0f4c5c] mb-2">Application Development</h3>
-          <p class="hero-bio text-sm text-[#2d6060] leading-relaxed">Op dit moment zit ik in het tweede jaar van de hogeschool en studeer ik application development. Mijn passie gaat naar het maken van websites en webapplicaties.</p>
-        </div>
-      </div>
+      <timeline-step side="left" step="3" years="2025 – Nu" name="Application Development">
+        Op dit moment zit ik in het tweede jaar van de hogeschool en studeer ik application development. Mijn passie gaat naar het maken van websites en webapplicaties.
+      </timeline-step>
 
-      <!-- Stap 4: Toekomst — gecentreerd en uitgelicht -->
-      <div tabindex="0" class="timeline-step timeline-step--future relative flex gap-6 md:gap-0 md:justify-center items-start group pt-4">
-        <div class="tl-marker tl-marker--future relative z-10 flex-shrink-0 w-12 h-12 rounded-full text-[#0f4c5c] flex items-center justify-center font-black text-lg shadow-lg transition-transform duration-300 group-hover:scale-110 md:absolute md:left-1/2 md:-translate-x-1/2 md:top-3"
-             style="background: linear-gradient(135deg, #d4af37, #b19847)">
-          ★
-        </div>
-        <!-- Kaartje breed gecentreerd -->
-        <div class="timeline-card timeline-card--future flex-1 md:w-2/3 md:flex-none md:mx-auto rounded-2xl p-6 shadow-md border transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-xl md:mt-16"
-             style="background: linear-gradient(135deg, #0f4c5c, #1a6e6e); border-color: #d4af37; border-width: 1px;">
-          <span class="hero-bio inline-block text-xs font-bold uppercase tracking-[.2em] mb-2" style="color: #d4af37;">De Toekomst</span>
-          <h3 class="hero-name text-xl font-black text-white mb-2">Mijn Toekomst</h3>
-          <p class="hero-bio text-sm leading-relaxed" style="color: #a8d8d8;">
-            Ik hoop in de toekomst te kunnen werken in een flexibele omgeving. Rond mijn familie zijn is voor mij een van de belangrijkste dingen die er bestaat. Ik zou graag ook mijn hobby's en sociale evenementen blijven doen zonder dat werk er teveel tussenzit.
-          </p>
-        </div>
-      </div>
+      <!-- Toekomst: gecentreerd en uitgelicht -->
+      <timeline-step side="future" years="De Toekomst" name="Mijn Toekomst">
+        Ik hoop in de toekomst te kunnen werken in een flexibele omgeving. Rond mijn familie zijn is voor mij een van de belangrijkste dingen die er bestaat. Ik zou graag ook mijn hobby's en sociale evenementen blijven doen zonder dat werk er teveel tussenzit.
+      </timeline-step>
 
     </div>
 
@@ -135,100 +98,27 @@
     </div>
   </div>
 
-  <!-- FOOTBALL -->
-  <div class="hobby hobby--football">
-    <div class="hobby-pitch" aria-hidden="true"><span class="hobby-pitch__goal"></span><span class="hobby-pitch__line"></span><span class="hobby-pitch__circle"></span></div>
-    <div class="hobby-inner max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center md:min-h-[420px] relative z-10">
-      <div class="hobby-figure flex justify-center">
-        <div class="tilt-card relative anim-1" style="transform: rotate(-2deg)">
-            <div class="hobby-frame p-[3px] rounded-2xl">
-              <img src="../images/opt/sport.webp" alt="Voetbal" width="1200" height="900" loading="lazy" decoding="async"
-                   class="rounded-[14px] shadow-xl object-cover w-full max-w-[320px] aspect-[3/4] block">
-            </div>
-          </div>
-      </div>
-      <div class="hobby-text pixel-panel space-y-4 max-w-md">
-        <h2 class="hero-name text-3xl font-black text-[#0f4c5c]">Voetbal</h2>
-        <div class="hobby-divider w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
-        <p class="hero-bio text-[#2d6060]">
-          Voetbal is een groot deel van mijn leven. Ik begon te spelen toen ik pas 8 jaar oud was en ik speel nog steeds met veel plezier. Momenteel speel ik in het jeugdteam U21 of bij de B-reserves.
-        </p>
-      </div>
-    </div>
-  </div>
+  <hobby-band theme="football" name="Voetbal" image="../images/general/sport.webp" alt="Voetbal" width="1200" height="900" image-side="left">
+    Voetbal is een groot deel van mijn leven. Ik begon te spelen toen ik pas 8 jaar oud was en ik speel nog steeds met veel plezier. Momenteel speel ik in het jeugdteam U21 of bij de B-reserves.
+  </hobby-band>
 
-  <!-- FC BARCELONA -->
-  <div class="hobby hobby--barca">
-    <div class="hobby-inner max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center md:min-h-[420px] relative z-10">
-      <div class="hobby-text pixel-panel space-y-4 max-w-md">
-        <h2 class="hero-name text-3xl font-black text-[#0f4c5c]">FC Barcelona</h2>
-        <div class="hobby-divider w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
-        <p class="hero-bio text-[#2d6060]">
-          Als Barça-fan kijk ik natuurlijk ook naar wedstrijden. Toen ik 15 was kreeg ik de kans om het Camp Nou te bezoeken, en vorig jaar mocht ik ze zien spelen in Dortmund.
-        </p>
-      </div>
-      <div class="hobby-figure flex justify-center">
-        <div class="tilt-card relative anim-1" style="transform: rotate(2deg)">
-            <div class="hobby-frame p-[3px] rounded-2xl">
-              <img src="../images/opt/barca.webp" alt="FC Barcelona" width="900" height="1200" loading="lazy" decoding="async"
-                   class="rounded-[14px] shadow-xl object-cover w-full max-w-[320px] aspect-[3/4] block">
-            </div>
-          </div>
-      </div>
-    </div>
-  </div>
+  <hobby-band theme="barca" name="FC Barcelona" image="../images/general/barca.webp" alt="FC Barcelona" width="900" height="1200" image-side="right">
+    Als Barça-fan kijk ik natuurlijk ook naar wedstrijden. Toen ik 15 was kreeg ik de kans om het Camp Nou te bezoeken, en vorig jaar mocht ik ze zien spelen in Dortmund.
+  </hobby-band>
 
-  <!-- PERSONAL LIFE -->
-  <div class="hobby hobby--gaming">
-    <div class="hobby-stars" aria-hidden="true"></div>
-    <div class="hobby-inner max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center md:min-h-[420px] relative z-10">
-      <div class="hobby-figure flex justify-center">
-        <div class="tilt-card relative anim-1" style="transform: rotate(-2deg)">
-            <div class="hobby-frame p-[3px] rounded-2xl">
-              <img src="../images/opt/fun.webp" alt="Persoonlijk leven" width="900" height="1951" loading="lazy" decoding="async"
-                   class="rounded-[14px] shadow-xl object-cover w-full max-w-[320px] aspect-[3/4] block">
-            </div>
-          </div>
-      </div>
-      <div class="hobby-text pixel-panel space-y-4 max-w-md">
-        <h2 class="hero-name text-3xl font-black text-[#0f4c5c]">Persoonlijk Leven</h2>
-        <div class="hobby-divider w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
-        <p class="hero-bio text-[#2d6060]">
-          Ik game graag, vooral soulslike- en Mario-spellen vanwege hun uitdaging en creativiteit.
-        </p>
-      </div>
-    </div>
-  </div>
+  <hobby-band theme="gaming" name="Persoonlijk Leven" image="../images/general/fun.webp" alt="Persoonlijk leven" width="900" height="1951" image-side="left">
+    Ik game graag, vooral soulslike- en Mario-spellen vanwege hun uitdaging en creativiteit.
+  </hobby-band>
 
-  <!-- COLLECTING -->
-  <div class="hobby hobby--collect">
-    <div class="hobby-inner max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center md:min-h-[420px] relative z-10">
-      <div class="hobby-text pixel-panel space-y-4 max-w-md">
-        <h2 class="hero-name text-3xl font-black text-[#0f4c5c]">Verzamelen</h2>
-        <div class="hobby-divider w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded"></div>
-        <p class="hero-bio text-[#2d6060]">
-          Ik verzamel Pokémon-kaarten — van jongs af aan ben ik dol op deze wezens. Momenteel verzamel ik vooral kaarten van mijn favoriete Pokémon zoals Aegislash.
-        </p>
-        <a href="https://app.getcollectr.com/showcase/profile/e0aff7ab-9d86-4f69-a32a-f662d279690c" target="_blank" rel="noopener noreferrer" class="hobby-textlink">
-          Bekijk mijn collectie op Collectr<span class="sr-only"> (opent in een nieuw tabblad)</span>
-        </a>
-      </div>
-      <div class="hobby-figure flex justify-center">
-        <a href="https://app.getcollectr.com/showcase/profile/e0aff7ab-9d86-4f69-a32a-f662d279690c" target="_blank" rel="noopener noreferrer" class="hobby-link"
-           aria-label="Bekijk mijn Pokémon-kaartencollectie op Collectr (opent in een nieuw tabblad)">
-          <div class="tilt-card relative anim-1" style="transform: rotate(2deg)">
-            <div class="hobby-frame p-[3px] rounded-2xl">
-              <img src="../images/opt/aegislash.webp" alt="Pokémon verzamelen" width="900" height="1200" loading="lazy" decoding="async"
-                   class="rounded-[14px] shadow-xl object-cover w-full max-w-[320px] aspect-[3/4] block">
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>
+  <hobby-band theme="collect" name="Verzamelen" image="../images/general/aegislash.webp" alt="Pokémon verzamelen" width="900" height="1200" image-side="right"
+              link="https://app.getcollectr.com/showcase/profile/e0aff7ab-9d86-4f69-a32a-f662d279690c"
+              link-text="Bekijk mijn collectie op Collectr"
+              link-label="Bekijk mijn Pokémon-kaartencollectie op Collectr (opent in een nieuw tabblad)">
+    Ik verzamel Pokémon-kaarten — van jongs af aan ben ik dol op deze wezens. Momenteel verzamel ik vooral kaarten van mijn favoriete Pokémon zoals Aegislash.
+  </hobby-band>
   </section>
 
   <site-footer></site-footer>
 
 </body>
-</html>
+</html>

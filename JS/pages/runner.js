@@ -36,13 +36,13 @@
   const base = new URL('../../images/pixel/', document.currentScript.src).href;
   const SRC = {
     char: base + 'character.png',
-    sky: base + 'env/level-sky.png',
-    clouds: base + 'env/level-clouds.png',
-    hills: base + 'env/level-hills.png',
-    ground: base + 'env/level-ground.png',
-    block: base + 'env/level-block.png',
-    blockOn: base + 'env/level-block-on.png',
-    stars: base + 'env/space-stars.png',
+    sky: base + 'level-sky.png',
+    clouds: base + 'level-clouds.png',
+    hills: base + 'level-hills.png',
+    ground: base + 'level-ground.png',
+    block: base + 'level-block.png',
+    blockOn: base + 'level-block-on.png',
+    stars: base + 'space-stars.png',
   };
   const img = {};
 

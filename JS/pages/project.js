@@ -24,7 +24,7 @@
   const p = list[index];
   const prev = list[(index - 1 + list.length) % list.length];
   const next = list[(index + 1) % list.length];
-  const yearText = p.year === 2 ? '2de jaar — 2025–2026' : '1ste jaar — 2024–2025';
+  const yearText = p.year ? String(p.year) : '';
   document.title = `${p.title} — Projecten — Arne Van Gorp`;
 
   const section = (title, body) => body ? `
@@ -53,20 +53,12 @@
         </div>
       </header>
 
-      <!-- The pixel character tells about the project (JS/pages/project-dialogue.js) -->
-      <section class="cutscene pixel-panel" aria-label="Dialoog over dit project">
-        <span class="cutscene-char pixel-sprite" aria-hidden="true"></span>
-        <div class="dialogue" tabindex="0">
-          <p class="dialogue-text">
-            <span class="dialogue-visual" aria-hidden="true"></span>
-            <span class="sr-only" aria-live="polite"></span>
-          </p>
-          <div class="dialogue-controls">
-            <span class="dialogue-progress"></span>
-            <button type="button" class="dialogue-next">Volgende</button>
-          </div>
-        </div>
-      </section>
+      <!-- Who gave the assignment: a client, or the school (klant in JS/data/projects.js) -->
+      ${p.klant ? `
+      <section class="pixel-panel project-block project-client" aria-labelledby="client-title">
+        <h2 id="client-title" class="project-block__title">Opdrachtgever</h2>
+        <p>${p.klant}</p>
+      </section>` : ''}
 
       <div class="project-blocks">
         ${section('Over het project', `<p>${p.fullDesc}</p>`)}
@@ -75,6 +67,27 @@
         ${section('Soft skills', p.soft.length ? `<div class="chip-row">${ui.tags(p.soft, 'soft')}</div>` : '')}
         ${section('Links', links ? `<div class="btn-row">${links}</div>` : '')}
       </div>
+
+      <!-- Optional: the pixel character tells about the project (JS/pages/project-dialogue.js) -->
+      <section class="pixel-panel cutscene-option" aria-label="Dialoog over dit project">
+        <div class="cutscene-option__bar">
+          <p class="cutscene-option__text">Liever een verhaaltje? Laat mijn pixelpersonage dit project voorstellen.</p>
+          <button type="button" class="dialogue-next cutscene-toggle" data-cutscene-toggle aria-expanded="false" aria-controls="project-cutscene">Bekijk de dialoog</button>
+        </div>
+        <div class="cutscene" id="project-cutscene" hidden>
+          <span class="cutscene-char pixel-sprite" aria-hidden="true"></span>
+          <div class="dialogue" tabindex="0">
+            <p class="dialogue-text">
+              <span class="dialogue-visual" aria-hidden="true"></span>
+              <span class="sr-only" aria-live="polite"></span>
+            </p>
+            <div class="dialogue-controls">
+              <span class="dialogue-progress"></span>
+              <button type="button" class="dialogue-next">Volgende</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </article>
 
     <nav class="project-pager" aria-label="Andere projecten">

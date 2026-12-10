@@ -12,12 +12,14 @@
   <script src="../JS/tailwind-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="../css/fonts.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
   <link href="../css/pixel.css" rel="stylesheet">
   <script src="../JS/theme.js" defer></script>
   <script src="../JS/components/site-header.js" defer></script>
   <script src="../JS/components/site-footer.js" defer></script>
+  <script src="../JS/components/cv-items.js" defer></script>
 </head>
 <body>
 
@@ -54,8 +56,8 @@
       <section class="cv-card cv-card--talen" aria-labelledby="cv-h-talen">
         <h2 class="cv-h" id="cv-h-talen">Talen</h2>
         <ul class="cv-langs">
-          <li><span class="cv-lang">Nederlands</span><span class="cv-dots" aria-hidden="true"><span class="skill-dot filled"></span><span class="skill-dot filled"></span><span class="skill-dot filled"></span><span class="skill-dot filled"></span><span class="skill-dot filled"></span></span><span class="cv-level">Moedertaal</span></li>
-          <li><span class="cv-lang">Engels</span><span class="cv-dots" aria-hidden="true"><span class="skill-dot filled"></span><span class="skill-dot filled"></span><span class="skill-dot filled"></span><span class="skill-dot filled"></span><span class="skill-dot empty"></span></span><span class="cv-level">Goed</span></li>
+          <cv-language name="Nederlands" level="5" label="Moedertaal"></cv-language>
+          <cv-language name="Engels" level="4" label="Goed"></cv-language>
         </ul>
       </section>
     </div>
@@ -65,16 +67,8 @@
       <section class="cv-card cv-card--edu" aria-labelledby="cv-h-edu">
         <h2 class="cv-h" id="cv-h-edu">Educatie</h2>
         <ol class="cv-list">
-          <li>
-            <p class="cv-item-title">Thomas More Geel</p>
-            <p class="cv-item-sub">Applied Computer Science</p>
-            <p class="cv-item-date">2024 – 2027</p>
-          </li>
-          <li>
-            <p class="cv-item-title">Vito Hoogstraten</p>
-            <p class="cv-item-sub">Mechanical Engineering</p>
-            <p class="cv-item-date">2018 – 2024</p>
-          </li>
+          <cv-entry name="Thomas More Geel" sub="Applied Computer Science" date="2024 – 2027"></cv-entry>
+          <cv-entry name="Vito Hoogstraten" sub="Mechanical Engineering" date="2018 – 2024"></cv-entry>
         </ol>
       </section>
 
@@ -82,16 +76,8 @@
       <section class="cv-card cv-card--work" aria-labelledby="cv-h-work">
         <h2 class="cv-h" id="cv-h-work">Studentenwerk</h2>
         <ol class="cv-list">
-          <li>
-            <p class="cv-item-title">Aldi Magazijn</p>
-            <p class="cv-item-sub">Turnhout · België</p>
-            <p class="cv-item-date">Zomer 2024 – heden</p>
-          </li>
-          <li>
-            <p class="cv-item-title">Machine Werking (Gekon)</p>
-            <p class="cv-item-sub">Rijkevorsel · België</p>
-            <p class="cv-item-date">Zomer 2020 – 2023</p>
-          </li>
+          <cv-entry name="Aldi Magazijn" sub="Turnhout · België" date="Zomer 2024 – heden"></cv-entry>
+          <cv-entry name="Machine Werking (Gekon)" sub="Rijkevorsel · België" date="Zomer 2020 – 2023"></cv-entry>
         </ol>
       </section>
 
@@ -114,4 +100,4 @@
   <site-footer></site-footer>
 
 </body>
-</html>
+</html>

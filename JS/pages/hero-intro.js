@@ -4,7 +4,12 @@
  * Intro (once per browsing session):
  *   run in while dribbling -> turn to the goal behind -> shoot ->
  *   turn to the visitor -> transform into the profile photo.
- * Afterwards clicking/tapping the photo swaps it with the idle character.
+ * In space (night theme) the character is an astronaut: he hops in
+ * like on the moon (low gravity), the goal floats, he misses and the ball flies
+ * straight to Mars, Mars explodes in pixel debris (and stays gone), and the kick
+ * pushes him away a little (no gravity).
+ * Afterwards clicking/tapping the photo swaps it with the idle character
+ * (the astronaut at night).
  */
 (function () {
   const avatar = document.querySelector('[data-hero-avatar]');
@@ -15,18 +20,20 @@
   const photo = avatar.querySelector('.hero-avatar__photo');
   const avatarSprite = avatar.querySelector('.hero-avatar__sprite');
   const layer = hero.querySelector('[data-hero-intro]');
-  const skipBtn = hero.querySelector('[data-intro-skip]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const assetBase = new URL('../../images/pixel/', document.currentScript.src).href;
   const SHEETS = {
     character: { url: assetBase + 'character.png', w: 56, h: 96, count: 26 },
+    astronaut: { url: assetBase + 'astronaut.png', w: 56, h: 96, count: 26 },   // same frames, in a space suit
     ball: { url: assetBase + 'ball.png', w: 10, h: 10, count: 3 },
     goal: { url: assetBase + 'goal.png', w: 64, h: 40, count: 2 },
   };
   // Frames 12-25 (walk side/front/back, talk) are used on the About and Projects pages.
   const F = { idleA: 0, idleB: 1, run: [2, 3, 4, 5, 6, 7], side: 8, back: 9, kick0: 10, kick1: 11 };
   const SESSION_KEY = 'portfolio-intro-seen';
+  const inSpace = () => root.dataset.theme === 'dark';
+  const charSheet = () => (inSpace() ? SHEETS.astronaut : SHEETS.character);
 
   /* ── helpers ── */
   const loadImage = url => new Promise((resolve, reject) => {
@@ -92,8 +99,13 @@
 
   function prepareAvatarSprite() {
     avatar.style.setProperty('--s', spriteScale());
-    avatarSprite.style.backgroundImage = `url("${SHEETS.character.url}")`;
+    avatarSprite.style.backgroundImage = `url("${charSheet().url}")`;
   }
+
+  // Day <-> night: the pixel character becomes the astronaut (and back)
+  document.addEventListener('portfoliothemechange', () => {
+    avatarSprite.style.backgroundImage = `url("${charSheet().url}")`;
+  });
 
   async function swapAvatar() {
     if (swapping || introRunning) return;
@@ -160,9 +172,10 @@
   function finishIntro() {
     if (!introRunning) return;
     introRunning = false;
-    if (document.activeElement === skipBtn) avatar.focus();
     layer.hidden = true;
-    skipBtn.hidden = true;
+    layer.querySelectorAll('.is-floating').forEach(el => el.classList.remove('is-floating'));
+    layer.querySelectorAll('.hero-intro__boom').forEach(el => el.remove());
+    // Mars stays gone after it exploded (it only comes back on a new page visit)
     avatar.querySelectorAll('.hero-avatar__mosaic').forEach(c => c.remove());
     root.classList.remove('intro-pending');
     avatar.style.opacity = '';
@@ -179,8 +192,9 @@
   async function playIntro() {
     try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) { /* plays again next visit */ }
 
+    const space = inSpace();
     await Promise.all([
-      loadImage(SHEETS.character.url), loadImage(SHEETS.ball.url), loadImage(SHEETS.goal.url),
+      loadImage(charSheet().url), loadImage(SHEETS.ball.url), loadImage(SHEETS.goal.url),
       photo.complete ? Promise.resolve() : new Promise(r => { photo.onload = r; photo.onerror = r; }),
     ]);
 
@@ -195,8 +209,6 @@
     avatar.style.opacity = '0';
     root.classList.remove('intro-pending');
     layer.hidden = false;
-    skipBtn.hidden = false;
-    skipBtn.addEventListener('click', skipIntro, { once: true });
     window.addEventListener('resize', onIntroResize);
 
     const goalEl = layer.querySelector('.hero-intro__goal');
@@ -207,7 +219,7 @@
     const hr = hero.getBoundingClientRect();
     const s = spriteScale();
     const gs = Math.max(2, s - 1);                       // goal is further away: smaller
-    const C = SHEETS.character, B = SHEETS.ball, G = SHEETS.goal;
+    const C = space ? SHEETS.astronaut : SHEETS.character, B = SHEETS.ball, G = SHEETS.goal;
     const photoX = pr.left - hr.left, photoY = pr.top - hr.top;
     const charW = C.w * s, charH = C.h * s;
     const groundY = photoY + pr.height - 6 * s;          // feet line
@@ -219,21 +231,151 @@
     const goalY = Math.round(photoY + pr.height * 0.30 - goalH);
 
     [[goalEl, G, gs], [charEl, C, s], [ballEl, B, s]].forEach(([el, sh, sc]) => setupSprite(el, sh, sc));
+    // hidden until they are placed off screen at the start (no flash in the top-left corner)
+    charEl.style.visibility = 'hidden';
+    ballEl.style.visibility = 'hidden';
     const place = (el, x, y, extra = '') => { el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) ${extra}`; };
     const setChar = f => showFrame(charEl, C, s, f);
     const setBall = f => showFrame(ballEl, B, s, f);
     const setGoal = f => showFrame(goalEl, G, gs, f);
 
+    // Space: he misses. The ball flies wide of the goal, straight to Mars,
+    // and gets tiny on the way (it is far away). The kick pushes him back:
+    // no gravity, so he drifts away a little and slowly turns.
+    let driftState = null;
+    async function spaceMiss(x0, y0) {
+      const planet = hero.querySelector('.space-mars');
+      const er = planet ? planet.getBoundingClientRect() : null;
+      const ex = er && er.width ? er.left - hr.left + er.width / 2 : hr.width * 0.08;
+      const ey = er && er.width ? er.top - hr.top + er.height / 2 : hr.height * 0.12;
+      const bw = (B.w * s) / 2;
+      // pass just outside the post on the planet's side: a clear miss
+      const postX = ex < goalX + goalW / 2 ? goalX - 6 * s : goalX + goalW + 6 * s;
+      const cx = postX, cy = goalY + goalH * 0.25;
+      driftState = { x: charX, y: charY, r: 0 };
+      const dir = ex < charX ? 1 : -1;                     // he drifts away from where the ball went
+      await tween(1150, (t, ms) => {
+        const e = 1 - Math.pow(1 - t, 2.2);
+        const u = 1 - e;
+        const x = u * u * x0 + 2 * u * e * cx + e * e * ex;   // curve past the post to Mars
+        const y = u * u * y0 + 2 * u * e * cy + e * e * ey;
+        setBall(Math.floor(ms / 60) % 3);
+        place(ballEl, x - bw, y - bw, `scale(${(1 - 0.85 * e).toFixed(3)})`);
+        // recoil: he floats away and tilts
+        const k = 1 - Math.pow(1 - t, 3);
+        driftState.x = charX + dir * 22 * s * k;
+        driftState.y = charY - 14 * s * k;
+        driftState.r = dir * 9 * k;
+        place(charEl, driftState.x, driftState.y, `rotate(${driftState.r.toFixed(2)}deg)`);
+        if (t > 0.35) setChar(F.back);
+      });
+      ballEl.style.visibility = 'hidden';
+      if (planet && !skipped) explodePlanet(planet, ex, ey);  // runs on while the intro continues
+      await beat(300);
+    }
+
+    // Mars explodes: a white flash, a pixel shock ring and square debris
+    // in the planet's own colours that drifts away slowly (space: no gravity).
+    function explodePlanet(planet, ex, ey) {
+      const er = planet.getBoundingClientRect();
+      const R = er.width / 2 || 16 * s;
+      const px = Math.max(2, Math.round(R / 8));        // size of one "planet pixel"
+      const canvas = document.createElement('canvas');
+      canvas.className = 'hero-intro__boom pixel-sprite';
+      canvas.width = Math.round(hr.width); canvas.height = Math.round(hr.height);
+      layer.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      const COLORS = ['#c77e3b', '#bc583e', '#9b4c33', '#783f28', '#412c23', '#fdf6e3', '#d4af37', '#bc583e'];  // Mars palette
+      const bits = Array.from({ length: 70 }, () => {
+        const a = Math.random() * Math.PI * 2, d = Math.random() * R * 0.9;
+        const sp = (0.25 + Math.random() * 0.9) * R * 2.2;      // px per second
+        return { x: ex + Math.cos(a) * d, y: ey + Math.sin(a) * d, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                 size: px * (1 + (Math.random() * 2 | 0)), c: COLORS[Math.random() * COLORS.length | 0], life: 1.4 + Math.random() * 1.4 };
+      });
+      planet.style.visibility = 'hidden';
+      const snap = v => Math.round(v / px) * px;          // keep everything on the pixel grid
+      const t0 = performance.now();
+      (function frame(now) {
+        if (!canvas.isConnected) return;
+        const t = (now - t0) / 1000;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // flash + shock ring (in steps, like the rest of the pixel art)
+        if (t < 0.18) {
+          ctx.fillStyle = t < 0.09 ? '#ffffff' : '#d4af37';
+          const fr = R * (1 + t * 4);                     // round flash, built from pixels
+          for (let y = -fr; y <= fr; y += px) {
+            for (let x = -fr; x <= fr; x += px) {
+              if (x * x + y * y <= fr * fr) ctx.fillRect(snap(ex + x), snap(ey + y), px, px);
+            }
+          }
+        }
+        if (t < 0.9) {
+          const rr = R * (1 + t * 3.2), steps = 28;
+          ctx.globalAlpha = 1 - t / 0.9;
+          ctx.fillStyle = t < 0.3 ? '#ffffff' : '#c77e3b';
+          for (let i = 0; i < steps; i++) {
+            const a = i / steps * Math.PI * 2;
+            ctx.fillRect(snap(ex + Math.cos(a) * rr), snap(ey + Math.sin(a) * rr), px, px);
+          }
+          ctx.globalAlpha = 1;
+        }
+        let alive = false;
+        for (const p of bits) {
+          if (t > p.life) continue;
+          alive = true;
+          const drag = 1 - Math.min(0.6, t * 0.25);       // slows down a little, never stops
+          const x = p.x + p.vx * t * drag, y = p.y + p.vy * t * drag;
+          ctx.globalAlpha = Math.min(1, (p.life - t) / 0.6);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(snap(x), snap(y), p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+        if (alive || t < 0.9) requestAnimationFrame(frame); else canvas.remove();
+      })(t0);
+    }
+
     // 1. goal appears, character runs in while dribbling
     setGoal(0);
     place(goalEl, goalX, goalY);
+    goalEl.classList.toggle('is-floating', space);         // in space the goal drifts and tilts
     goalEl.style.opacity = '0';
-    await tween(240, t => { goalEl.style.opacity = String(Math.floor(t * 4) / 4); });
-
     const ballY = groundY - B.h * s;
     const distance = targetX - startX;
-    const runMs = Math.min(2200, Math.max(800, (distance / (95 * s)) * 1000));
     let charX = startX;
+    setChar(space ? F.side : F.run[0]);
+    setBall(0);
+    place(charEl, startX, charY);
+    place(ballEl, startX + 40 * s, ballY);
+    charEl.style.visibility = '';
+    ballEl.style.visibility = '';
+    await tween(240, t => { goalEl.style.opacity = String(Math.floor(t * 4) / 4); });
+
+    if (space) {
+      // Space: moon hops. He bounces to his spot in a few slow, high jumps
+      // (low gravity): push off, a long floaty arc, land, push off again.
+      // The ball bounces along in front of him in its own slow arcs.
+      const hops = Math.max(2, Math.round(distance / (120 * s)));
+      const hopMs = 620;
+      const hopH = 26 * s;
+      await tween(hops * hopMs, (t, ms) => {
+        const h = Math.min(hops - 1, Math.floor(ms / hopMs));
+        const u = (ms - h * hopMs) / hopMs;              // 0..1 within this hop
+        const k = (h + u) / hops;
+        charX = startX + distance * k;
+        const air = 4 * u * (1 - u);                     // parabola: 0 at take-off and landing
+        const y = charY - hopH * air;
+        // crouch at take-off and landing, legs spread in the air
+        setChar(u < 0.12 || u > 0.9 ? F.run[0] : (u < 0.5 ? F.run[1] : F.run[4]));
+        place(charEl, charX, y, `rotate(${(air * 4).toFixed(2)}deg)`);
+        // the ball: slower, smaller bounces, half a hop ahead
+        const ub = ((ms / (hopMs * 0.9)) + 0.5) % 1;
+        const bAir = 4 * ub * (1 - ub);
+        setBall(Math.floor(ms / 220) % 3);
+        place(ballEl, charX + 40 * s, ballY - 14 * s * bAir);
+      });
+      setChar(F.run[0]);
+    } else {
+    const runMs = Math.min(2200, Math.max(800, (distance / (95 * s)) * 1000));
     await tween(runMs, (t, ms) => {
       charX = startX + distance * t;
       const step = Math.floor(ms / 85);
@@ -245,6 +387,7 @@
       place(charEl, charX, charY);
       place(ballEl, charX + lead, ballY);
     });
+    }
     charX = targetX;
     place(charEl, charX, charY);
     place(ballEl, charX + 40 * s, ballY);
@@ -258,8 +401,11 @@
     // 3. shoot
     setChar(F.kick0); await beat(240);
     setChar(F.kick1);
-    ballEl.classList.add('is-behind');
     const bx0 = charX + 40 * s, by0 = charY + 68 * s;
+    if (space) {
+      await spaceMiss(bx0, by0);
+    } else {
+    ballEl.classList.add('is-behind');
     const bx1 = goalX + goalW / 2 - (B.w * s) / 2, by1 = goalY + goalH * 0.55 - (B.h * s) / 2;
     await tween(440, (t, ms) => {
       const e = 1 - (1 - t) * (1 - t);                 // ease out
@@ -273,12 +419,22 @@
     await beat(380);
     setGoal(0);
     setChar(F.back); await beat(200);
+    }
 
-    // 4. turn towards the visitor
-    setChar(F.side); await beat(150);
-    setChar(F.idleA); await beat(320);
-    setChar(F.idleB); await beat(320);
-    setChar(F.idleA); await beat(200);
+    // 4. turn towards the visitor (in space he keeps drifting slowly)
+    const drift = space ? driftState : null;
+    const pose = (f, ms) => {
+      setChar(f);
+      if (!drift) return beat(ms);
+      return tween(ms, t => {
+        drift.x -= 0.05 * s; drift.y -= 0.035 * s; drift.r -= 0.02;
+        place(charEl, drift.x, drift.y, `rotate(${drift.r.toFixed(2)}deg)`);
+      });
+    };
+    await pose(F.side, 150);
+    await pose(F.idleA, 320);
+    await pose(F.idleB, 320);
+    await pose(F.idleA, 200);
 
     // 5. transform into the photo
     if (!skipped) {

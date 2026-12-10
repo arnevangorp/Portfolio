@@ -420,8 +420,8 @@ links. Project data lives in one place: `JS/data/projects.js`
 
 ## 3.1 Projects Overview (`html/projects.html`)
 
-- One section per school year, newest first ("Schooljaar", "2de jaar —
-  2025–2026" / "1ste jaar — 2024–2025"), with a grid of project cards
+- One grid with all projects, newest year first (no sections per school
+  year anymore, see "Projects page" below); the year is on every card. A grid of project cards
   (one column on mobile, two on tablet, three on desktop).
 - Each card is a `<project-card project="<id>">` component: image (or a
   placeholder), badges (Schoolproject, Groepswerk or Solo), title, short
@@ -709,7 +709,7 @@ Also available: `ball.png` (3 rolling frames, 10 x 10 px) and `goal.png` (still 
 
 ## Pixel environment assets
 
-`images/pixel/env/` — seamless tiles and small sprites for the home page
+`images/pixel/` — seamless tiles and small sprites for the home page
 (grass, shore, waves, caustics, depth, rays, bubbles, fish, seaweed, seabed).
 
 - `grass.png`: 128 x 128 tile with randomly scattered tufts, patches and
@@ -726,3 +726,53 @@ Retain this behaviour when refining the environments.
 ## Section-specific colours
 
 - `#A50044` (garnet) and `#004D98` (blue): approved only for the FC Barcelona hobby band on the About page.
+
+---
+
+## Projects page: one list with the year on every card (2026-12-09)
+
+- **No sections per school year anymore.** All projects are shown in **one grid, newest year first** (within the same year, in the order of `JS/data/projects.js`).
+- **The year is on every card** (a small label before the other badges), so you see straight away when a project was made. The project detail page and the character's dialogue also use that year ("Het was een schoolproject uit 2025.").
+- Years: **2026** — Royal Chess Federation, Space Explorer, Feest Op Tafel; **2025** — Kvv Rauw Sport Mol, MathQuest, Bella Cucina Antwerp.
+- Data: each project in `JS/data/projects.js` has `year` = the calendar year (e.g. `2026`). `SCHOOL_YEARS` is removed.
+
+## Home intro in space (night theme) (2026-12-09)
+
+- In the **night (space) theme** the character in the home intro is an **astronaut**, drawn in the same pixel style as the normal character: same outline color, same frames and proportions, white space suit with teal trims, a helmet with a dark visor, gloves and a backpack. Sprite: `images/pixel/astronaut.png` (same 26 frames x 56 x 96 px as `character.png`).
+- **The goal floats** in space: it drifts slowly up and down and tilts a little, so it really feels like it is in space.
+- The astronaut **hops in like on the moon** (low gravity, no running): a few slow, high jumps from the left (push off, long floaty arc, land, push off again), and the ball bounces along in front of him in its own slow arcs. Then he turns to the goal and shoots, but **he misses**: the ball curves past the post and **flies straight to Mars** (the red planet in the hero, `images/pixel/planet-mars.png`, colours mixed from the approved garnet `#a50044`, gold `#d4af37` and brown `#4f2f1a`), getting smaller on the way, and **Mars explodes**: a round pixel flash, a pixel shock ring and square debris in Mars' own colours that slowly drifts away (no gravity). **Mars does not come back** after the explosion (only on a new page visit, when the intro plays again). **The Earth (with its moon) is no longer in the hero**: it sits lower on the page, top left of the Opleiding section, across from the ringed planet.
+- **After the miss the kick pushes him away**: with no gravity he drifts away a little and slowly tilts, keeps drifting while he turns to the visitor, and then turns into the photo as usual.
+- The photo/character swap on the home page also shows the astronaut at night (and the normal character by day).
+- Day theme: unchanged (the normal character scores in the goal).
+- In both themes the character and ball are only shown once they are at their start position off screen (no flash in the top-left corner before the intro starts).
+- **No "Intro overslaan" (skip) button** on the home intro, in either theme.
+
+## Octopus in the deep water (light theme) (2026-12-09)
+
+- In the **light theme**, in the **darkest part of the home page** (the deep water above the seabed, Projecten/CV section), there is a **pixel octopus** in the same style as the fish: dark outline, flat colours from the palette (light teal `#7ecece` with `#c8eeee` highlights and `#1a6e6e` shade), white eyes. Sprite: `images/pixel/octopus.png` (5 frames: swim tight, swim spread, stand A, stand B, half open).
+- **He moves most of the time**: he swims around in short pushes (tentacles spread, then pulled together while he glides), leaning in the direction he swims. When he swims sideways (left or right) he turns a **full 90 degrees** onto his side, head first in the direction he swims; when he swims up or down he only leans a little.
+- **Now and then he stands on the seabed** for a few seconds, wiggling his tentacles, and then swims off again.
+- **Tentacle cycle**: closed → half open → open → half open → closed. The half-open frame sits between closing and opening so the movement looks smoother.
+- **He never swims through the text**: he stays to the left or right of the title, text and buttons, and only crosses to the other side underneath them, just above the sand. On narrow screens (phone) he stays below the text.
+- Script: `JS/pages/octopus.js`. He only moves while the deep water is on screen; at night (space theme) he is hidden with the rest of the underwater decoration; with "reduce motion" he just stands on the sand.
+
+## Components and clean-up (2026-12-10)
+
+- Repeated blocks are now **components** in `JS/components/` (vanilla custom elements, same style as `site-header` / `site-footer` / `project-card`). Each one turns its attributes and text into the same HTML as before and puts that in its own place, so the CSS and page scripts work unchanged.
+  - `<site-header>` and `<site-footer>`: navigation and footer on every page (already components).
+  - `<edu-card years name sub>`: the education cards on the home page (`edu-card.js`).
+  - `<timeline-step side="left|right|future" step years name>`: the steps of "Mijn Parcours" on the about page (`timeline-step.js`, loaded before `JS/pages/timeline.js`).
+  - `<hobby-band theme name image alt width height image-side [link link-text link-label]>`: the hobby bands on the about page; the theme adds its own decoration (pitch + floodlights for football, stars for gaming) (`hobby-band.js`).
+  - `<cv-entry name sub date>` and `<cv-language name level label>`: education/work lines and the languages with dots on the CV page (`cv-items.js`).
+  - `<project-card>`: the project cards (already a component).
+- To change content, edit the attributes and text of the component tag in the page; the markup lives in one place.
+- **Removed unused images** (referenced nowhere): `images/Aegislash.jpg`, `CV.png`, `IMG_9345.jpg`, `Sport.JPEG`, `barca.jpg`, `fUN.PNG`, `me.JPEG`, `me.png`, `images/pixel/path.png`. The site uses the optimised versions in `images/general/`. They are still in the git history.
+- Also removed: `images/Logo.png` and the rocket image `images/9b180cc4-….png` (not used anywhere). Every image left in `images/` is used by the site.
+
+## Image folders (2026-12-10)
+
+- `images/pixel/`: all pixel art in one folder (character, astronaut, ball, goal, and every scene sprite: water, fish, octopus, planets, level tiles, pitch and Barça stripes). There is no `env/` subfolder anymore.
+- `images/projects/`: the project images (`chess.webp`, `Feest.png`, `Mol.png`, `MathQuest.png`).
+- `images/general/`: my own photos: the portfolio photo `me.webp` and the hobby photos (`sport.webp`, `barca.webp`, `fun.webp`, `aegislash.webp`).
+- `images/CV_ArneVanGorp.pdf`: the CV download.
+- All images go on GitHub with the rest of the project.

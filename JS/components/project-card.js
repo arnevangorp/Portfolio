@@ -38,7 +38,7 @@
         <a class="project-card" href="project.html?p=${p.id}">
           ${ui.image(p, 'card-img', '')}
           <div class="card-body">
-            <div class="chip-row">${ui.badges(p)}</div>
+            <div class="chip-row"><span class="badge badge-year">${p.year}</span>${ui.badges(p)}</div>
             <h3 class="card-title">${p.title}</h3>
             <p class="card-desc">${p.shortDesc}</p>
             <div class="chip-row card-tags">${ui.tags(p.tools.slice(0, 2), 'tool')}${ui.tags(p.hard.slice(0, 1), 'hard')}</div>

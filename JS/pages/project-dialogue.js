@@ -1,7 +1,8 @@
 /*
- * Project page: the pixel character tells about the project in a game-style
- * dialogue box. The lines only repeat the project data, and all of it is also
- * on the page itself, so nobody has to wait for the dialogue.
+ * Project page, optional extra: behind the "Bekijk de dialoog" button the
+ * pixel character tells about the project in a game-style dialogue box.
+ * Closed by default; the lines only repeat information that is already on
+ * the page, so nobody needs the dialogue to read the project.
  */
 (function () {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,8 +18,7 @@
 
   function buildLines(p) {
     const out = [`Dit project heet ${p.title}.`];
-    const year = p.year === 2 ? 'tweede' : 'eerste';
-    out.push(p.schoolProject ? `Het was een schoolproject in mijn ${year} jaar.` : `Ik maakte het in mijn ${year} jaar.`);
+    out.push(p.schoolProject ? `Het was een schoolproject uit ${p.year}.` : `Ik maakte het in ${p.year}.`);
     out.push(p.groepswerk ? 'Ik werkte hieraan samen in een groep.' : 'Dit project maakte ik alleen.');
     if (p.tools.length) out.push(`Tools: ${listNL(p.tools)}.`);
     if (p.hard.length) out.push(`Hard skills: ${listNL(p.hard)}.`);
@@ -27,8 +27,9 @@
   }
 
   function start(p) {
-    const scene = document.querySelector('.cutscene');
-    if (!scene) return;
+    const scene = document.getElementById('project-cutscene');
+    const toggle = document.querySelector('[data-cutscene-toggle]');
+    if (!scene || !toggle) return;
     const box = scene.querySelector('.dialogue');
     const visual = scene.querySelector('.dialogue-visual');
     const live = scene.querySelector('[aria-live]');
@@ -38,7 +39,6 @@
     const lines = buildLines(p);
     let index = 0, typing = false, typeTimer = null, animTimer = null;
 
-    charEl.style.backgroundImage = `url("${SHEET}")`;
 
     function animate(frames, ms) {
       clearInterval(animTimer);
@@ -92,7 +92,21 @@
       if (e.target === nextBtn) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); }
     });
-    showLine(0);
+
+    // The dialogue only appears (and the sprite only loads) when the visitor asks for it.
+    toggle.addEventListener('click', () => {
+      const open = scene.hidden;
+      scene.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Verberg de dialoog' : 'Bekijk de dialoog';
+      if (open) {
+        charEl.style.backgroundImage = `url("${SHEET}")`;
+        showLine(0);
+        box.focus({ preventScroll: true });
+      } else {
+        clearInterval(typeTimer); clearInterval(animTimer); typing = false;
+      }
+    });
   }
 
   // project.js may have run before or after this file.

@@ -12,14 +12,17 @@
   <script src="JS/tailwind-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="css/fonts.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link href="css/pixel.css" rel="stylesheet">
   <script src="JS/theme.js" defer></script>
   <script src="JS/components/site-header.js" defer></script>
   <script src="JS/components/site-footer.js" defer></script>
+  <script src="JS/components/edu-card.js" defer></script>
   <script src="JS/pages/env-pause.js" defer></script>
   <script src="JS/pages/hero-intro.js" defer></script>
+  <script src="JS/pages/octopus.js" defer></script>
   <script src="JS/pages/black-hole.js" defer></script>
 </head>
 <body>
@@ -28,7 +31,7 @@
 
   <!-- ── HERO ── -->
   <section data-env="land" class="hero env-land relative overflow-hidden min-h-[calc(100vh-5rem)] flex items-center justify-center px-6 py-16 bg-[#e7f9f9]">
-    <div class="space-decor" aria-hidden="true"><span class="space-earth pixel-sprite"></span><span class="space-moon pixel-sprite"></span></div>
+    <div class="space-decor" aria-hidden="true"><span class="space-mars pixel-sprite"></span></div>
     <div class="env-content max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
 
       <!-- Photo: click or tap to swap it with the pixel character -->
@@ -36,7 +39,7 @@
         <button type="button" class="hero-avatar photo-frame p-1 shadow-lg block" data-hero-avatar
                 aria-pressed="false" aria-label="Toon mijn pixelpersonage"
                 style="background: linear-gradient(135deg, #0f4c5c, #1a6e6e, #0f4c5c)">
-          <img src="images/opt/me.webp" alt="Arne Van Gorp" width="900" height="1200" fetchpriority="high"
+          <img src="images/general/me.webp" alt="Arne Van Gorp" width="900" height="1200" fetchpriority="high"
                class="hero-avatar__photo w-120 h-120 object-cover block" />
           <span class="hero-avatar__stage" aria-hidden="true">
             <span class="hero-avatar__sprite pixel-sprite"></span>
@@ -64,7 +67,6 @@
       <div class="hero-intro__char pixel-sprite"></div>
       <div class="hero-intro__ball pixel-sprite"></div>
     </div>
-    <button type="button" class="hero-intro__skip" data-intro-skip hidden>Intro overslaan</button>
 
     <!-- Shoreline where the land meets the water -->
     <div class="env-shore pixel-sprite" aria-hidden="true"></div>
@@ -75,7 +77,7 @@
 
   <!-- ── EDUCATION ── -->
   <section data-env="shallow" class="env-shallow flex items-center justify-center px-6 py-16 bg-[#e7f9f9]">
-    <div class="space-decor" aria-hidden="true"><span class="space-ringed pixel-sprite"></span></div>
+    <div class="space-decor" aria-hidden="true"><span class="space-ringed pixel-sprite"></span><span class="space-earth pixel-sprite"></span><span class="space-moon pixel-sprite"></span></div>
     <div class="env-decor" aria-hidden="true">
       <span class="env-caustics pixel-sprite"></span>
       <span class="env-fish env-fish--1 pixel-sprite"></span>
@@ -85,31 +87,17 @@
       <h2 class="font-display text-4xl font-black text-[#0f4c5c] mb-12 text-center">Mijn Opleiding</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-        <!-- Card 1 -->
-        <div class="edu-card anim-5 bg-white rounded-2xl shadow-md p-8 border border-[#c8eeee]">
-          <p class="text-xs font-semibold tracking-[.2em] uppercase text-[#7c6a32] mb-2">2017 — 2024</p>
-          <h3 class="font-display text-2xl font-black text-[#0f4c5c] mb-1">Vito Hoogstraten</h3>
-          <p class="text-sm uppercase tracking-widest text-[#1a6e6e] mb-4">Secundair Onderwijs</p>
-          <div class="w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded mb-4"></div>
-          <p class="text-base font-light leading-relaxed text-[#2d6060]">
-            In Vito Hoogstraten voltooide ik mijn secundaire opleiding in mechanische machinebesturing.
-            Tijdens mijn schooltijd bouwde ik een sterke basis in technische vakken en ontwikkelde ik
-            probleemoplossende vaardigheden die van onschatbare waarde zijn gebleken in mijn IT-studies.
-          </p>
-        </div>
+        <edu-card years="2017 — 2024" name="Vito Hoogstraten" sub="Secundair Onderwijs">
+          In Vito Hoogstraten voltooide ik mijn secundaire opleiding in mechanische machinebesturing.
+          Tijdens mijn schooltijd bouwde ik een sterke basis in technische vakken en ontwikkelde ik
+          probleemoplossende vaardigheden die van onschatbare waarde zijn gebleken in mijn IT-studies.
+        </edu-card>
 
-        <!-- Card 2 -->
-        <div class="edu-card anim-5 bg-white rounded-2xl shadow-md p-8 border border-[#c8eeee]">
-          <p class="text-xs font-semibold tracking-[.2em] uppercase text-[#7c6a32] mb-2">2024 — heden</p>
-          <h3 class="font-display text-2xl font-black text-[#0f4c5c] mb-1">Thomas More Geel</h3>
-          <p class="text-sm uppercase tracking-widest text-[#1a6e6e] mb-4">Bachelor Toegepaste Informatica</p>
-          <div class="w-10 h-0.5 bg-gradient-to-r from-[#d4af37] to-transparent rounded mb-4"></div>
-          <p class="text-base font-light leading-relaxed text-[#2d6060]">
-            Momenteel studeer ik Toegepaste Informatica aan Thomas More Geel, waar ik mijn vaardigheden
-            in webontwikkeling, software-engineering en IT-oplossingen verder verfijn. Ik ben gepassioneerd
-            door het creëren van innovatieve applicaties en eager om mijn kennis toe te passen in echte projecten.
-          </p>
-        </div>
+        <edu-card years="2024 — heden" name="Thomas More Geel" sub="Bachelor Toegepaste Informatica">
+          Momenteel studeer ik Toegepaste Informatica aan Thomas More Geel, waar ik mijn vaardigheden
+          in webontwikkeling, software-engineering en IT-oplossingen verder verfijn. Ik ben gepassioneerd
+          door het creëren van innovatieve applicaties en eager om mijn kennis toe te passen in echte projecten.
+        </edu-card>
 
       </div>
     </div>
@@ -130,6 +118,7 @@
       <span class="env-seaweed env-seaweed--1 pixel-sprite"></span>
       <span class="env-seaweed env-seaweed--2 pixel-sprite"></span>
       <span class="env-seaweed env-seaweed--3 pixel-sprite"></span>
+      <span class="env-octopus pixel-sprite"></span>
       <span class="env-seabed pixel-sprite"></span>
     </div>
     <div class="env-content max-w-4xl w-full flex flex-col items-center text-center space-y-6">
@@ -160,4 +149,4 @@
   <site-footer></site-footer>
 
 </body>
-</html>
+</html>
