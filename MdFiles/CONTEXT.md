@@ -968,3 +968,13 @@ Dit vervangt wat in "7. Codestructuur" over de Tailwind-CDN en `JS/tailwind-conf
   - **HTML:** `text-[#0f4c5c]` werd `text-primary`, `bg-[#e7f9f9]` werd `bg-page`, `tracking-[.2em]` werd `tracking-eyebrow`, enzovoort. De inline stijlen met kleurcodes (fotokader, toekomstkaart) staan nu als klassen in `style.css`.
   - **JavaScript:** het runner-level, de ontploffing van Mars en het zonnetje lezen hun kleuren uit de tokens.
 - **Wat zichtbaar veranderde:** tekstgroottes en letterafstanden die tussen twee stappen van de schaal lagen, volgen nu de vaste schaal. Een paar teksten zijn 1 à 2 px groter of kleiner, bijvoorbeeld de beschrijving op een projectkaart (13 → 14 px). Verder is de site pixel voor pixel gecontroleerd tegen de vorige versie, op alle pagina's, overdag en 's nachts, op desktop en gsm.
+
+## CV-pagina gelijk met het Canva-CV (2026-12-10)
+
+De CV-pagina (`html/cv.html`) toont nu dezelfde informatie als het CV in Canva (en de PDF `images/CV_ArneVanGorp.pdf`).
+- Rol: "Webdesigner". De introtekst is de tekst van het CV.
+- Contact: website en LinkedIn erbij (LinkedIn-link dezelfde als in de footer).
+- Educatie: de opleiding staat als titel ("Application development", "Mechanical engineering"), de school eronder, met de korte beschrijving uit het CV. `<cv-entry>` kreeg daarvoor een optioneel attribuut `desc` (klasse `.cv-item-desc`).
+- Vaardigheden: JavaScript, C#, Python, Java, React, PHP, Angular (zoals op het CV; HTML & CSS en Rijbewijs B staan er niet meer).
+- De aparte kaart "Talen" is weg. In haar plaats staat de kaart "Hobby's & talen" (`grid-area: hobby`) met twee tussenkopjes: Hobby's (Voetbal, Darts) en Talen (Nederlands: moedertaal, Engels: gevorderd, met `<cv-language>`). De blokjes die het niveau toonden zijn weg: het niveau staat er alleen nog in woorden.
+- Contact staat nu onder de profielkaart met de knop "CV downloaden" (op desktop, tablet en gsm).

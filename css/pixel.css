@@ -427,13 +427,13 @@
 
 :root .cv {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "profile" "edu" "work" "skills" "talen" "contact";
+  grid-template-areas: "profile" "contact" "edu" "work" "skills" "hobby";
 }
 
 @media (min-width: 48em) {
   :root .cv {
     grid-template-columns: calc(var(--spacing) * 65) minmax(0, 1fr);
-    grid-template-areas: "profile edu" "profile work" "profile skills" "profile talen" "profile contact";
+    grid-template-areas: "profile edu" "contact work" "contact skills" "contact hobby";
     align-items: stretch;
   }
 
@@ -442,8 +442,8 @@
 @media (min-width: 64em) {
   :root .cv {
     grid-template-columns: calc(var(--spacing) * 65) minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "profile edu work" "profile skills talen" "profile contact contact";
-    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "profile edu work" "contact skills hobby";
+    grid-template-rows: auto 1fr;
   }
 
 }
@@ -456,9 +456,9 @@
 
 :root .cv-card--skills { grid-area: skills; }
 
-:root .cv-card--talen { grid-area: talen; }
-
 :root .cv-card--contact { grid-area: contact; align-self: start; }
+
+:root .cv-card--hobby { grid-area: hobby; align-self: start; }
 
 :root .cv-profile {
   align-items: center;
@@ -566,7 +566,6 @@
 
 :root .cv-item-date { color: var(--color-accent-text); }
 
-:root .skill-dot { border-radius: 0; }
 
 :root .cv-chips li {
   border-radius: 0;

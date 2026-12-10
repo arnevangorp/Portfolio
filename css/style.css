@@ -44,18 +44,6 @@ body {
 
 .nav-link:hover::after { width: 100%; }
 
-.skill-dot {
-      width: calc(var(--spacing) * 3.5);
-      height: calc(var(--spacing) * 3.5);
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: var(--spacing);
-    }
-
-.skill-dot.filled { background: var(--color-primary); }
-
-.skill-dot.empty { background: var(--color-dot-empty); }
-
 .divider {
       width: calc(var(--spacing) * 8);
       height: calc(var(--spacing) * 0.5);
@@ -1011,10 +999,6 @@ html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s for
 
 .cv-level { font-size: var(--text-xs); }
 
-.cv-dots { grid-column: 1 / -1; display: flex; }
-
-.cv-dots .skill-dot { width: calc(var(--spacing) * 3); height: calc(var(--spacing) * 3); }
-
 .cv-list { display: flex; flex-direction: column; gap: calc(var(--spacing) * 4.4); margin-left: calc(var(--spacing) * 1.2); border-left: var(--line-thin) solid var(--color-border); }
 
 .cv-list li { position: relative; padding-left: calc(var(--spacing) * 5); }
@@ -1033,6 +1017,8 @@ html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s for
 .cv-item-title { font-weight: 600; color: var(--color-primary); }
 
 .cv-item-sub { font-size: var(--text-sm); }
+
+.cv-item-desc { margin-top: calc(var(--spacing) * 1); font-size: var(--text-sm); line-height: 1.6; }
 
 .cv-item-date { margin-top: calc(var(--spacing) * 0.6); font-size: var(--text-xs); font-weight: 600; color: var(--color-accent-text); }
 
@@ -1354,10 +1340,6 @@ html[data-theme="dark"] .cv-item-date { color: var(--color-accent); }
 html[data-theme="dark"] .cv-chips li { background: var(--color-night-raised); color: var(--color-on-dark); }
 
 html[data-theme="dark"] .cv-chips--soft li { background: transparent; border-color: var(--color-secondary); color: var(--color-border); }
-
-html[data-theme="dark"] .skill-dot.filled { background: var(--color-highlight); }
-
-html[data-theme="dark"] .skill-dot.empty { background: var(--color-secondary); }
 
 html[data-theme="dark"] .cv-contact a:focus-visible { outline-color: var(--color-highlight); }
 

@@ -136,11 +136,11 @@ De navigatie (header) en de footer staan op elke pagina.
 - **Kernboodschap:** alles wat een recruiter nodig heeft: opleiding, werk, vaardigheden, talen, en hoe je me bereikt.
 - **Inhoud:**
   - profiel (naam, rol, korte intro) en de knop om het CV te downloaden (`images/CV_ArneVanGorp.pdf`);
-  - contact (telefoon, e-mail, woonplaats);
-  - talen (elke taal met haar niveau);
-  - educatie;
+  - contact (telefoon, e-mail, woonplaats, website, LinkedIn);
+  - educatie (opleiding, school, korte beschrijving);
   - studentenwerk;
-  - vaardigheden en soft skills.
+  - vaardigheden en soft skills;
+  - hobby's en talen (elke taal met haar niveau).
 - **Actie:** mijn CV als pdf downloaden, of me bellen of mailen.
 
 ## 6. Navigatie (header)
