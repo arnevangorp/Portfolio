@@ -1,6 +1,7 @@
 # CONTENT.md — Personal Portfolio
 
 The content plan of my portfolio: what is on the site, for whom, and in which order.
+Every section has a goal, for whom, its core message, its content and the action for the visitor. The order follows what the visitor needs first.
 Update it when the structure changes, not for every text change.
 The texts themselves live in the site: in the HTML pages and, for the projects, in `JS/data/projects.js`.
 
@@ -36,18 +37,21 @@ The navigation (header) and the footer are on every page.
 - **For whom:** every visitor, especially a recruiter seeing the site for the first time.
 - **Core message:** "I am Arne, an IT student who builds web applications from backend to frontend; a satisfied client is what matters most to me."
 - **Content:** name, role (Webdesigner & IT-student), short introduction, profile photo (click to swap with my pixel character), short intro animation.
+- **Action:** go to my projects or my CV (via the menu or the buttons further down); click my photo to see my pixel character.
 
 ### 2.2 Education (Mijn Opleiding)
 - **Goal:** show my educational background.
 - **For whom:** recruiters checking my level and direction.
 - **Core message:** I came from a technical secondary school and chose IT with full conviction.
 - **Content:** two cards, one per school (secondary school and my current bachelor), each with period, school, programme and a short text.
+- **Action:** scroll on to the projects and CV buttons.
 
 ### 2.3 Projects and CV
 - **Goal:** send the visitor on to the proof.
 - **For whom:** visitors who want to see my work.
 - **Core message:** curious? Here is what I made and who I am on paper.
 - **Content:** heading, short text, buttons "Bekijk mijn projecten" and "Bekijk mijn CV".
+- **Action:** open the projects or the CV.
 
 ## 3. Over Mij
 
@@ -55,12 +59,14 @@ The navigation (header) and the footer are on every page.
 - **Goal:** show there is a person behind the code.
 - **For whom:** recruiters and teams checking whether I fit.
 - **Core message:** "Meer dan alleen code": I chose this study out of real interest in websites and web applications.
+- **Action:** read on through the timeline.
 
 ### 3.2 Timeline (Mijn Parcours)
 - **Goal:** show how I got here, in chronological order.
 - **For whom:** recruiters who want to understand my choices.
 - **Core message:** I switched from mechanics to IT because it is my passion, and I know what I want for the future.
 - **Content:** the steps of my studies in chronological order, each with period, title and short text, and a highlighted last step about my future.
+- **Action:** walk through the steps (on a phone with "Vorige" / "Volgende").
 
 ### 3.3 Hobbies (Mijn vrije tijd)
 - **Goal:** show my personality.
@@ -71,6 +77,7 @@ The navigation (header) and the footer are on every page.
   - FC Barcelona;
   - Persoonlijk Leven (gaming);
   - Verzamelen (Pokémon cards), with a link to my Collectr profile.
+- **Action:** discover my hobbies and open my Pokémon collection on Collectr.
 
 ## 4. Projecten
 
@@ -86,6 +93,7 @@ The navigation (header) and the footer are on every page.
   - short description;
   - a few tools and skills;
   - a link to the detail page.
+- **Action:** open a project.
 
 ### 4.2 Project detail
 - **Goal:** show what the project was, for whom, and what I learned.
@@ -99,6 +107,7 @@ The navigation (header) and the footer are on every page.
   - Tools, Hard skills and Soft skills.
 - **Fields per project** (filled in `JS/data/projects.js`): title, year, school project yes/no, group or solo, short description, description, opdrachtgever (client), tools, hard skills, soft skills, image, links (GitHub or live demo, when available).
 - **Current projects:** Royal Chess Federation, Space Explorer, Feest Op Tafel, Kvv Rauw Sport Mol, MathQuest and Bella Cucina Antwerp.
+- **Action:** read about the project, open its GitHub or live demo when there is one, or go back to all projects.
 
 ## 5. CV
 - **Goal:** a complete professional profile in one place.
@@ -111,6 +120,7 @@ The navigation (header) and the footer are on every page.
   - educatie;
   - studentenwerk;
   - vaardigheden and soft skills.
+- **Action:** download my CV as PDF or contact me by phone or e-mail.
 
 ## 6. Navigation (header)
 - **Goal:** every important page within one click.
@@ -119,6 +129,7 @@ The navigation (header) and the footer are on every page.
   - Home, Over Mij, Projecten, CV;
   - day/night button.
 - On a phone the links are in a side menu.
+- **Action:** go to another page or switch between day and night.
 
 ## 7. Footer
 - **Goal:** let visitors find me on social media.
@@ -126,6 +137,7 @@ The navigation (header) and the footer are on every page.
   - name and role (IT-student & Webontwikkelaar);
   - links to Instagram, Facebook, LinkedIn and GitHub;
   - copyright line.
+- **Action:** open one of my social media profiles.
 
 ## 8. 404 page
 - **Goal:** a wrong link is not a dead end.
@@ -133,6 +145,7 @@ The navigation (header) and the footer are on every page.
 - **Content:**
   - "404", a short message and "Terug naar huis";
   - an optional endless level (Level 4-0-4): start, game over, score and "Opnieuw".
+- **Action:** go back home or play the level.
 
 ## 9. Still missing
 
