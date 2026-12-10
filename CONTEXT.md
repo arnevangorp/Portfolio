@@ -798,3 +798,8 @@ Retain this behaviour when refining the environments.
 
 - Every page links the favicon with a **relative path** (`./favicon.…` on the home page, `../favicon.…` in `html/`), so it also works when the site sits in a subfolder (like on Sinners).
 - Besides `favicon.svg` there is now a **`favicon.ico`** (16 to 64 px, for browsers that do not show SVG icons) and an **`apple-touch-icon.png`** (180 px, for phones), both made from the same logo.
+
+## Overscroll colours on phones (2026-12-10)
+
+- When you pull a page past its **top** on a phone, you now see the **header colour** (white by day, `#0e3b47` at night); past the **bottom** you see the **footer colour** (`#0f4c5c` by day, `#06222b` at night), on every page, instead of grass or another page background.
+- How: `html` has the footer colour, and a fixed layer behind the page (`body::before`, `z-index: -1`) has the header colour on the top half of the screen; it is only visible where the page is pulled away at the top. The 404 page has no footer, so there the bottom keeps the page colour. Rules at the end of `css/pixel.css`.

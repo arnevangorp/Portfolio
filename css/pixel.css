@@ -1062,3 +1062,29 @@
 @media (prefers-reduced-motion: reduce) {
   :root:is([data-page="projects"], [data-page="project"], [data-page="cv"]) site-footer::before { animation: none; }
 }
+
+/* ── Overscroll on phones (bounce past the top or bottom of the page) ──
+   Above the page you see the header colour, below it the footer colour,
+   instead of the page background (grass, water, ...).
+   - html gets the footer colour: that is what shows below the page.
+   - body::before is a fixed layer with the header colour on the top half of
+     the screen. z-index -1 puts it behind the body's own background, so it is
+     only visible where the page has been pulled away at the top. */
+html { background-color: var(--c-teal-dark); }
+html[data-theme="dark"] { background-color: var(--n-deep); }
+/* the 404 page has no footer: below it, keep the page colour */
+html[data-page="404"] { background-color: var(--c-bg); }
+html[data-theme="dark"][data-page="404"] { background-color: var(--n-deep); }
+
+body::before {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 50vh;
+  background: var(--c-white);
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-theme="dark"] body::before { background: var(--n-card); }
