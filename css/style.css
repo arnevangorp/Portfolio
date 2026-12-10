@@ -1694,3 +1694,14 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { border-color: var(--n-deep);
 .site-brand .brand-logo--night { display: none; }
 html[data-theme="dark"] .site-brand .brand-logo--day { display: none; }
 html[data-theme="dark"] .site-brand .brand-logo--night { display: block; }
+
+/* Target size: every button and link that stands on its own is at least 24 x 24 px (WCAG 2.5.8) */
+button,
+[role="button"] { min-width: 24px; min-height: 24px; }
+
+.cv-contact a { display: inline-flex; align-items: center; min-height: 24px; }
+
+/* Hobby photos: reserve their width before the (lazy) image loads, so the
+   photo link is never a tiny 18 px box and the layout does not jump */
+.hobby-figure > .tilt-card,
+.hobby-figure > .hobby-link { width: 100%; max-width: 320px; }
