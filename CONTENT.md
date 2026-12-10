@@ -1,296 +1,175 @@
 # CONTENT.md — Personal Portfolio
 
-## 0. Content Overview
-
-The portfolio introduces me as an Applied Computer Science student and showcases my education, skills, projects, personality and interests.
-
-The primary audience consists of recruiters, IT companies and other professional visitors.
-
-Both normal and pixelated modes display the same essential content.
-
-## Sitemap
-
-- Home
-  - Introduction
-  - Education and diplomas
-  - Projects and CV links
-- About Me
-  - Personal introduction
-  - Timeline
-  - Hobbies and interests
-- Projects
-  - Project overview (one list, with the year on every project)
-  - Individual project details
-- CV
-  - Personal information
-  - Education
-  - Work experience
-  - Technical and soft skills
-  - Languages
-  - Contact information
-- 404 Page
-
-The navigation and footer are available throughout the portfolio.
-
-## 1. Home
-
-### 1.1 Introduction
-
-**Goal:** Allow visitors to understand within five seconds who I am and what I do.
-
-**Content:**
-- Name: Arne Van Gorp
-- Webdesigner & IT-student
-- Applied Computer Science student at Thomas More
-- Existing personal introduction
-- Existing profile photograph
-
-**Action:** Explore my projects or view my CV.
-
-**Missing:** Verify whether the existing introduction is still up to date.
-
-### 1.2 Education and Diplomas
-
-**Goal:** Show my educational background and qualifications.
-
-**Content:**
-- Existing diplomas
-- Current education
-- Educational institutions
-- Relevant dates and qualifications
-
-**Action:** View my complete CV.
-
-### 1.3 Projects and CV
-
-**Goal:** Direct visitors towards my professional work and experience.
-
-**Content:**
-- Button: "Bekijk mijn projecten"
-- Button: "Bekijk mijn CV"
-
-**Action:** Navigate to the corresponding page.
-
-## 2. About Me
-
-### 2.1 Timeline
-
-**Goal:** Show my personal and educational development in chronological order.
-
-**Content:**
-- Existing timeline milestones
-- Relevant dates
-- Educational achievements
-- Personal development
-- Future ambitions
-
-**Action:** Select a milestone to discover more information.
-
-**Missing:** Verify whether the existing milestones and future ambitions are still accurate.
-
-### 2.2 Hobbies and Interests
-
-**Goal:** Introduce my personality beyond my professional experience.
-
-**Content:**
-- Football
-- FC Barcelona
-- Pokémon card collecting
-- Other hobbies already present in the portfolio
-
-Each hobby contains an existing description and relevant imagery.
-
-**Action:** Discover my hobbies and visit my Pokémon collection.
-
-**External link:**
-- [Collectr profile](https://app.getcollectr.com/showcase/profile/e0aff7ab-9d86-4f69-a32a-f662d279690c)
-
-## 3. Projects
-
-### 3.1 Project Overview
-
-**Goal:** Demonstrate my technical abilities and practical experience through real projects.
-
-**Content per project:**
-- Project name
-- Year (the year the project was made, shown on the card)
-- Short description
-- Project image or screenshot
-- Technologies used
-
-**Layout:** all projects in one overview, newest year first. Projects are **not split into sections per school year**; the year on each card tells when it was made.
-
-**Action:** Select a project to view more information.
-
-### 3.2 Project Details
-
-**Goal:** Give visitors a better understanding of what I developed and contributed.
-
-**Content per project:**
-- Project title
-- Year
-- Detailed description
-- Opdrachtgever: who gave the assignment (a real client, or the school / a course)
-- Project objective
-- My personal contribution
-- Technologies used
-- Screenshots or demonstrations
-- GitHub repository, if available
-- Live demonstration, if available
-
-**Action:** Explore the project, visit its repository or open its demonstration.
-
-### 3.3 Projects
-
-The texts below are the source for `JS/data/projects.js`. Every project has a **Jaar** (the year it was made); the overview shows that year on the card and lists the projects newest year first.
-
-**Royal Chess Federation** (schoolproject, groepswerk)
-- Jaar: 2026
-- Korte beschrijving: Een schaakprogramma dat leerkrachten helpt om makkelijker schaakles te geven.
-- Beschrijving: In dit programma volgen leerkrachten lessen die ze daarna aan hun leerlingen in de lagere school kunnen geven. Dankzij verschillende moeilijkheidsgraden is het programma ook geschikt voor leerkrachten in de hogere jaren van de lagere school.
-- Opdrachtgever: Onze klant was de Royal Chess Federation zelf, de Belgische schaakfederatie. Met ons programma wil de federatie schaken bekender maken in België.
-- Tools: VS Code, GitHub, Trello, Figma, Neon
-- Hard skills: C#, Angular, CI/CD
-- Soft skills: Samenwerking, Communicatie, Agile / Scrum
-- Afbeelding: `images/projects/chess.webp`
-
-**Space Explorer** (schoolproject, groepswerk)
-- Jaar: 2026
-- Korte beschrijving: Een AR-omgeving in Flutter waarin we informatie over het zonnestelsel geven.
-- Beschrijving: In dit project hebben we een AR-omgeving gemaakt waarin je verschillende planeten van ons zonnestelsel kunt scannen en ermee kunt interageren. Zo leer je op een leuke manier meer over ons zonnestelsel.
-- Opdrachtgever: Dit project maakten we op school voor een vak over AR en Flutter.
-- Tools: Unity, Flutter, GitHub
-- Hard skills: C#, Dart
-- Soft skills: Samenwerking, Communicatie
-- Afbeelding: ontbreekt nog
-
-**Feest Op Tafel** (schoolproject, groepswerk)
-- Jaar: 2026
-- Korte beschrijving: Een online webshop voor het dessertwinkeltje van een leerkracht, gebouwd in PHP.
-- Beschrijving: Als groep bouwden we voor een leerkracht een online webshop. De webshop bevat een productcatalogus, een winkelmandje en betaalfunctionaliteit. Je kunt er ook restjes bestellen en je inschrijven voor workshops.
-- Opdrachtgever: Dit project maakten we op school voor een vak over PHP en MySQL.
-- Tools: PHP, MySQL, GitHub
-- Hard skills: PHP, Authenticatie
-- Soft skills: Samenwerking, Agile / Scrum, Communicatie
-- Afbeelding: `images/projects/Feest.png`
-
-**Kvv Rauw Sport Mol** (schoolproject, groepswerk)
-- Jaar: 2025
-- Korte beschrijving: Voor dit project maakten we een prototype van een aanwezigheidssysteem.
-- Beschrijving: We maakten het prototype in Figma. Voordat we begonnen, tekenden we eerst een klassendiagram en een use-casediagram in StarUML.
-- Opdrachtgever: Dit project maakten we op school, voor de hobby van een van onze leerkrachten.
-- Tools: Figma, StarUML
-- Hard skills: StarUML
-- Soft skills: Samenwerking met klant, Technische documentatie
-- Afbeelding: `images/projects/Mol.png`
-
-**MathQuest** (schoolproject, groepswerk)
-- Jaar: 2025
-- Korte beschrijving: Een bordspel met een fysiek bord, waarbij een Orange Pi als dobbelsteen dient.
-- Beschrijving: In dit project hebben we een bordspel gemaakt met een fysiek bord, waarbij een Orange Pi als dobbelsteen dient. Het spel helpt kinderen om op een leuke en interactieve manier wiskunde te leren. We programmeerden de logica van het spel in Python, met Visual Studio Code als ontwikkelomgeving.
-- Opdrachtgever: Met dit project toonden we wat we in het eerste jaar van de opleiding hebben geleerd. We stelden het voor aan leerkrachten van middelbare scholen, om te laten zien wat we gemaakt hebben en hoe interessant de opleiding kan zijn voor hun leerlingen.
-- Tools: Visual Studio Code, Orange Pi
-- Hard skills: Python
-- Soft skills: Scrum- en sprintsamenwerking, Nauwkeurigheid, Creativiteit
-- Afbeelding: `images/projects/MathQuest.png`
-
-**Bella Cucina Antwerp** (schoolproject, solo)
-- Jaar: 2025
-- Korte beschrijving: Een website voor een fictief Italiaans restaurant in Antwerpen, volledig gebouwd met HTML, CSS en JavaScript.
-- Beschrijving: Voor dit project maakte ik een website voor een Italiaans restaurant in Antwerpen. De website bevat een menukaart, een reservatieformulier en een contactpagina. Met JavaScript voegde ik interactieve elementen toe, zoals een diavoorstelling van gerechten en een dynamische menukaart.
-- Opdrachtgever: Dit project maakte ik op school voor een vak over webdevelopment. Er was geen echte klant: de opdrachtgever was een fictief Italiaans restaurant in het centrum van Antwerpen.
-- Tools: HTML, CSS, JavaScript, VS Code, GitHub, Python
-- Hard skills: Responsive design, Git basics
-- Soft skills: Creativiteit, Zelfstandig werken, Probleemoplossend denken
-- Afbeelding: ontbreekt nog
-
-**Missing:**
-- Verify whether existing project descriptions are up to date.
-- Identify which new projects should be added.
-- Add missing screenshots and project links.
-- Verify my personal contribution to each project.
-
-## 4. CV
-
-**Goal:** Give recruiters a complete overview of my professional profile.
-
-**Content:**
-- Name and professional introduction
-- Contact information
-- Education
-- Diplomas
-- Student work and experience
-- Technical skills
-- Soft skills
-- Languages
-  - Nederlands — Moedertaal
-  - Engels — Goed
-- Existing CV PDF
-
-**Action:** Download my CV or contact me.
-
-**Button:** "CV downloaden"
-
-**CV file:** `images/CV_ArneVanGorp.pdf`
-
-**Missing:** Verify that the CV and its information are up to date.
-
-## 5. Navigation
-
-**Goal:** Allow visitors to quickly access all important information.
-
-**Content:**
-- Home
-- Over Mij
-- Projecten
-- CV
-- Nachtmodus / Dagmodus
-
-**Action:** Navigate between pages or switch between day and night.
-
-## 6. Footer
-
-**Goal:** Make it easy for visitors to find my social profiles and contact information.
-
-**Content:**
-- Instagram
-- Facebook
-- LinkedIn
-- GitHub
-
-**GitHub:** https://github.com/arnevangorp
-
-**Action:** Open the corresponding social media profile.
-
-**Missing:** Verify all existing social media URLs.
-
-## 7. 404 Page
-
-**Goal:** Inform visitors that the requested page does not exist and help them return to the portfolio.
-
-**Content:**
-- 404
-- Short error message
-- "Terug naar huis" button
-
-Runner level content:
-- Level 4-0-4 · eindeloos
-- Game instructions
-- "Start"
-- "Game over", score and best score
-- "Opnieuw"
-- "Terug naar huis"
-
-**Action:** Return to the homepage or optionally play the endless runner level.
-
-
-
-## 9. Content Rules
-
-- Reuse existing verified portfolio content.
-- Do not invent personal information, qualifications or projects.
-- Do not invent project links or technologies.
-- Clearly identify missing content.
-- Keep descriptions concise and professional.
-- All visual and implementation requirements are defined in CONTEXT.md.
-- Always follow AGENTS.md.
+The content plan of my portfolio: what is on the site, for whom, and in which order.
+Update it when the structure changes, not for every text change.
+The texts themselves live in the site: in the HTML pages and, for the projects, in `JS/data/projects.js`.
+
+## 0. Overview
+
+**Who I am:** Arne Van Gorp, Applied Computer Science student (Application Development) at Thomas More Geel, webdesigner and IT student.
+
+**Audience:**
+- **Main:** recruiters and IT companies looking for a student, intern or junior web developer.
+- **Also:** teachers, and clients who want a website.
+
+**Core message of the whole site:** I build complete web experiences, from backend logic to a well-finished frontend. I work well in a team for real clients, and I am more than code: football, FC Barcelona, games and Pokémon cards are part of who I am.
+
+**Form:** one pixel-art version of the site with a day theme (land and sea) and a night theme (space). Both show the same content.
+
+## 1. Sitemap and order
+
+| # | Page | File | Why it is in this place |
+|---|------|------|-------------------------|
+| 1 | Home | `index.html` | First impression: who I am and what I do within 5 seconds, then my education, and two buttons straight to the proof (projects and CV). |
+| 2 | Over Mij | `html/about.html` | After "what I do" comes "who I am": how I got here (timeline) and my hobbies. It gives the projects and CV a person behind them. |
+| 3 | Projecten | `html/projects.html` | The proof of my skills. Comes after Over Mij so the visitor already knows who made them. |
+| 3a | Project detail | `html/project.html?p=<id>` | One project in depth, opened from the overview. Not in the menu. |
+| 4 | CV | `html/cv.html` | Last in the menu: everything in one place for a recruiter who is ready to decide, with a PDF to download. |
+| — | 404 | `html/404.html` | Catches wrong links and sends the visitor back home (with a small game). |
+
+The navigation (header) and the footer are on every page.
+
+## 2. Home
+
+### 2.1 Introduction (hero)
+- **Goal:** the visitor knows within 5 seconds who I am and what I do.
+- **For whom:** every visitor, especially a recruiter seeing the site for the first time.
+- **Core message:** "I am Arne, an IT student who builds web applications from backend to frontend; a satisfied client is what matters most to me."
+- **Content:** name, role (Webdesigner & IT-student), short introduction, profile photo (click to swap with my pixel character), short intro animation.
+
+### 2.2 Education (Mijn Opleiding)
+- **Goal:** show my educational background.
+- **For whom:** recruiters checking my level and direction.
+- **Core message:** I came from a technical secondary school and chose IT with full conviction.
+- **Content:** two cards, one per school (secondary school and my current bachelor), each with period, school, programme and a short text.
+
+### 2.3 Projects and CV
+- **Goal:** send the visitor on to the proof.
+- **For whom:** visitors who want to see my work.
+- **Core message:** curious? Here is what I made and who I am on paper.
+- **Content:** heading, short text, buttons "Bekijk mijn projecten" and "Bekijk mijn CV".
+
+## 3. Over Mij
+
+### 3.1 Introduction
+- **Goal:** show there is a person behind the code.
+- **For whom:** recruiters and teams checking whether I fit.
+- **Core message:** "Meer dan alleen code": I chose this study out of real interest in websites and web applications.
+
+### 3.2 Timeline (Mijn Parcours)
+- **Goal:** show how I got here, in chronological order.
+- **For whom:** recruiters who want to understand my choices.
+- **Core message:** I switched from mechanics to IT because it is my passion, and I know what I want for the future.
+- **Content:** the steps of my studies in chronological order, each with period, title and short text, and a highlighted last step about my future.
+
+### 3.3 Hobbies (Mijn vrije tijd)
+- **Goal:** show my personality.
+- **For whom:** everyone; for a team it is a reason to get to know me.
+- **Core message:** I am sporty, loyal to my club and creative.
+- **Content:** four bands, each with a photo and a short text:
+  - Voetbal;
+  - FC Barcelona;
+  - Persoonlijk Leven (gaming);
+  - Verzamelen (Pokémon cards), with a link to my Collectr profile.
+
+## 4. Projecten
+
+### 4.1 Overview
+- **Goal:** prove my technical skills with real projects.
+- **For whom:** recruiters and IT companies.
+- **Core message:** I have already worked in teams on real assignments, some with a real client, with many different technologies.
+- **Content:** one grid with all projects, newest year first (not split per school year). Per project card:
+  - image;
+  - year;
+  - badges (Schoolproject, Groepswerk or Solo);
+  - title;
+  - short description;
+  - a few tools and skills;
+  - a link to the detail page.
+
+### 4.2 Project detail
+- **Goal:** show what the project was, for whom, and what I learned.
+- **For whom:** a recruiter who wants to dig deeper into one project.
+- **Core message:** this is the assignment, the client, the tools and the skills behind it.
+- **Content:**
+  - a "← Alle projecten" link back to the overview;
+  - image, badges, year, title and short description;
+  - a short dialogue with my pixel character about the project;
+  - Opdrachtgever and Over het project;
+  - Tools, Hard skills and Soft skills.
+- **Fields per project** (filled in `JS/data/projects.js`): title, year, school project yes/no, group or solo, short description, description, opdrachtgever (client), tools, hard skills, soft skills, image, links (GitHub or live demo, when available).
+- **Current projects:** Royal Chess Federation, Space Explorer, Feest Op Tafel, Kvv Rauw Sport Mol, MathQuest and Bella Cucina Antwerp.
+
+## 5. CV
+- **Goal:** a complete professional profile in one place.
+- **For whom:** recruiters who want to decide or contact me.
+- **Core message:** everything a recruiter needs: education, work, skills, languages and how to reach me.
+- **Content:**
+  - profile (name, role, short intro) and the "CV downloaden" button (`images/CV_ArneVanGorp.pdf`);
+  - contact (phone, e-mail, place);
+  - talen (each language with its level);
+  - educatie;
+  - studentenwerk;
+  - vaardigheden and soft skills.
+
+## 6. Navigation (header)
+- **Goal:** every important page within one click.
+- **Content:**
+  - logo and name (link to Home);
+  - Home, Over Mij, Projecten, CV;
+  - day/night button.
+- On a phone the links are in a side menu.
+
+## 7. Footer
+- **Goal:** let visitors find me on social media.
+- **Content:**
+  - name and role (IT-student & Webontwikkelaar);
+  - links to Instagram, Facebook, LinkedIn and GitHub;
+  - copyright line.
+
+## 8. 404 page
+- **Goal:** a wrong link is not a dead end.
+- **Core message:** this page does not exist, but you can go back home or play.
+- **Content:**
+  - "404", a short message and "Terug naar huis";
+  - an optional endless level (Level 4-0-4): start, game over, score and "Opnieuw".
+
+## 9. Still missing
+
+| What | Where | From whom |
+|------|-------|-----------|
+| Image or screenshot of Space Explorer | Projecten | Me / my project group |
+| Image or screenshot of Bella Cucina Antwerp | Projecten | Me (solo project) |
+| GitHub links and live demos per project (where they exist) | Project detail | Me / project groups |
+| My own contribution per group project | Project detail | Me |
+| Check: introduction text, timeline and future step still correct | Home, Over Mij | Me |
+| Fix: start year of Vito Hoogstraten is 2017 on Home but 2018 on Over Mij and the CV | Home, Over Mij, CV | Me |
+| Check: social media URLs and the year in the footer copyright (now 2025) | Footer | Me |
+| Check: CV PDF matches the CV page | CV | Me |
+
+## 10. Sources
+
+Images and texts that I did not make myself, and where they come from.
+
+| What | Where on the site | Source |
+|------|-------------------|--------|
+| Font **Roboto** | Body text | Google Fonts, SIL Open Font License (files in `fonts/roboto/`, licence in `OFL.txt`) |
+| Font **Pixelify Sans** | Titles, navigation, buttons | Google Fonts, SIL Open Font License |
+| Logo of the **Royal Belgian Chess Federation** (KBSB / FRBE / KSB) | Project image `images/projects/chess.webp` | The federation (our client); used to show the project |
+| Logo of **Feest Op Tafel** | Project image `images/projects/Feest.png` | The shop of our teacher (the client) |
+| Logo of **KVV Rauw Sport Mol** | Project image `images/projects/Mol.png` | The football club; used to show the project |
+| **MathQuest** image | `images/projects/MathQuest.png` | Arne Van Gorp (our project) |
+| **FC Barcelona** crest (on my shirt in the photo) | Hobby photo `images/general/barca.webp` | Crest: trademark of FC Barcelona. Photo: Arne Van Gorp |
+| **Pokémon card Aegislash** | Hobby photo `images/general/aegislash.webp` | Card artwork © Nintendo / Creatures / GAME FREAK / The Pokémon Company. Photo: Arne Van Gorp |
+| Other photos (`me.webp`, `sport.webp`, `fun.webp`) | Home, Over Mij | Arne Van Gorp |
+| Social media icons (Instagram, Facebook, LinkedIn, GitHub) | Footer | Brand logos (trademarks) of those companies, as SVG in `JS/components/site-footer.js` |
+| Icons on the CV (phone, mail, place, download) | CV | Heroicons (MIT licence) |
+| Pixel art: character, astronaut, ball, goal, scenery, planets, octopus, level tiles (`images/pixel/`) | Whole site | Arne Van Gorp, made with the help of AI (Claude) |
+| Logo "AVG" (`favicon.svg`, `images/general/logo*.png`) | Header, browser tab | Arne Van Gorp |
+| Collectr | Link at Verzamelen | External site, my own collection profile |
+| All texts | Whole site | Arne Van Gorp |
+
+## 11. Content rules
+- Only use content that is true and verified; do not invent personal information, qualifications, projects, links or technologies.
+- Mark missing content in §9 instead of filling it with placeholder text.
+- Add every external image or text to §10, with its source.
