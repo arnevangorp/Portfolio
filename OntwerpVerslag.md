@@ -31,6 +31,10 @@ De hele site is een pixelwereld: land, zee en ruimte. Mijn eigen pixelpersonage 
 ### B. Professioneel voetbal
 Deze richting was professioneler, maar minder van mij. Ze ging alleen over voetbal, zonder pixelstijl. Er liepen geanimeerde gouden lijnen over het scherm, en de pagina moest aanvoelen als hout. Hout is een materiaal waar ik graag dingen mee maak.
 
+![Richting B: het ontwerp van de professionele voetbalversie](images/verslag/2ndDesign.png)
+
+*Het ontwerp van richting B. De header staat wat vreemd midden in het beeld: hij is sticky (hij blijft bovenaan staan als je scrolt), en dit is een screenshot van de volledige pagina. Daardoor is hij vastgelegd op de plek waar hij stond tijdens het scrollen.*
+
 ### C. Gewone site met een pixelmodus
 Een gewone ("real life") versie van mijn portfolio, met een knop om naar een pixelmodus te wisselen. Elke modus had ook nog een dag- en een nachtversie.
 
