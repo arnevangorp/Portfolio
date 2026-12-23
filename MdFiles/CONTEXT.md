@@ -722,19 +722,17 @@ pas dan de technische referentie hier aan, zodat ze overeenkomt met wat echt geb
 
 ## Sprite sheet van het pixelpersonage
 
-`images/pixel/character.png` — 26 frames van 56 x 96 px, in deze volgorde:
+`images/pixel/character.png` (dag) en `images/pixel/astronaut.png` (nacht) — elk 43 frames van 72 x 96 px, in dezelfde volgorde:
 
 | Frames | Animatie | Gebruikt in |
 |--------|----------|-------------|
-| 0–1 | In rust (vooraanzicht, handen in de zakken) | Intro op Home, profielfoto, tijdlijn op Over Mij, spelersprofiel op het CV, projectpagina |
-| 2–7 | Rennen (zijaanzicht, naar rechts) | Intro op Home, tijdlijn op Over Mij, 404-runner (frames 4 en 6 worden ook in de lucht gebruikt) |
-| 8 | Staan (zijaanzicht) / zich omdraaien | Intro op Home |
-| 9 | Staan (achteraanzicht) / zich omdraaien | Intro op Home |
-| 10–11 | Voetbalschot (aanloop, trap) | Intro op Home |
-| 12–15 | Wandelen (zijaanzicht, naar rechts) | Beschikbaar voor de vernieuwde horizontale tijdlijn |
-| 16–17 | Dialoog (vooraanzicht, praten) | Dialoog op de projectpagina |
-| 18–21 | Naar de kijker toe wandelen (vooraanzicht) | Beschikbaar |
-| 22–25 | Van de kijker weg wandelen (achteraanzicht) | Beschikbaar |
+| 0–7 | In rust (vooraanzicht, ademen en knipperen); de astronaut zweeft | Intro op Home, profielfoto, tijdlijn op Over Mij, spelersprofiel op het CV, projectpagina, startscherm van de 404-runner |
+| 8–15 | Rennen (zijaanzicht, naar rechts) | Intro op Home (dag), tijdlijn op Over Mij, 404-runner |
+| 16–23 | Dag: wandelen (zijaanzicht, naar rechts). Nacht: maansprong | Intro op Home |
+| 24–27 | Springen (door de knieën, omhoog, hoogste punt, vallen) | Tijdlijn op Over Mij, 404-runner |
+| 28–31 | Zich omdraaien (zij, driekwart voor, driekwart achter, achter) | Intro op Home; frame 29 ook op de tijdlijn |
+| 32–36 | Voetbalschot (2x uithalen, trap, doorzwaaien, herstellen) | Intro op Home |
+| 37–42 | Dialoog (vooraanzicht, praten) | Dialoog op de projectpagina |
 
 Ook beschikbaar:
 - `ball.png`: 3 rollende frames, 10 x 10 px;
@@ -978,3 +976,20 @@ De CV-pagina (`html/cv.html`) toont nu dezelfde informatie als het CV in Canva (
 - Vaardigheden: JavaScript, C#, Python, Java, React, PHP, Angular (zoals op het CV; HTML & CSS en Rijbewijs B staan er niet meer).
 - De aparte kaart "Talen" is weg. In haar plaats staat de kaart "Hobby's & talen" (`grid-area: hobby`) met twee tussenkopjes: Hobby's (Voetbal, Darts) en Talen (Nederlands: moedertaal, Engels: gevorderd, met `<cv-language>`). De blokjes die het niveau toonden zijn weg: het niveau staat er alleen nog in woorden.
 - Contact staat nu onder de profielkaart met de knop "CV downloaden" (op desktop, tablet en gsm).
+
+## Nieuwe sprites voor het personage en de astronaut (2026-12-23)
+
+Het personage en de astronaut zijn volledig opnieuw getekend, met een nieuwer AI-model. De stijl is geïnspireerd op de trainers uit Pokémon Black en White; het personage is een eigen ontwerp. De volgorde van de frames staat in de tabel in "9. Bestaande assets en technische referenties".
+
+- **Vloeiendere animaties:** rennen heeft 8 frames (was 6), in rust 8 (was 2), het voetbalschot 5 (was 2) en praten 6 (was 2). Springen en zich omdraaien hebben nu eigen frames.
+- **De voeten volgen de grond:** het frame bij het rennen hangt af van de afgelegde afstand, niet van de tijd. Zo schuift hij niet over het gras.
+- **De astronaut staat 's nachts overal** waar het personage staat (vroeger alleen op Home): ook op de tijdlijn, het CV, in de dialoog en in de 404-runner. Wissel je van thema, dan wisselt hij van pak. Zijn pak gebruikt grijsblauwe tinten naast het palet; die zijn goedgekeurd.
+- **Eén component in de CSS:** `.pixel-char` in `css/style.css`, met `--s` voor de schaal, `is-idle` en `is-talking` voor de animaties en `is-loaded` om de sheet te laden. Alle maten zijn een veelvoud van `--spacing`. Dit vervangt de aparte regels voor de profielfoto, de tijdlijn, het CV en de dialoog.
+- **De site wordt er niet trager van:**
+  - alleen de sheet van het huidige thema wordt geladen, en pas als het personage nodig is;
+  - de sheets zijn PNG's met een klein palet;
+  - de animaties op het CV en in de dialoog stoppen nu ook buiten beeld (`JS/pages/env-pause.js`, met `data-env`);
+  - de dialoog gebruikt CSS-animaties in plaats van een timer in JavaScript.
+- **`?v=2` achter de bestandsnaam** zorgt dat een browser die de oude sheet nog bewaart, de nieuwe ophaalt. Verandert de indeling van de sheet nog eens, verhoog dan dit nummer in `css/style.css`, `JS/pages/hero-intro.js` en `JS/pages/runner.js`.
+- Op het startscherm van de 404-runner stond het personage buiten beeld (het werd geplaatst voor de hoogte van het level bekend was). Dat is opgelost.
+- Het kader op het CV is iets hoger (56 in plaats van 53 keer `--spacing`), zodat de astronaut kan zweven zonder de rand te raken.

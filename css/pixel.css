@@ -479,13 +479,14 @@
 
 :root .cv-name { font-size: var(--text-2xl); font-weight: 700; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-primary); }
 
-/* Idle sprite: only downloaded in the pixel look */
+/* The pixel character (.pixel-char in style.css), shown at 2x */
 :root .cv-sprite {
+  --s: 2;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   width: calc(var(--spacing) * 40);
-  height: calc(var(--spacing) * 53);
+  height: calc(var(--spacing) * 56);            /* room to float at night */
   margin-bottom: var(--spacing);
   border: var(--line-pixel) solid var(--color-outline);
   position: relative;
@@ -504,21 +505,7 @@
   image-rendering: pixelated;
 }
 
-:root .cv-sprite span { position: relative; z-index: 1; }
-
-:root .cv-sprite span {
-  width: calc(var(--spacing) * 28);
-  height: calc(var(--spacing) * 48);
-  margin-bottom: calc(var(--spacing) * 1.5);
-  background: url('../images/pixel/character.png') 0 0 / calc(var(--spacing) * 728) calc(var(--spacing) * 48) no-repeat;
-  image-rendering: pixelated;
-  animation: cv-idle 1.2s steps(1) infinite;
-}
-
-@keyframes cv-idle {
-  0%   { background-position: 0 0; }
-  50%  { background-position: calc(var(--spacing) * -28) 0; }
-}
+:root .cv-sprite .pixel-char { position: relative; z-index: 1; margin-bottom: calc(var(--spacing) * 1.5); }
 
 :root .cv-download {
   align-self: stretch;
@@ -577,11 +564,6 @@
 :root .cv-chips--soft li { background: var(--color-surface); }
 
 :root .cv-contact { flex-direction: row; flex-wrap: wrap; gap: calc(var(--spacing) * 5) calc(var(--spacing) * 6); }   /* row gap: the 44 px click zones do not overlap */
-
-@media (prefers-reduced-motion: reduce) {
-  :root .cv-sprite span { animation: none; }
-
-}
 
 /* ═════════════════════════════════════════════════════════════
    ABOUT · TIMELINE in the pixel look — a horizontal level path

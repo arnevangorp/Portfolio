@@ -55,12 +55,19 @@ Een gewone ("real life") versie van mijn portfolio, met een knop om naar een pix
 ### Sprites die echt op mij lijken
 In het begin maakte de AI de sprites heel blokkerig, waardoor het niet aanvoelde alsof ik het was. Ze gebruikte ook eerst de verkeerde referentie: de sprites van het algemene landschap in Pokémon Black en White, in plaats van de personages. Ik heb blijven bijsturen tot het personage op mij leek.
 
-![Voor (links, eerste versie) en na (rechts, nu)](images/verslag/sprites-voor-na.png)
+![Voor (links, eerste versie) en na (rechts, 30 november)](images/verslag/sprites-voor-na.png)
 
-*Links de eerste versie (27 november), rechts de versie van nu. Alle tussenversies staan in `images/verslag/oude-sprites/`.*
+*Links de eerste versie (27 november), rechts de versie van 30 november. Alle tussenversies staan in `images/verslag/oude-sprites/`.*
 
 ### Animaties met referentiebeelden
 De animaties van de sprites waren het tweede punt waar de AI tekortschoot. AI kan op dit moment nog niet sterk animaties maken van sprites. Daarom heb ik in de chat referentiebeelden en gifs toegevoegd, om de animaties zo goed mogelijk te krijgen.
+
+### De sprites opnieuw gemaakt met een nieuwer model
+Later kwam er een nieuwer AI-model uit (Claude Opus 5.6). Daarom heb ik mijn eigen personage opnieuw laten maken, met een referentiebeeld van de trainers uit Pokémon Black en White voor de stijl. Ik vroeg eerst een voorbeeld, en pas toen ik dat goed vond, kwamen de nieuwe sprites op de site. Vooral het lopen is vloeiender: 8 beelden in plaats van 6. De astronaut van het nachtthema heeft nu een echt ruimtepak, en je ziet hem 's nachts op elke pagina waar mijn personage staat.
+
+![Voor (links) en na (rechts): boven mijn personage, onder de astronaut](images/verslag/sprites-nieuw-model.png)
+
+*Links de sprites van voor het nieuwe model, rechts de sprites van nu (23 december). Boven het dagthema, onder het nachtthema.*
 
 ### Een leesbaar lettertype
 In het begin stond alles in hetzelfde blokkerige pixellettertype als de titels, waardoor de gewone tekst moeilijk leesbaar was. Dat merkte ik vooral toen klasgenoten met dyslexie de site probeerden te lezen. Daarom gebruik ik nu Roboto voor de lopende tekst. Het pixellettertype (Pixelify Sans) blijft voor de titels, de navigatie en de knoppen.
@@ -85,7 +92,7 @@ Deze keuze had niet direct met AI te maken. Mijn portfolio had eerst een gewone 
 
 | Tool | Waarvoor |
 |---|---|
-| Claude (Anthropic), onder meer Claude Opus 5.5 | richtingen verkennen, code schrijven en verbeteren, de pixel-sprites maken, de documentatie (CONTENT.md, AGENTS.md) |
+| Claude (Anthropic), onder meer Claude Opus 5.5 en 5.6 | richtingen verkennen, code schrijven en verbeteren, de pixel-sprites maken, de documentatie (CONTENT.md, AGENTS.md) |
 | Visual Studio Code | code schrijven |
 | Git en GitHub | versiebeheer en de repository |
 | Tailwind CSS v4 | layout en het design system (tokens in `css/tokens.css`) |

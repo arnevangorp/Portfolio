@@ -22,14 +22,15 @@
   const nextBtn = timeline.querySelector('[data-tl-next]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const SHEET = new URL('../../images/pixel/character.png', document.currentScript.src).href;
-  const FRAME_W = 56, FRAME_H = 96;
-  const RUN = [2, 3, 4, 5, 6, 7];          // side run (faces right; mirrored for left)
-  const JUMP_FRAME = 4;                    // mid-stride run frame, used in the air
-  const SPEED = 420;                       // px per second (3x the old walk)
-  const STEP_MS = 90;                      // time per animation frame while moving
+  const FRAME_W = 72, FRAME_H = 96;
+  const RUN = [8, 9, 10, 11, 12, 13, 14, 15];   // side run (faces right; mirrored for left)
+  const TURN = 29;                         // three-quarter view, between idle and running
+  const CROUCH = 24, RISE = 25, PEAK = 26, FALL = 27;
+  const SPEED = 420;                       // px per second
+  const STEP_PX = 24;                      // ground covered per run frame: the feet follow the speed
+  const TURN_MS = 60, CROUCH_MS = 60;
   const JUMP_UP_MS = 170, JUMP_DOWN_MS = 190;
-  const HEAD_TOP = 4;                      // empty rows above the hair in the sprite
+  const HEAD_TOP = 2;                      // empty rows above the hair in the sprite
 
   let current = 0;
   let x = 0, y = 0;
@@ -109,34 +110,38 @@
       const t = Math.min(1, (now - start) / duration);
       x = fromX + (tx - fromX) * t;
       y = fromY + (ty - fromY) * t;
-      showFrame(frames[Math.floor((now - start) / STEP_MS) % frames.length]);
+      const run = frames[Math.floor((dist * t) / STEP_PX) % frames.length];
+      showFrame(now - start < TURN_MS || t === 1 ? TURN : run);
       place();
       if (t < 1) requestAnimationFrame(tick); else done();
     }
     requestAnimationFrame(tick);
   }
 
-  // Jump straight up against block i, then land.
+  // Crouch, jump straight up against block i, then land.
   function jump(id, i, done) {
     const ground = y;
     const peak = ground - jumpHeight(i);
     const start = performance.now();
     let hit = false;
     walker.classList.remove('is-idle');
-    showFrame(JUMP_FRAME);
+    showFrame(CROUCH);
     function tick(now) {
       if (id !== walkId) return;
-      const t = now - start;
+      const t = now - start - CROUCH_MS;
+      if (t < 0) { requestAnimationFrame(tick); return; }
       if (t < JUMP_UP_MS) {
         const k = t / JUMP_UP_MS;
+        showFrame(k < 0.6 ? RISE : PEAK);
         y = ground - (ground - peak) * (1 - (1 - k) * (1 - k));          // ease out
       } else {
         if (!hit) { hit = true; reveal(i, true); }                         // head hits the block
         const k = Math.min(1, (t - JUMP_UP_MS) / JUMP_DOWN_MS);
+        showFrame(k < 0.3 ? PEAK : k < 1 ? FALL : CROUCH);
         y = peak + (ground - peak) * k * k;                                // ease in
       }
       place();
-      if (t < JUMP_UP_MS + JUMP_DOWN_MS) requestAnimationFrame(tick);
+      if (t < JUMP_UP_MS + JUMP_DOWN_MS + CROUCH_MS) requestAnimationFrame(tick);
       else { y = ground; done(); }
     }
     requestAnimationFrame(tick);
@@ -179,7 +184,7 @@
     started = true;
     steps.forEach((s, i) => s.style.setProperty('--col', i));
     track.classList.add('is-live');
-    walker.style.backgroundImage = `url("${SHEET}")`;
+    walker.classList.add('is-loaded');
     snap();
     markCurrent(current);
   }

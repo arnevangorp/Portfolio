@@ -1,6 +1,6 @@
 /*
- * Home + About: pause the looping scenery animations (fish, bubbles, stars …)
- * while that part of the page is off screen.
+ * Pause the looping animations of a part marked with data-env (fish, bubbles,
+ * stars, the pixel character …) while that part of the page is off screen.
  */
 (function () {
   const parts = document.querySelectorAll('[data-env]');

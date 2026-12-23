@@ -6,9 +6,6 @@
  */
 (function () {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const SHEET = new URL('../../images/pixel/character.png', document.currentScript.src).href;
-  const TALK = [16, 17];
-  const IDLE = [0, 1];
   const TYPE_MS = 28;
 
   function listNL(items) {
@@ -37,26 +34,19 @@
     const nextBtn = scene.querySelector('.dialogue-next');
     const charEl = scene.querySelector('.cutscene-char');
     const lines = buildLines(p);
-    let index = 0, typing = false, typeTimer = null, animTimer = null;
+    let index = 0, typing = false, typeTimer = null;
 
-
-    function animate(frames, ms) {
-      clearInterval(animTimer);
-      let i = 0;
-      const show = () => {
-        const w = charEl.offsetWidth || 56;     // frame width follows the displayed size
-        charEl.style.backgroundPosition = `${-frames[i % frames.length] * w}px 0`;
-        i++;
-      };
-      show();
-      if (!reduceMotion.matches) animTimer = setInterval(show, ms);
+    // Talking or idle: both loops are CSS animations (.pixel-char in css/style.css)
+    function setTalking(on) {
+      charEl.classList.toggle('is-talking', on);
+      charEl.classList.toggle('is-idle', !on);
     }
 
     function finishTyping() {
       clearInterval(typeTimer);
       typing = false;
       visual.textContent = lines[index];
-      animate(IDLE, 650);
+      setTalking(false);
     }
 
     function showLine(n) {
@@ -68,11 +58,11 @@
       nextBtn.setAttribute('aria-label', last ? 'Dialoog opnieuw starten' : 'Volgende zin');
       live.textContent = text;
       clearInterval(typeTimer);
-      if (reduceMotion.matches) { visual.textContent = text; typing = false; animate(IDLE, 650); return; }
+      if (reduceMotion.matches) { visual.textContent = text; typing = false; setTalking(false); return; }
       typing = true;
       let shown = 0;
       visual.textContent = '';
-      animate(TALK, 160);
+      setTalking(true);
       typeTimer = setInterval(() => {
         shown++;
         visual.textContent = text.slice(0, shown);
@@ -100,11 +90,11 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.textContent = open ? 'Verberg de dialoog' : 'Bekijk de dialoog';
       if (open) {
-        charEl.style.backgroundImage = `url("${SHEET}")`;
+        charEl.classList.add('is-loaded');
         showLine(0);
         box.focus({ preventScroll: true });
       } else {
-        clearInterval(typeTimer); clearInterval(animTimer); typing = false;
+        clearInterval(typeTimer); typing = false;
       }
     });
   }

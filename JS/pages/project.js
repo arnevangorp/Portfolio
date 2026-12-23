@@ -74,8 +74,8 @@
           <p class="cutscene-option__text">Liever een verhaaltje? Laat mijn pixelpersonage dit project voorstellen.</p>
           <button type="button" class="dialogue-next cutscene-toggle" data-cutscene-toggle aria-expanded="false" aria-controls="project-cutscene">Bekijk de dialoog</button>
         </div>
-        <div class="cutscene" id="project-cutscene" hidden>
-          <span class="cutscene-char pixel-sprite" aria-hidden="true"></span>
+        <div class="cutscene" id="project-cutscene" data-env hidden>
+          <span class="cutscene-char pixel-sprite pixel-char" aria-hidden="true"></span>
           <div class="dialogue" tabindex="0">
             <p class="dialogue-text">
               <span class="dialogue-visual" aria-hidden="true"></span>

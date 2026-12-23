@@ -338,6 +338,52 @@ body.nav-open { overflow: hidden; }
   image-rendering: pixelated;   /* keep sprite edges sharp when scaled */
 }
 
+/* The pixel character: Arne by day, an astronaut at night. Both sheets hold the
+   same 43 frames of 72 x 96 px (see CONTEXT.md); --s is the scale.
+   `is-loaded` is set when the character is needed, so only the sheet of the
+   current theme is downloaded, and only then. */
+.pixel-char {
+  --char-w: calc(var(--spacing) * 18 * var(--s, 1));
+  width: var(--char-w);
+  height: calc(var(--spacing) * 24 * var(--s, 1));
+  background-size: auto 100%;
+}
+
+.pixel-char.is-loaded { background-image: url('../images/pixel/character.png?v=2'); }
+
+html[data-theme="dark"] .pixel-char.is-loaded { background-image: url('../images/pixel/astronaut.png?v=2'); }
+
+/* No gravity at night: he also floats up and down */
+html[data-theme="dark"] .pixel-char { --char-float: charFloat .96s steps(4) infinite alternate; }
+
+.pixel-char.is-idle { animation: charIdle 1.92s steps(8) infinite, var(--char-float, none); }
+
+.pixel-char.is-talking { animation: charTalk .78s steps(6) infinite, var(--char-float, none); }
+
+.pixel-char.is-offscreen,
+.is-offscreen .pixel-char,
+.env-offscreen .pixel-char { animation-play-state: paused; }
+
+@keyframes charIdle {
+  from { background-position: 0 0; }
+  to   { background-position: calc(var(--char-w) * -8) 0; }
+}
+
+@keyframes charTalk {
+  from { background-position: calc(var(--char-w) * -37) 0; }
+  to   { background-position: calc(var(--char-w) * -43) 0; }
+}
+
+@keyframes charFloat {
+  from { translate: 0 calc(var(--spacing) * -1 * var(--s, 1)); }
+  to   { translate: 0 calc(var(--spacing) * -2 * var(--s, 1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-char { animation: none !important; }
+
+}
+
 /* Profile photo button */
 .hero-avatar {
   --s: 3;                        /* sprite scale, set by JS */
@@ -377,21 +423,7 @@ body.nav-open { overflow: hidden; }
 
 .hero-avatar.is-pixel .hero-avatar__photo { visibility: hidden; }
 
-.hero-avatar__sprite {
-  width: calc(calc(var(--spacing) * 14) * var(--s));
-  height: calc(calc(var(--spacing) * 24) * var(--s));
-  margin-bottom: calc(calc(var(--spacing) * 1.5) * var(--s));
-  background-size: calc(calc(var(--spacing) * 364) * var(--s)) calc(calc(var(--spacing) * 24) * var(--s));  /* 26 frames x 56px */
-}
-
-.hero-avatar.is-pixel .hero-avatar__sprite { animation: spriteIdle 1.3s steps(2) infinite; }
-
-.hero-avatar.is-offscreen .hero-avatar__sprite { animation-play-state: paused; }
-
-@keyframes spriteIdle {
-  from { background-position: 0 0; }
-  to   { background-position: calc(calc(var(--spacing) * -28) * var(--s)) 0; }
-}
+.hero-avatar__sprite { margin-bottom: calc(calc(var(--spacing) * 1.5) * var(--s)); }
 
 /* Intro: hide the photo before paint. Fail-safe shows it again if JS never runs. */
 html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s forwards; }
@@ -431,8 +463,6 @@ html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s for
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-avatar.is-pixel .hero-avatar__sprite { animation: none; }
-
   .hero-intro__goal.is-floating { animation: none; }
 
 }
@@ -661,18 +691,9 @@ html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s for
   left: 0;
   top: 0;
   z-index: 20;
-  width: calc(var(--spacing) * 14);
-  height: calc(var(--spacing) * 24);
-  background-size: calc(var(--spacing) * 364) calc(var(--spacing) * 24);          /* 26 frames x 56px, shown at 1x */
   pointer-events: none;
   will-change: transform;
 }
-
-.timeline-walker.is-idle { animation: walkerIdle 1.3s steps(2) infinite; }
-
-.timeline-walker.is-offscreen { animation-play-state: paused; }
-
-@keyframes walkerIdle { to { background-position: calc(var(--spacing) * -28) 0; } }
 
 .timeline-step { cursor: pointer; }
 
@@ -799,7 +820,6 @@ html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s for
 .hobbies.env-offscreen .hobby-stars { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  .timeline-walker.is-idle,
   .hobby-stars { animation: none !important; }
 
 }
@@ -821,15 +841,10 @@ html.intro-pending .hero-avatar { opacity: 0; animation: introFailsafe 0s 9s for
 
 .project-card:focus-visible { outline: var(--line-pixel) solid var(--color-primary); outline-offset: var(--line-pixel); }
 
-.cutscene-char {
-  flex-shrink: 0;
-  width: calc(var(--spacing) * 14);
-  height: calc(var(--spacing) * 24);
-  background-size: calc(var(--spacing) * 364) calc(var(--spacing) * 24);
-}
+.cutscene-char { flex-shrink: 0; }
 
 @media (min-width: 30em) {
-  .cutscene-char { width: calc(var(--spacing) * 28); height: calc(var(--spacing) * 48); background-size: calc(var(--spacing) * 728) calc(var(--spacing) * 48); }
+  .cutscene-char { --s: 2; }
 
 }
 

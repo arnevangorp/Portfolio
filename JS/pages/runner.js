@@ -35,7 +35,6 @@
 
   const base = new URL('../../images/pixel/', document.currentScript.src).href;
   const SRC = {
-    char: base + 'character.png',
     sky: base + 'level-sky.png',
     clouds: base + 'level-clouds.png',
     hills: base + 'level-hills.png',
@@ -44,6 +43,8 @@
     blockOn: base + 'level-block-on.png',
     stars: base + 'space-stars.png',
   };
+  // The character per theme: only the sheet of the current theme is loaded
+  const CHAR = { light: base + 'character.png?v=2', dark: base + 'astronaut.png?v=2' };
   const img = {};
 
   // Colours: the design tokens from css/tokens.css (read once from :root)
@@ -57,9 +58,12 @@
 
   const T = 16;                        // ground tile in level pixels
   const BRICK = 12;                    // one brick block in level pixels
-  const RUN_FRAMES = [2, 3, 4, 5, 6, 7];
-  const JUMP_UP = 4, JUMP_DOWN = 6;    // run frames that read well in the air
-  const CH_W = 56, CH_H = 96;          // sprite frame in CSS pixels
+  const RUN_FRAMES = [8, 9, 10, 11, 12, 13, 14, 15];
+  const RUN_PX = 18;                   // ground covered per run frame, in CSS pixels
+  const JUMP_UP = 25, JUMP_PEAK = 26, JUMP_DOWN = 27;
+  const IDLE_MS = 240;                 // 8 idle frames (0-7)
+  const FLOAT = [4, 5, 6, 7, 8, 7, 6, 5];   // night: height above the ground per idle frame
+  const CH_W = 72, CH_H = 96;          // sprite frame in CSS pixels
   const STEP = 1 / 120;                // fixed physics step (seconds)
   const STAR_TIME = 6, SUPER_TIME = 8; // power-up durations (seconds)
   const BEST_KEY = 'portfolio-runner-best';
@@ -91,14 +95,23 @@
   const jumpHeight = v => (v * v) / (2 * gravity());
 
   /* ── setup ── */
-  function load() {
-    if (loaded) return Promise.resolve();
-    return Promise.all(Object.entries(SRC).map(([k, src]) => new Promise((res, rej) => {
+  const theme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  function loadImage(k, src) {
+    if (img[k]) return Promise.resolve();
+    return new Promise((res, rej) => {
       const i = new Image();
       i.onload = () => { img[k] = i; res(); };
       i.onerror = rej;
       i.src = src;
-    }))).then(() => { loaded = true; });
+    });
+  }
+  const loadChar = () => loadImage(theme(), CHAR[theme()]);
+
+  function load() {
+    if (loaded) return Promise.resolve();
+    return Promise.all([loadChar(), ...Object.entries(SRC).map(([k, src]) => loadImage(k, src))])
+      .then(() => { loaded = true; });
   }
 
   function resize() {
@@ -112,7 +125,10 @@
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = false;
-    if (loaded) draw(1);
+    if (loaded) {
+      if (state === 'idle') reset();               // stands on the ground of the resized level
+      draw(1);
+    }
   }
 
   function reset() {
@@ -236,7 +252,7 @@
     vy += gravity() * dt * (vy > 0 ? 1.25 : 1);  // fall a little faster than you rise
     y += vy * dt;
 
-    const hx1 = x + 16, hx2 = x + 40;            // hitbox is narrower than the sprite
+    const hx1 = x + 24, hx2 = x + 48;            // hitbox is narrower than the sprite
     const bottom = y + CH_H;
     onGround = false;
 
@@ -366,7 +382,7 @@
     if (!loaded || !W) return;
     const c = Math.round(lerp(prevCam, cam, k));
     const cx = lerp(prevX, x, k), cy = lerp(prevY, y, k);
-    const night = document.documentElement.dataset.theme === 'dark';
+    const night = theme() === 'dark';
     ctx.clearRect(0, 0, W, H);
 
     // Sky: day sky and clouds, or deep blue space with stars at night
@@ -428,13 +444,18 @@
     });
 
     // Character
-    let frame;
-    if (state !== 'play') frame = Math.floor(performance.now() / 650) % 2;          // idle
-    else if (!onGround) frame = vy < 0 ? JUMP_UP : JUMP_DOWN;
-    else frame = RUN_FRAMES[Math.floor(stride / (5 * S)) % RUN_FRAMES.length];     // feet follow the ground
+    let frame, lift = 0;
+    if (state !== 'play') {                                                        // idle
+      frame = reduceMotion.matches ? 0 : Math.floor(performance.now() / IDLE_MS) % 8;
+      if (night && state === 'idle') lift = FLOAT[frame];
+    } else if (!onGround) {
+      const peak = Math.abs(vy) < 60 * S;                                          // about to turn around
+      frame = peak ? JUMP_PEAK : vy < 0 ? JUMP_UP : JUMP_DOWN;
+    } else frame = RUN_FRAMES[Math.floor(stride / RUN_PX) % RUN_FRAMES.length];    // feet follow the ground
+    const sheet = img[theme()] || img.light || img.dark;                           // the other theme while its sheet loads
     const blink = star > 0 && !reduceMotion.matches && Math.floor(performance.now() / 90) % 2;
     ctx.globalAlpha = blink ? 0.55 : 1;
-    ctx.drawImage(img.char, frame * CH_W, 0, CH_W, CH_H, Math.round(cx - c), Math.round(cy), CH_W, CH_H);
+    ctx.drawImage(sheet, frame * CH_W, 0, CH_W, CH_H, Math.round(cx - c), Math.round(cy) - lift, CH_W, CH_H);
     ctx.globalAlpha = 1;
     if (star > 0) {                                // sparkles around the character
       const tt = performance.now() / 120;
@@ -490,10 +511,13 @@
   }
 
   load().then(() => {
-    reset(); resize();
+    resize();
     idleLoop();
     if (document.fonts) document.fonts.ready.then(() => draw(1));
   });
   window.addEventListener('resize', () => { if (loaded) resize(); });
-  document.addEventListener('portfoliothemechange', () => requestAnimationFrame(() => draw(1)));
+  document.addEventListener('portfoliothemechange', () => {
+    requestAnimationFrame(() => draw(1));
+    loadChar().then(() => draw(1)).catch(() => { /* keeps the other suit */ });
+  });
 })();
