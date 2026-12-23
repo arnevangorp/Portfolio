@@ -61,7 +61,7 @@ window.PROJECTS = [
   {
     id: "kvv-rauw-sport-mol",
     year: 2025,
-    title: "Kvv Rauw Sport Mol",
+    title: "KVV Rauw Sport Mol",
     shortDesc: "Voor dit project maakten we een prototype van een aanwezigheidssysteem.",
     fullDesc: "We maakten het prototype in Figma. Voordat we begonnen, tekenden we eerst een klassendiagram en een use-casediagram in StarUML.",
     klant: "Dit project maakten we op school, voor de hobby van een van onze leerkrachten.",

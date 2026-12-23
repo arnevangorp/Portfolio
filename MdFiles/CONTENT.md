@@ -127,7 +127,7 @@ De navigatie (header) en de footer staan op elke pagina.
   - tools, hard skills en soft skills;
   - afbeelding;
   - links (GitHub of live demo, als die er zijn).
-- **Huidige projecten:** Royal Chess Federation, Space Explorer, Feest Op Tafel, Kvv Rauw Sport Mol, MathQuest en Bella Cucina Antwerp.
+- **Huidige projecten:** Royal Chess Federation, Space Explorer, Feest Op Tafel, KVV Rauw Sport Mol, MathQuest en Bella Cucina Antwerp.
 - **Actie:** over het project lezen, de GitHub of live demo openen als die er is, of teruggaan naar alle projecten.
 
 ## 5. CV
@@ -177,8 +177,7 @@ De navigatie (header) en de footer staan op elke pagina.
 | GitHub-links en live demo's per project (waar ze bestaan) | Projectpagina | Ikzelf / de projectgroepen |
 | Mijn eigen bijdrage per groepsproject | Projectpagina | Ikzelf |
 | Nakijken: kloppen de introductietekst, de tijdlijn en de toekomststap nog? | Home, Over Mij | Ikzelf |
-| Rechtzetten: het beginjaar van Vito Hoogstraten is 2017 op Home, maar 2018 op Over Mij en in het CV | Home, Over Mij, CV | Ikzelf |
-| Nakijken: de links naar sociale media en het jaartal in de copyright van de footer (nu 2025) | Footer | Ikzelf |
+| Nakijken: de links naar sociale media | Footer | Ikzelf |
 | Nakijken: komt de CV-pdf overeen met de CV-pagina? | CV | Ikzelf |
 
 ## 10. Bronnen

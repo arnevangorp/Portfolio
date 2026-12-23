@@ -993,3 +993,12 @@ Het personage en de astronaut zijn volledig opnieuw getekend, met een nieuwer AI
 - **`?v=2` achter de bestandsnaam** zorgt dat een browser die de oude sheet nog bewaart, de nieuwe ophaalt. Verandert de indeling van de sheet nog eens, verhoog dan dit nummer in `css/style.css`, `JS/pages/hero-intro.js` en `JS/pages/runner.js`.
 - Op het startscherm van de 404-runner stond het personage buiten beeld (het werd geplaatst voor de hoogte van het level bekend was). Dat is opgelost.
 - Het kader op het CV is iets hoger (56 in plaats van 53 keer `--spacing`), zodat de astronaut kan zweven zonder de rand te raken.
+
+## Taalfouten en jaartallen (2026-12-23)
+
+- Taalfouten verbeterd in de teksten van Home en Over Mij. De inhoud en de toon bleven hetzelfde.
+- De tijdlijn op Over Mij zegt nu "derde jaar", want ik zit intussen in het derde jaar.
+- De copyright in de footer is 2027.
+- Het beginjaar van Vito Hoogstraten is nu overal 2018 (op Home stond 2017).
+- Opleidingen en jobs krijgen overal een hoofdletter per woord ("Application Development", "Mechanical Engineering", "Aldi Magazijn") op de CV-pagina. Het CV in Canva en de pdf zijn niet aangepast.
+- De projecttitel is "KVV Rauw Sport Mol", met KVV in hoofdletters zoals in het logo.

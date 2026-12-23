@@ -26,7 +26,7 @@
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>
                 </a>`).join('')}
             </div>
-            <p class="site-footer__copy">&copy; 2025 Arne Van Gorp &middot; Alle rechten voorbehouden</p>
+            <p class="site-footer__copy">&copy; 2027 Arne Van Gorp &middot; Alle rechten voorbehouden</p>
           </div>
         </footer>`;
     }
